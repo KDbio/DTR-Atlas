@@ -1,0 +1,576 @@
+[
+  {
+    "accession": "ENCFF273AOH",
+    "href": "/files/ENCFF273AOH/@@download/ENCFF273AOH.bed.gz",
+    "md5sum": "7c1a755a616d2c4bf2c9b88fd6307f8f",
+    "sha256_local": "30b83e1bdab7f8e3dc1e2ac2bd49d421d3a38fd36b450c6418d91b33c4674e7b",
+    "file_size": 64783
+  },
+  {
+    "accession": "ENCFF631SES",
+    "href": "/files/ENCFF631SES/@@download/ENCFF631SES.bed.gz",
+    "md5sum": "825393314e0a24345bdd46f973525968",
+    "sha256_local": "56fb3b85e5b55744eb1d335d07bc67e1a597dff59e29d0ea1574936d3561f242",
+    "file_size": 204192
+  },
+  {
+    "accession": "ENCFF687DYJ",
+    "href": "/files/ENCFF687DYJ/@@download/ENCFF687DYJ.bed.gz",
+    "md5sum": "d8c2951f843dd659842493dae26d53df",
+    "sha256_local": "d1886e8bec691930824b3137e0210db5efa181180e95aa487c6143b057383089",
+    "file_size": 155895
+  },
+  {
+    "accession": "ENCFF252LHK",
+    "href": "/files/ENCFF252LHK/@@download/ENCFF252LHK.bed.gz",
+    "md5sum": "c834d792431ceb4fc669e5665eecd83d",
+    "sha256_local": "5e7dc3e30637f814e1f5cc340a852964bad357089c11e4a2550445e101b0480c",
+    "file_size": 190862
+  },
+  {
+    "accession": "ENCFF166LUV",
+    "href": "/files/ENCFF166LUV/@@download/ENCFF166LUV.bed.gz",
+    "md5sum": "8de384f239cd40a3e06f175568cef66e",
+    "sha256_local": "d8802c009752a83e24da214801557a86d74f4f389f1b392a839bb6c44e411916",
+    "file_size": 156927
+  },
+  {
+    "accession": "ENCFF966IES",
+    "href": "/files/ENCFF966IES/@@download/ENCFF966IES.bed.gz",
+    "md5sum": "dde3df355458ae2602760689503ada63",
+    "sha256_local": "ae3a157d30cd702628c15960d1b5c64d1c2bbc6e99289b725b4e7ccdc156ecdb",
+    "file_size": 104783
+  },
+  {
+    "accession": "ENCFF540LDK",
+    "href": "/files/ENCFF540LDK/@@download/ENCFF540LDK.bed.gz",
+    "md5sum": "fa32c0b6463999e44a9675acd1842959",
+    "sha256_local": "976d467c77f0c1180d5e78426cd47980cdcfa139b4ffd5d6d1d62da7cfc3bc23",
+    "file_size": 169913
+  },
+  {
+    "accession": "ENCFF269MQD",
+    "href": "/files/ENCFF269MQD/@@download/ENCFF269MQD.bed.gz",
+    "md5sum": "50caa3928c3e4de198cfdc20b1bc9e24",
+    "sha256_local": "2bf12700b0eb28980b1896007e3eefc109c27c8a4288afa983b8e353f4498c99",
+    "file_size": 133323
+  },
+  {
+    "accession": "ENCFF701ELI",
+    "href": "/files/ENCFF701ELI/@@download/ENCFF701ELI.bed.gz",
+    "md5sum": "8ed89c4655fad4bf5e1e300217ab3506",
+    "sha256_local": "6e8c8bd655f408853480c7ba66751e200afe3d8889413bf28af16c013e246486",
+    "file_size": 211305
+  },
+  {
+    "accession": "ENCFF087AFG",
+    "href": "/files/ENCFF087AFG/@@download/ENCFF087AFG.bed.gz",
+    "md5sum": "04e7149fd368d2af530be5dc1e2ff457",
+    "sha256_local": "45b73332f9ca0f61b3180a7d77cb7960ef6026b17f008bbe2e9d54eec54973ea",
+    "file_size": 219889
+  },
+  {
+    "accession": "ENCFF122ZBL",
+    "href": "/files/ENCFF122ZBL/@@download/ENCFF122ZBL.bed.gz",
+    "md5sum": "606921798fb5252f111d8d97301eaa7b",
+    "sha256_local": "78e6a4d1409508374e207b514399cd3b0667f9bae880bffeff4205e1c893c208",
+    "file_size": 75242
+  },
+  {
+    "accession": "ENCFF958ZSE",
+    "href": "/files/ENCFF958ZSE/@@download/ENCFF958ZSE.bed.gz",
+    "md5sum": "d15304a4a0d85cee8236393413b5954b",
+    "sha256_local": "020fa5366abbf40ebd28b794975d9da054ee54aae3274d65688b4d6c0ee712e2",
+    "file_size": 126940
+  },
+  {
+    "accession": "ENCFF411ZDI",
+    "href": "/files/ENCFF411ZDI/@@download/ENCFF411ZDI.bed.gz",
+    "md5sum": "e8f03d86401ae0ef713dfe0357bf5412",
+    "sha256_local": "85e1059ff24fb69a5bbb7f56404df9015db334c9424184f7efd0a226c4be5793",
+    "file_size": 63363
+  },
+  {
+    "accession": "ENCFF513QJA",
+    "href": "/files/ENCFF513QJA/@@download/ENCFF513QJA.bed.gz",
+    "md5sum": "534295593716f1821ca41f488037a187",
+    "sha256_local": "83c2e531ad1191cbfc9414d48ce896c87b7c14cdd56b1b557ea5dc5301e4b49a",
+    "file_size": 181568
+  },
+  {
+    "accession": "ENCFF613LMX",
+    "href": "/files/ENCFF613LMX/@@download/ENCFF613LMX.bed.gz",
+    "md5sum": "8486e2a8ea836c12eef5de74673353f4",
+    "sha256_local": "bd27b01048e6f66361f097165789af0d856b9cca47a781628bac5fec821a7894",
+    "file_size": 163798
+  },
+  {
+    "accession": "ENCFF437CMX",
+    "href": "/files/ENCFF437CMX/@@download/ENCFF437CMX.bed.gz",
+    "md5sum": "cf5575d61842dfa30ae5c07fff349a46",
+    "sha256_local": "0c9d1da0525463247584723f7118dc5f47e3db79d31ea364f1ecdddad8fa1a5f",
+    "file_size": 143668
+  },
+  {
+    "accession": "ENCFF939TIZ",
+    "href": "/files/ENCFF939TIZ/@@download/ENCFF939TIZ.bed.gz",
+    "md5sum": "919b572b1ef4fd38929ab5eac5efe7ce",
+    "sha256_local": "0c86b48489292c6397c9f751119f532f17db09f73010902da5c374b653bdfe93",
+    "file_size": 149396
+  },
+  {
+    "accession": "ENCFF007HSA",
+    "href": "/files/ENCFF007HSA/@@download/ENCFF007HSA.bed.gz",
+    "md5sum": "09bed527653eca687196309378666c12",
+    "sha256_local": "f53b761ef9287077c1e3085627077cb14161f4ef8f16e32590f09d9be157337b",
+    "file_size": 80803
+  },
+  {
+    "accession": "ENCFF285ZJW",
+    "href": "/files/ENCFF285ZJW/@@download/ENCFF285ZJW.bed.gz",
+    "md5sum": "6e16d184820bad7458851338bf5d2e00",
+    "sha256_local": "6cc5a9304c8702edc14ddbcdce42359c124d38a9226c45b920a7496b082df668",
+    "file_size": 117901
+  },
+  {
+    "accession": "ENCFF108USD",
+    "href": "/files/ENCFF108USD/@@download/ENCFF108USD.bed.gz",
+    "md5sum": "97587a29802556ade2082dd705da02a5",
+    "sha256_local": "bbe191a9a23a731627e7c486580b2070ab235040fb5361e1c656e872b21c5bb4",
+    "file_size": 56430
+  },
+  {
+    "accession": "ENCFF478PCJ",
+    "href": "/files/ENCFF478PCJ/@@download/ENCFF478PCJ.bed.gz",
+    "md5sum": "b917c1e82a22efb65622bb7581624d64",
+    "sha256_local": "45b9b66ee7f13edee87ac93bfef4f941b3831d3d71891e6687a430169d4ede67",
+    "file_size": 175183
+  },
+  {
+    "accession": "ENCFF951GRC",
+    "href": "/files/ENCFF951GRC/@@download/ENCFF951GRC.bed.gz",
+    "md5sum": "64fe302a37b674a836f9120cdd4fe472",
+    "sha256_local": "d70db37c10f8bb65673ea49845c36c9f53f163174a7344b7179e2d2f456fcffc",
+    "file_size": 139808
+  },
+  {
+    "accession": "ENCFF926TSZ",
+    "href": "/files/ENCFF926TSZ/@@download/ENCFF926TSZ.bed.gz",
+    "md5sum": "a0d52b8d4a3bf4832e598a043632460a",
+    "sha256_local": "69f43cd573ffd0144f21d6340f857aa7b8f0af3dc548ddeffe965ac4d4943475",
+    "file_size": 70092
+  },
+  {
+    "accession": "ENCFF405PPP",
+    "href": "/files/ENCFF405PPP/@@download/ENCFF405PPP.bed.gz",
+    "md5sum": "21a556858bca922c363d5d0d6f935753",
+    "sha256_local": "9a57d03ac1c316cc19e5a684cfeb49435dde4052393658e7b06a13420af565d1",
+    "file_size": 248550
+  },
+  {
+    "accession": "ENCFF250EPR",
+    "href": "/files/ENCFF250EPR/@@download/ENCFF250EPR.bed.gz",
+    "md5sum": "b6c3949bb972554f3f30f03c90f0df46",
+    "sha256_local": "978fcf8e6af9e1d530def7985b4c8b4365536d6e24d6b0f23c6017b7b00809d5",
+    "file_size": 72943
+  },
+  {
+    "accession": "ENCFF553XWV",
+    "href": "/files/ENCFF553XWV/@@download/ENCFF553XWV.bed.gz",
+    "md5sum": "11551956052cf782d6a92559aebbd468",
+    "sha256_local": "cc65c99a3d4d902e2de877fc078a6798b2e8c9e8d176d285ef0fe39caf810323",
+    "file_size": 99147
+  },
+  {
+    "accession": "ENCFF019SAI",
+    "href": "/files/ENCFF019SAI/@@download/ENCFF019SAI.bed.gz",
+    "md5sum": "c99d55f07073717325bcada93053cbd4",
+    "sha256_local": "98f3ddb9c7f9afd8c4934d4e845f52d304109fd0186815a6f0f8eb04998c3f85",
+    "file_size": 85788
+  },
+  {
+    "accession": "ENCFF830XJC",
+    "href": "/files/ENCFF830XJC/@@download/ENCFF830XJC.bed.gz",
+    "md5sum": "44e49d5bce695afeb7f0a5181156eb3a",
+    "sha256_local": "ef0b02c89b64e63b509ca86f2298cd665b0d245bf08d4b1bb714745910cf47ae",
+    "file_size": 158832
+  },
+  {
+    "accession": "ENCFF527FNJ",
+    "href": "/files/ENCFF527FNJ/@@download/ENCFF527FNJ.bed.gz",
+    "md5sum": "6f9565c702dd57db268c0ef54482371d",
+    "sha256_local": "94745079399dc530d3935e0082917ca76ccda0e20cb145da74595736c2e2728f",
+    "file_size": 131267
+  },
+  {
+    "accession": "ENCFF103GQB",
+    "href": "/files/ENCFF103GQB/@@download/ENCFF103GQB.bed.gz",
+    "md5sum": "4afd0abf505faf3618261a0ae95dc019",
+    "sha256_local": "df1a5f5b80f5a2b1749b5631bbb6904c509f18e5229e4e3503383950acdac2f6",
+    "file_size": 127157
+  },
+  {
+    "accession": "ENCFF520GVS",
+    "href": "/files/ENCFF520GVS/@@download/ENCFF520GVS.bed.gz",
+    "md5sum": "efca2280e580e8f773680db2fe6f1b90",
+    "sha256_local": "964b19fd6644eb59e9f9bc94b44b7469bfb6aa278dd7181fc50f3b8228dd3668",
+    "file_size": 123662
+  },
+  {
+    "accession": "ENCFF561JTQ",
+    "href": "/files/ENCFF561JTQ/@@download/ENCFF561JTQ.bed.gz",
+    "md5sum": "4057f88d40a6ebdf58d1818e1df192fb",
+    "sha256_local": "73be43e16c602a72abdc0773167a943886e487f9a661ed92721443ecd91aea88",
+    "file_size": 264802
+  },
+  {
+    "accession": "ENCFF871RLN",
+    "href": "/files/ENCFF871RLN/@@download/ENCFF871RLN.bed.gz",
+    "md5sum": "1edb700cfd3d14a4dce71244020862ba",
+    "sha256_local": "86c5bcde2e2ba66b42080e7223ee302ec518dde965a55f9e077b758abf62e847",
+    "file_size": 250174
+  },
+  {
+    "accession": "ENCFF069ZON",
+    "href": "/files/ENCFF069ZON/@@download/ENCFF069ZON.bed.gz",
+    "md5sum": "71fe562cf037715c2bc7ff3a695e3fc3",
+    "sha256_local": "8f9c61e05c7ea95d35349fe529a7b41492d7aea100c2109c83f80e834c95c928",
+    "file_size": 223020
+  },
+  {
+    "accession": "ENCFF368YYB",
+    "href": "/files/ENCFF368YYB/@@download/ENCFF368YYB.bed.gz",
+    "md5sum": "8ff43432f981001c3eee0bd8f7debbc5",
+    "sha256_local": "2e3b3e718f67a063474071bd218319fc932d30a144a40d0ce8a6d76f21d516d9",
+    "file_size": 128539
+  },
+  {
+    "accession": "ENCFF098TKT",
+    "href": "/files/ENCFF098TKT/@@download/ENCFF098TKT.bed.gz",
+    "md5sum": "bc07103b4b7539ebd2bf9d0eccb3b6df",
+    "sha256_local": "adaa7918194e49f4834fe45b2cd876e0c10ea4a59766e2a2e4bbce1f44aba9a5",
+    "file_size": 141384
+  },
+  {
+    "accession": "ENCFF506BGQ",
+    "href": "/files/ENCFF506BGQ/@@download/ENCFF506BGQ.bed.gz",
+    "md5sum": "5d3d147e47beb926a855d04a6a13c3f5",
+    "sha256_local": "1a758588f9ac713b283b5fa518c55a2169c96ccc50b9c536563f85a330fd0c38",
+    "file_size": 115840
+  },
+  {
+    "accession": "ENCFF732VJS",
+    "href": "/files/ENCFF732VJS/@@download/ENCFF732VJS.bed.gz",
+    "md5sum": "4c73808d38d8a8821392a74943b2de4f",
+    "sha256_local": "c96e8ef70992ecf1c463a44fd4d6bff7a3f45de03a2cb62ee8b98cb01635663c",
+    "file_size": 122693
+  },
+  {
+    "accession": "ENCFF371ZFC",
+    "href": "/files/ENCFF371ZFC/@@download/ENCFF371ZFC.bed.gz",
+    "md5sum": "097e6e25a5e0f33475ebe6af77ce0d6e",
+    "sha256_local": "1ce7e2822e92b3c8d3f0f15b081f8c480ff47aff5449e01d40d2ef0480c3f4bb",
+    "file_size": 152356
+  },
+  {
+    "accession": "ENCFF733JFS",
+    "href": "/files/ENCFF733JFS/@@download/ENCFF733JFS.bed.gz",
+    "md5sum": "94e344bb61179a59a5b96093bb0bc63b",
+    "sha256_local": "3d9b3c2e790614d9589a51356fa0a046c323659773a2be155f31c448e035a446",
+    "file_size": 225448
+  },
+  {
+    "accession": "ENCFF483CYZ",
+    "href": "/files/ENCFF483CYZ/@@download/ENCFF483CYZ.bed.gz",
+    "md5sum": "cd456610bbcdeb3c513d26a209913140",
+    "sha256_local": "93d251604cfc06183d869b4840f1a5f3ccbd9a24ffd64bbc9d9e3e833f0db6a5",
+    "file_size": 189989
+  },
+  {
+    "accession": "ENCFF824VVQ",
+    "href": "/files/ENCFF824VVQ/@@download/ENCFF824VVQ.bed.gz",
+    "md5sum": "6dbce3a8d34a821b960016512faca377",
+    "sha256_local": "9f651e669da47611e554f394bfe8480ce1f1d008e11179d6b1cd8ec04d1e9507",
+    "file_size": 205118
+  },
+  {
+    "accession": "ENCFF541LPY",
+    "href": "/files/ENCFF541LPY/@@download/ENCFF541LPY.bed.gz",
+    "md5sum": "278779fa57ce59fbbe8c4ba175acd6d0",
+    "sha256_local": "d48849fd49b686f93bfddd7180d0edbb1b10034e2ab73f02eeb80f62dbf2ec1b",
+    "file_size": 22647
+  },
+  {
+    "accession": "ENCFF438LRA",
+    "href": "/files/ENCFF438LRA/@@download/ENCFF438LRA.bed.gz",
+    "md5sum": "2cd2ec7745bd659ad7a018703155d5b8",
+    "sha256_local": "a5a48ab2e17362cc410d4d96a5c0b72aeb2c38a3802342349a415f667e7d1f44",
+    "file_size": 239979
+  },
+  {
+    "accession": "ENCFF525LGM",
+    "href": "/files/ENCFF525LGM/@@download/ENCFF525LGM.bed.gz",
+    "md5sum": "1e6aec9e917d833cb0fdee8e3f65a18f",
+    "sha256_local": "a5dd1f609a22d8ae2462d45a31349a30a293aae5066d44c569f07b00d66e3830",
+    "file_size": 115334
+  },
+  {
+    "accession": "ENCFF529IOL",
+    "href": "/files/ENCFF529IOL/@@download/ENCFF529IOL.bed.gz",
+    "md5sum": "e2b23266f3675c589b0262d480b7561a",
+    "sha256_local": "5b72ec6dae40cf06af0898dfddeee90e822363336cb1f51d34ca2c20eba92b58",
+    "file_size": 253538
+  },
+  {
+    "accession": "ENCFF879UTG",
+    "href": "/files/ENCFF879UTG/@@download/ENCFF879UTG.bed.gz",
+    "md5sum": "d8173924df6419415732266b31f814d4",
+    "sha256_local": "d16d736e1dd8fc10265adf81b9da12bdc4c069d7768097b9e03476220321238c",
+    "file_size": 178005
+  },
+  {
+    "accession": "ENCFF787EOE",
+    "href": "/files/ENCFF787EOE/@@download/ENCFF787EOE.bed.gz",
+    "md5sum": "6400ce35702ded660e934cdef6875da8",
+    "sha256_local": "8de0b256e69f219bc1968a5d465f3dde442c58729ff8b7ef1eb14941a741cf8a",
+    "file_size": 99196
+  },
+  {
+    "accession": "ENCFF669XQD",
+    "href": "/files/ENCFF669XQD/@@download/ENCFF669XQD.bed.gz",
+    "md5sum": "d339924b1435cff30b33475efb4c4dff",
+    "sha256_local": "608faad07f7d27950cf8d4a8f90a0c3cf5c70fcfe8d325e78398e62d9bcf7465",
+    "file_size": 115808
+  },
+  {
+    "accession": "ENCFF523KPF",
+    "href": "/files/ENCFF523KPF/@@download/ENCFF523KPF.bed.gz",
+    "md5sum": "449564e8fc0c6a6a298c21ed47b08eb3",
+    "sha256_local": "1f78be2ddb5c2b82a1eafc048959e4adcf5e517a743e1298265892959fb19698",
+    "file_size": 213496
+  },
+  {
+    "accession": "ENCFF419WQE",
+    "href": "/files/ENCFF419WQE/@@download/ENCFF419WQE.bed.gz",
+    "md5sum": "a7a60ced510ea88086ccd9f7e695c11b",
+    "sha256_local": "9d08e6cfec3b65b867352bd18c15f04e43cce3f3d1612d327b50e69401916fc3",
+    "file_size": 47326
+  },
+  {
+    "accession": "ENCFF641YDD",
+    "href": "/files/ENCFF641YDD/@@download/ENCFF641YDD.bed.gz",
+    "md5sum": "0b063b89c6a05aa357e61d3ad486767b",
+    "sha256_local": "1d7813cfbf11a4e8b41568b9b8039a35954ebf20a45242501e12bc34094a1936",
+    "file_size": 187696
+  },
+  {
+    "accession": "ENCFF648IFM",
+    "href": "/files/ENCFF648IFM/@@download/ENCFF648IFM.bed.gz",
+    "md5sum": "4aacca0a0316f98a2af59dcff5e202b1",
+    "sha256_local": "86d5d9a430ac2a222fde3272d27b478fc34cdc18112c2bd797417e7338148012",
+    "file_size": 175234
+  },
+  {
+    "accession": "ENCFF384UTD",
+    "href": "/files/ENCFF384UTD/@@download/ENCFF384UTD.bed.gz",
+    "md5sum": "b1a859546c5d959bfed9b417d108cb1a",
+    "sha256_local": "28d065401ea584b58b8477b29dfb0bdfcbffe4cc87666c195c2b1bf0af7df6b7",
+    "file_size": 86683
+  },
+  {
+    "accession": "ENCFF833DAA",
+    "href": "/files/ENCFF833DAA/@@download/ENCFF833DAA.bed.gz",
+    "md5sum": "b951cd13fd82858bff66e4e9b8c818eb",
+    "sha256_local": "973db1412a06aa9b046882195f77661721e66e228a470b55fc1942009014ed5e",
+    "file_size": 95416
+  },
+  {
+    "accession": "ENCFF356HLP",
+    "href": "/files/ENCFF356HLP/@@download/ENCFF356HLP.bed.gz",
+    "md5sum": "df776efdec3c0373beecfd7166dd3c11",
+    "sha256_local": "e88bb2d02b423e096c91ac474517295e1a7d0e3a5ce66c701eeca02e68cd6052",
+    "file_size": 154879
+  },
+  {
+    "accession": "ENCFF311SPM",
+    "href": "/files/ENCFF311SPM/@@download/ENCFF311SPM.bed.gz",
+    "md5sum": "2b2c2f50a57eccdf7b2c95002e623d58",
+    "sha256_local": "83e0f4a4e5ea1ca5514171aedef4c0970743a0a7253a5be1a677c9edcaf3aedd",
+    "file_size": 113156
+  },
+  {
+    "accession": "ENCFF366EJH",
+    "href": "/files/ENCFF366EJH/@@download/ENCFF366EJH.bed.gz",
+    "md5sum": "bc0b0a0a7367065db90d5942edc73b9f",
+    "sha256_local": "30d42f602ecbe30f3e22ee2d6193197914203690ae599fafce12148012680a17",
+    "file_size": 139902
+  },
+  {
+    "accession": "ENCFF618UHU",
+    "href": "/files/ENCFF618UHU/@@download/ENCFF618UHU.bed.gz",
+    "md5sum": "f07e069dd392854cac46afcc7702412c",
+    "sha256_local": "41cc2044a40462445f912f711c682bc0d45d97fc4d5d8e0cd4d488041f1d0751",
+    "file_size": 304869
+  },
+  {
+    "accession": "ENCFF091XWB",
+    "href": "/files/ENCFF091XWB/@@download/ENCFF091XWB.bed.gz",
+    "md5sum": "ec9a623c1e7f465f9a8f272857f191a9",
+    "sha256_local": "9d30753dd476623724cc395d8b553f2d8785ef915780793f729713d38df37393",
+    "file_size": 100297
+  },
+  {
+    "accession": "ENCFF002FYL",
+    "href": "/files/ENCFF002FYL/@@download/ENCFF002FYL.bed.gz",
+    "md5sum": "a53fe13d314c7336cacacabaa7f9b213",
+    "sha256_local": "27054f0b4c39828f2a74710037ce56878c36a2c8d906f570054dc60760205624",
+    "file_size": 166938
+  },
+  {
+    "accession": "ENCFF212KGZ",
+    "href": "/files/ENCFF212KGZ/@@download/ENCFF212KGZ.bed.gz",
+    "md5sum": "e3d45e961d0e7ab2c471c104922cb33a",
+    "sha256_local": "764223c47c966961f9214f25c72c80d8f9be7d444d1de0065f173d7327e79353",
+    "file_size": 130414
+  },
+  {
+    "accession": "ENCFF363EVH",
+    "href": "/files/ENCFF363EVH/@@download/ENCFF363EVH.bed.gz",
+    "md5sum": "9b220d44f4aab311e8c1a893a277921d",
+    "sha256_local": "6c7dc08bf0ff20506b992266708a050427059fda24fde149164e6d7b47d6a057",
+    "file_size": 124690
+  },
+  {
+    "accession": "ENCFF806YKQ",
+    "href": "/files/ENCFF806YKQ/@@download/ENCFF806YKQ.bed.gz",
+    "md5sum": "a63a2d87de652312153440bb020ff9a9",
+    "sha256_local": "95a04c478e5956c9acb9029526add9617f0935755cf7460aec7e5028a47907be",
+    "file_size": 96865
+  },
+  {
+    "accession": "ENCFF440LMH",
+    "href": "/files/ENCFF440LMH/@@download/ENCFF440LMH.bed.gz",
+    "md5sum": "e324ff45a9123aca67b21989fe05235b",
+    "sha256_local": "8b8e929c190db26af9e70ecab5fa978cd30d82c57e3c66663f8fbe9aa17149ab",
+    "file_size": 201615
+  },
+  {
+    "accession": "ENCFF828HOT",
+    "href": "/files/ENCFF828HOT/@@download/ENCFF828HOT.bed.gz",
+    "md5sum": "14732d9a961a05af92b7e9ea8ee8163c",
+    "sha256_local": "f139cc7738a423799653e8c7b8e76af12a200729560bf939614a05b6d70d1e0b",
+    "file_size": 296477
+  },
+  {
+    "accession": "ENCFF907LEX",
+    "href": "/files/ENCFF907LEX/@@download/ENCFF907LEX.bed.gz",
+    "md5sum": "d35a0b72196e7b043d84d61303a91e40",
+    "sha256_local": "bf8f79e0ab93c5c1bca177184c564c272a3d82ea2564e29d6496e20b909da900",
+    "file_size": 193977
+  },
+  {
+    "accession": "ENCFF582WCK",
+    "href": "/files/ENCFF582WCK/@@download/ENCFF582WCK.bed.gz",
+    "md5sum": "714a52fa0d028103774e99b8e46bd2b4",
+    "sha256_local": "b0c49aac722d0c77e6d92c8112ae6297fd7a4d39d1037aef69e9e155637194f5",
+    "file_size": 200545
+  },
+  {
+    "accession": "ENCFF145DPH",
+    "href": "/files/ENCFF145DPH/@@download/ENCFF145DPH.bed.gz",
+    "md5sum": "0fcae47c671f2aa3ae93baa0ecca449b",
+    "sha256_local": "790a2d11a1d9e5bb7c054bc637ebff5be0bf843ab9d5d252cedc332233f5cd3c",
+    "file_size": 92591
+  },
+  {
+    "accession": "ENCFF173XRY",
+    "href": "/files/ENCFF173XRY/@@download/ENCFF173XRY.bed.gz",
+    "md5sum": "6471220415985d4ea9b23f40fc81fc08",
+    "sha256_local": "bf44376fcc777e4f44701b9547773dc8018cbd9a38ca826c05eaef6a8f3833a5",
+    "file_size": 94222
+  },
+  {
+    "accession": "ENCFF454GOB",
+    "href": "/files/ENCFF454GOB/@@download/ENCFF454GOB.bed.gz",
+    "md5sum": "62d0bb993f25a47649b93f8794e59aef",
+    "sha256_local": "42e407044727cec997937ed91061b4955218c348811e809de8c7fb9bb0ba4a5f",
+    "file_size": 162536
+  },
+  {
+    "accession": "ENCFF777KGE",
+    "href": "/files/ENCFF777KGE/@@download/ENCFF777KGE.bed.gz",
+    "md5sum": "4a05ed4b2da7cc597e827fa36a9837a0",
+    "sha256_local": "2a384aa3b168816e5383cf3c2dfbde6c547572fe3ce635f4beaea3f585d74a4b",
+    "file_size": 153632
+  },
+  {
+    "accession": "ENCFF648JXM",
+    "href": "/files/ENCFF648JXM/@@download/ENCFF648JXM.bed.gz",
+    "md5sum": "28f85df4a1d5e5507093754468cc3609",
+    "sha256_local": "402cafdd48835019aaf1d4802618830e453c067495ac23c40b1687559c7784ad",
+    "file_size": 85216
+  },
+  {
+    "accession": "ENCFF938WSV",
+    "href": "/files/ENCFF938WSV/@@download/ENCFF938WSV.bed.gz",
+    "md5sum": "9e9cd793e49e69622a7a366a8a8fa72b",
+    "sha256_local": "ad3a129e716936b1fd0c1fc4be88158d5a94b295c3ac3860ebad7e02658bf717",
+    "file_size": 231165
+  },
+  {
+    "accession": "ENCFF730ROV",
+    "href": "/files/ENCFF730ROV/@@download/ENCFF730ROV.bed.gz",
+    "md5sum": "a64b45bfba9ebfa3a10b41ab6bb88315",
+    "sha256_local": "44d8d641e397df758ac0b0a5f4e54e7a073f36c56c5549a63f52eb1dd77e894d",
+    "file_size": 177335
+  },
+  {
+    "accession": "ENCFF173RHD",
+    "href": "/files/ENCFF173RHD/@@download/ENCFF173RHD.bed.gz",
+    "md5sum": "9300e56f137c1728be25fac9b8d7fefc",
+    "sha256_local": "ff373cd536e2e40a7c33c524060596dceab90e764eec205cec0b2fb2fbc7fe9d",
+    "file_size": 123837
+  },
+  {
+    "accession": "ENCFF287GEP",
+    "href": "/files/ENCFF287GEP/@@download/ENCFF287GEP.bed.gz",
+    "md5sum": "ec9763a30cff59a5c5861a35fe2209ee",
+    "sha256_local": "1cb9478bf90b07ad11e9ff2f476e0e3ea38d53590058747b8ae542718393b0df",
+    "file_size": 62649
+  },
+  {
+    "accession": "ENCFF727BQR",
+    "href": "/files/ENCFF727BQR/@@download/ENCFF727BQR.bed.gz",
+    "md5sum": "c3880e8abf451d3e95f08804867c84b9",
+    "sha256_local": "934f2940bd951bf48334631aa4d419de2bad4777cb871aee3e624407a318636b",
+    "file_size": 164348
+  },
+  {
+    "accession": "ENCFF123RWA",
+    "href": "/files/ENCFF123RWA/@@download/ENCFF123RWA.bed.gz",
+    "md5sum": "1eec7cb35c53a5d2df303cb62401464d",
+    "sha256_local": "72c7847f135d3ee68bfbbc718863ba44a07386cbd091df54b231982c82541292",
+    "file_size": 228570
+  },
+  {
+    "accession": "ENCFF851WSM",
+    "href": "/files/ENCFF851WSM/@@download/ENCFF851WSM.bed.gz",
+    "md5sum": "cac83cc38c596c6fa59c24f19aec0aac",
+    "sha256_local": "74de233479362371d1d2aab4936c6629489e2af0af1765e35a32d43f5eeab5c4",
+    "file_size": 66813
+  },
+  {
+    "accession": "ENCFF927UDA",
+    "href": "/files/ENCFF927UDA/@@download/ENCFF927UDA.bed.gz",
+    "md5sum": "ef4c0e692af859ddb05f7c3cf394268f",
+    "sha256_local": "c8d7f55d0a74d6fd3cba2302ffc7f10ee679007231ee6a7856604d950934e7cd",
+    "file_size": 101611
+  },
+  {
+    "accession": "ENCFF960CDY",
+    "href": "/files/ENCFF960CDY/@@download/ENCFF960CDY.bed.gz",
+    "md5sum": "ede0c4851e437f71c49371962ef467c5",
+    "sha256_local": "492e7d75c3e1049db9c3f304e4ece818981b53a31ea3f566dd90adeddc45d8c3",
+    "file_size": 217439
+  }
+]

@@ -1,0 +1,46 @@
+﻿表,含义,主键,附加唯一约束（可能含超键）,父表,非主键字段
+aa_sequence,唯一氨基酸序列,aa_sha256,,,residues
+component_sequence,快照内组件到原始序列的映射,"snapshot_id, chembl_component_id",,"aa_sequence, component, source_file","aa_sha256, file_label"
+esm_model,编码模型及参数,model_key,,,"weights_sha256, model_url, model_layer, embedding_dim, window_aa, vocabulary, encoding_method"
+esm_feature,每个序列及模型的表示,"aa_sha256, model_key",,"aa_sequence, esm_model","token_ids, residue_f16, mean_f32"
+dataset_snapshot,数据发布快照,snapshot_id,manifest_sha256,,"source_release, manifest_sha256, scope, imported_at"
+source_file,快照的一个源文件,source_file_id,"snapshot_id, file_label / snapshot_id, source_file_id",dataset_snapshot,"snapshot_id, file_label, url, sha256, retrieved_at"
+import_batch,快照与导入批次的关联,"snapshot_id, batch_key",,"batch_manifest, dataset_snapshot",imported_at
+batch_manifest,可跨快照复用的批次清单,batch_key,,,"uniprot_release, ensembl_release"
+bulk_checkpoint,一个作业的已提交进度,"snapshot_id, job",,dataset_snapshot,"cursor_id, n, complete, updated_at"
+import_reject,一条被拒绝的源记录,"snapshot_id, batch_key, file_label, record_key",,"import_batch, source_file",reason
+taxon,物种分类,"snapshot_id, taxon_id",,dataset_snapshot,organism
+taxon_alias,同一分类的来源别名,"snapshot_id, taxon_id, source_name",,taxon,
+target,测定靶点,"snapshot_id, chembl_id",,"source_file, dataset_snapshot, taxon","name, target_type, unclassified_name, taxon_id, file_label"
+component,靶点组件,"snapshot_id, chembl_component_id",,dataset_snapshot,"component_type, accession, description"
+target_component,靶点与组件归属,"snapshot_id, chembl_id, chembl_component_id",,"component, target",relationship
+enrichment_record,组件的外部补充状态,"snapshot_id, chembl_component_id, provider",,component,status
+compound,化合物或药物,"snapshot_id, compound_id",,source_file,"name, canonical_smiles, max_phase, file_label"
+assay,实验定义及语境,"snapshot_id, assay_id",,"document, source_file, target","target_id, document_id, assay_type, confidence_score, relationship_type, description, variant_description, file_label"
+document,证据来源文献,"snapshot_id, document_id",,source_file,"pubmed_id, doi, title, pub_year, journal, file_label"
+activity,一次测定,"snapshot_id, activity_id",,"assay, compound, document, source_file","compound_id, assay_id, document_id, published_type, published_relation, published_value, published_units, standard_type, standard_relation, standard_value, standard_units, potential_duplicate, data_validity_comment, file_label"
+mechanism,药物作用机制,"snapshot_id, mechanism_id",,"compound, source_file, target","compound_id, target_id, action_type, description, file_label"
+gene,基因及组装位置,"snapshot_id, gene_id",,source_file,"version, symbol, species, assembly, region, file_label"
+transcript,转录本和基因组区间,"snapshot_id, transcript_id",,"source_file, gene, translation","version, gene_id, biotype, is_canonical, start_pos, end_pos, strand, translation_id, file_label"
+translation,翻译产物版本,"snapshot_id, translation_id",,dataset_snapshot,version
+cdna,一个转录本的核酸序列,"snapshot_id, transcript_id",,"source_file, transcript","sequence, file_label"
+protein,蛋白功能记录,"snapshot_id, accession",,source_file,"name, taxon_id, function_text, file_label"
+protein_symbol,蛋白的首选基因符号,"snapshot_id, accession",,protein,symbol
+isoform,蛋白异构体归属,"snapshot_id, isoform_id",,protein,accession
+protein_transcript_map,显式异构体与转录本配对,"snapshot_id, isoform_id, transcript_id",,"source_file, isoform, transcript","ref_transcript_version, ref_gene_id, ref_gene_version, ref_translation_id, ref_translation_version, file_label"
+rna_xref,原始转录本交叉引用,"snapshot_id, accession, transcript_id, isoform_label",,"protein, source_file","ref_version, ref_gene, ref_translation, file_label"
+annotation,一条蛋白GO断言,"snapshot_id, annotation_id",,"protein, source_file, go_term","accession, go_id, qualifier, evidence, eco, assigned_by, annotated_on, file_label"
+go_term,一个GO术语,"snapshot_id, go_id",,source_file,"name, aspect, is_obsolete, file_label"
+annotation_reference,一条注释的参考编号,"snapshot_id, annotation_id, reference_id",,annotation,
+tss_biosample,样本本体类型,term_id,,,term_name
+tss_experiment,一项RAMPAGE实验,experiment,,tss_biosample,"term_id, assay"
+tss_track,一个已校验峰文件,"snapshot_id, file_label",,"tss_experiment, source_file","experiment, assembly, genome_annotation, md5sum"
+tss_peak,来源文件中的一行峰区间,"snapshot_id, file_label, line_no",,tss_track,"chrom, start0, end0, strand, bed_score"
+app_user,本地用户及角色,username,,,role_name
+credential,用户登录校验信息,username,,app_user,password_hash
+web_session,已签发的会话摘要,token_hash,,app_user,"username, expires_at"
+selection_rule,一条候选筛选规则,"snapshot_id, owner_name, rule_name",,"app_user, dataset_snapshot, target","target_id, standard_type, max_nm"
+candidate_set,本地候选集合,"owner_name, request_key","owner_name, request_key",selection_rule,"snapshot_id, rule_name, name, request_hash, version, archived_at"
+candidate_member,集合内一个化合物,"owner_name, request_key, compound_id",,candidate_set,"reason, review_status"
+candidate_member_evidence,一条候选支持测定,"owner_name, request_key, activity_id",,candidate_set,
+audit_log,一次维护操作,event_id,,"app_user, candidate_set","actor, request_key, action, logged_at, old_value, new_value"

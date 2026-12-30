@@ -1,0 +1,202 @@
+[
+  {
+    "name": "catalog",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?limit=1",
+    "ok": true,
+    "sha256": "013b6736afee004d2b91754f78f155c8c0504aa430b03e796266f62a9ad345ed",
+    "retrieved_at": "2026-10-25T11:57:34.441106+00:00",
+    "total_count": 18552,
+    "sample": [
+      {
+        "id": "CHEMBL2074",
+        "name": "Maltase-glucoamylase",
+        "type": "SINGLE PROTEIN",
+        "taxon": 9606,
+        "component_count": 1,
+        "components": [
+          {
+            "id": 434,
+            "type": "PROTEIN",
+            "accession": "O43451"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "single_protein",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_type=SINGLE+PROTEIN&limit=1",
+    "ok": true,
+    "sha256": "54e30a150d3a601f2cdf6d0cecc36d4755d526a13f3f83cbcb7998dd9371b203",
+    "retrieved_at": "2026-10-25T11:57:34.057342+00:00",
+    "total_count": 11055,
+    "sample": [
+      {
+        "id": "CHEMBL2074",
+        "name": "Maltase-glucoamylase",
+        "type": "SINGLE PROTEIN",
+        "taxon": 9606,
+        "component_count": 1,
+        "components": [
+          {
+            "id": 434,
+            "type": "PROTEIN",
+            "accession": "O43451"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "protein_complex",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_type=PROTEIN+COMPLEX&limit=1",
+    "ok": true,
+    "sha256": "a27b2a3d3a39fcc9383351f6016513708473d6a7d09d8ac574849757075b53fa",
+    "retrieved_at": "2026-10-25T11:57:34.798643+00:00",
+    "total_count": 647,
+    "sample": [
+      {
+        "id": "CHEMBL612444",
+        "name": "Mitochondrial complex V; ATP synthase",
+        "type": "PROTEIN COMPLEX",
+        "taxon": 9913,
+        "component_count": 4,
+        "components": [
+          {
+            "id": 7146,
+            "type": "PROTEIN",
+            "accession": "P05632"
+          },
+          {
+            "id": 7147,
+            "type": "PROTEIN",
+            "accession": "P00829"
+          },
+          {
+            "id": 7148,
+            "type": "PROTEIN",
+            "accession": "P05631"
+          },
+          {
+            "id": 7149,
+            "type": "PROTEIN",
+            "accession": "P05630"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "protein_family",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_type=PROTEIN+FAMILY&limit=1",
+    "ok": true,
+    "sha256": "083efe6ded6c5ba8ae99b59f272bea8b671ac261458fa262553e3f45f4c747f4",
+    "retrieved_at": "2026-10-25T11:57:34.915781+00:00",
+    "total_count": 428,
+    "sample": [
+      {
+        "id": "CHEMBL1907606",
+        "name": "Mitogen-activated protein kinase; ERK1/ERK2",
+        "type": "PROTEIN FAMILY",
+        "taxon": 9606,
+        "component_count": 2,
+        "components": [
+          {
+            "id": 37,
+            "type": "PROTEIN",
+            "accession": "P27361"
+          },
+          {
+            "id": 40,
+            "type": "PROTEIN",
+            "accession": "P28482"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cell_line",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_type=CELL-LINE&limit=1",
+    "ok": true,
+    "sha256": "f3e0039b236d7e8f3434aad0ba84481cab00e124a51388e7d484d54f206690dd",
+    "retrieved_at": "2026-10-25T11:57:35.597934+00:00",
+    "total_count": 2000,
+    "sample": [
+      {
+        "id": "CHEMBL614508",
+        "name": "143B",
+        "type": "CELL-LINE",
+        "taxon": 9606,
+        "component_count": 0,
+        "components": []
+      }
+    ]
+  },
+  {
+    "name": "organism",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_type=ORGANISM&limit=1",
+    "ok": true,
+    "sha256": "6f5f83dcca382e4f1097c153413b7161b24ec557d2ca6c30f6fec8ed06f9446d",
+    "retrieved_at": "2026-10-25T11:57:35.998988+00:00",
+    "total_count": 2784,
+    "sample": [
+      {
+        "id": "CHEMBL612283",
+        "name": "Alternaria solani",
+        "type": "ORGANISM",
+        "taxon": 48100,
+        "component_count": 0,
+        "components": []
+      }
+    ]
+  },
+  {
+    "name": "dopamine_receptor",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL217.json",
+    "ok": true,
+    "sha256": "a776f57c123398b048370f76c58dbab794dd60c74748c3a54bf78942d04033c7",
+    "retrieved_at": "2026-10-25T11:57:36.382223+00:00",
+    "total_count": null,
+    "sample": [
+      {
+        "id": "CHEMBL217",
+        "name": "D(2) dopamine receptor",
+        "type": "SINGLE PROTEIN",
+        "taxon": 9606,
+        "component_count": 1,
+        "components": [
+          {
+            "id": 129,
+            "type": "PROTEIN",
+            "accession": "P14416"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "acetylcholinesterase",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL220.json",
+    "ok": true,
+    "sha256": "2de9287e5f9b8e2e9a17d1364c116a04eff79ec9ad75a271faf1d3b9775c372c",
+    "retrieved_at": "2026-10-25T11:57:36.329816+00:00",
+    "total_count": null,
+    "sample": [
+      {
+        "id": "CHEMBL220",
+        "name": "Acetylcholinesterase",
+        "type": "SINGLE PROTEIN",
+        "taxon": 9606,
+        "component_count": 1,
+        "components": [
+          {
+            "id": 357,
+            "type": "PROTEIN",
+            "accession": "P22303"
+          }
+        ]
+      }
+    ]
+  }
+]

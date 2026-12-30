@@ -1,0 +1,96 @@
+运行 backend/make_openapi.py
+OpenAPI verified 18 operations 32 schemas
+运行 -m unittest -v test_db test_web test_bulk test_full test_exports
+test_bounds_and_duplicate (test_db.ProjectTests) ... ok
+test_catalog (test_db.ProjectTests) ... ok
+test_confidence (test_db.ProjectTests) ... ok
+test_cross_snapshot (test_db.ProjectTests) ... ok
+test_exact (test_db.ProjectTests) ... ok
+test_explicit_mappings (test_db.ProjectTests) ... ok
+test_go (test_db.ProjectTests) ... ok
+test_reader (test_db.ProjectTests) ... ok
+test_related (test_db.ProjectTests) ... ok
+test_repeat (test_db.ProjectTests) ... ok
+test_retry_and_conflict (test_db.ProjectTests) ... ok
+test_sets (test_db.ProjectTests) ... ok
+test_stats (test_db.ProjectTests) ... ok
+test_summary (test_db.ProjectTests) ... ok
+test_trace (test_db.ProjectTests) ... ok
+test_transaction (test_db.ProjectTests) ... ok
+test_units (test_db.ProjectTests) ... ok
+test_version (test_db.ProjectTests) ... ok
+test_wrong_evidence (test_db.ProjectTests) ... ok
+test_admin (test_web.WebTests) ... ok
+test_forbidden (test_web.WebTests) ... ok
+test_home_mapping_summary (test_web.WebTests) ... ok
+test_home_timeout (test_web.WebTests) ... [2026-12-23 16:59:31,254] WARNING in server: 查询已中止 /api/1/resources
+ok
+test_login (test_web.WebTests) ... ok
+test_read (test_web.WebTests) ... ok
+test_resume (test_bulk.ImportTest) ... PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+快照 2：12 个靶点，14 个组件，14 条关联。
+样例快照 2 / ChEMBL_37 / 导入完成
+同一快照已导入，跳过重复写入。
+样例快照 2 / ChEMBL_37 / 同批次已核验，跳过写入
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+2026-12-23T16:59:32 1 document 1 1 False
+2026-12-23T16:59:32 1 document 1 1 True
+2026-12-23T16:59:32 1 compound 1 1 False
+2026-12-23T16:59:32 1 compound 2 2 False
+2026-12-23T16:59:32 1 compound 2 2 True
+2026-12-23T16:59:32 1 assay 1 1 False
+2026-12-23T16:59:32 1 assay 1 1 True
+2026-12-23T16:59:32 1 activity 1 1 False
+2026-12-23T16:59:32 1 activity 3 3 False
+2026-12-23T16:59:32 1 activity 3 3 True
+ok
+test_activity_paths (test_full.FullCatalog) ... ok
+test_catalog (test_full.FullCatalog) ... ok
+test_distribution (test_full.FullCatalog) ... ok
+test_filter (test_full.FullCatalog) ... ok
+test_rna (test_full.FullCatalog) ... ok
+test_all_rows (test_exports.Downloads) ... ok
+test_errors (test_exports.Downloads) ... ok
+test_filter (test_exports.Downloads) ... ok
+test_species (test_exports.Downloads) ... ok
+test_tss (test_exports.Downloads) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 9.179s
+
+OK
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+运行 verify_restore.py
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+tables 41 queries [4, 1, 4, 16, 12, 12, 0, 15, 2, 1]
+运行 deploy/verify.py
+nginx: the configuration file /tmp/dtr-i_dqbegz/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-i_dqbegz/nginx.conf test is successful
+nginx: the configuration file /tmp/dtr-rlt05blt/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-rlt05blt/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed
+运行 learn/deploy_api_todo.py all
+D1 待填写
+D2 待填写
+D3 待填写
+D4 待填写
+D5 待填写
+D6 待填写
+运行 learn/check_sql.py
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+React 专项回归与端口实测见 React验收.txt。

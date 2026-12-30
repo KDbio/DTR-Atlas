@@ -1,0 +1,75 @@
+﻿表或物化视图,索引,定义
+aa_sequence,aa_sequence_pkey,CREATE UNIQUE INDEX aa_sequence_pkey ON drugtarget.aa_sequence USING btree (aa_sha256)
+activity,activity_assay_type,"CREATE INDEX activity_assay_type ON drugtarget.activity USING btree (snapshot_id, assay_id, standard_type)"
+activity,activity_by_assay_id,"CREATE INDEX activity_by_assay_id ON drugtarget.activity USING btree (snapshot_id, assay_id, activity_id)"
+activity,activity_compound,"CREATE INDEX activity_compound ON drugtarget.activity USING btree (snapshot_id, compound_id)"
+activity,activity_doc,"CREATE INDEX activity_doc ON drugtarget.activity USING btree (snapshot_id, document_id)"
+activity,activity_exact_nm,"CREATE INDEX activity_exact_nm ON drugtarget.activity USING btree (snapshot_id, assay_id, standard_type, to_nm(standard_value, standard_units)) INCLUDE (activity_id, compound_id) WHERE ((standard_relation = '='::text) AND (potential_duplicate IS FALSE) AND (data_validity_comment IS NULL) AND (to_nm(standard_value, standard_units) > (0)::numeric) AND (standard_value < 'Infinity'::numeric))"
+activity,activity_member_key,"CREATE UNIQUE INDEX activity_member_key ON drugtarget.activity USING btree (snapshot_id, activity_id, compound_id)"
+activity,activity_pkey,"CREATE UNIQUE INDEX activity_pkey ON drugtarget.activity USING btree (snapshot_id, activity_id)"
+annotation,annotation_pkey,"CREATE UNIQUE INDEX annotation_pkey ON drugtarget.annotation USING btree (snapshot_id, annotation_id)"
+annotation,annotation_protein,"CREATE INDEX annotation_protein ON drugtarget.annotation USING btree (snapshot_id, accession)"
+annotation,annotation_term,"CREATE INDEX annotation_term ON drugtarget.annotation USING btree (snapshot_id, go_id)"
+annotation_reference,annotation_reference_pkey,"CREATE UNIQUE INDEX annotation_reference_pkey ON drugtarget.annotation_reference USING btree (snapshot_id, annotation_id, reference_id)"
+app_user,app_user_pkey,CREATE UNIQUE INDEX app_user_pkey ON drugtarget.app_user USING btree (username)
+assay,assay_pkey,"CREATE UNIQUE INDEX assay_pkey ON drugtarget.assay USING btree (snapshot_id, assay_id)"
+assay,assay_target,"CREATE INDEX assay_target ON drugtarget.assay USING btree (snapshot_id, target_id, assay_id)"
+audit_log,audit_log_pkey,CREATE UNIQUE INDEX audit_log_pkey ON drugtarget.audit_log USING btree (event_id)
+batch_manifest,batch_manifest_pkey,CREATE UNIQUE INDEX batch_manifest_pkey ON drugtarget.batch_manifest USING btree (batch_key)
+bulk_checkpoint,bulk_checkpoint_pkey,"CREATE UNIQUE INDEX bulk_checkpoint_pkey ON drugtarget.bulk_checkpoint USING btree (snapshot_id, job)"
+candidate_member,candidate_member_pkey,"CREATE UNIQUE INDEX candidate_member_pkey ON drugtarget.candidate_member USING btree (owner_name, request_key, compound_id)"
+candidate_member_evidence,candidate_member_evidence_pkey,"CREATE UNIQUE INDEX candidate_member_evidence_pkey ON drugtarget.candidate_member_evidence USING btree (owner_name, request_key, activity_id)"
+candidate_set,candidate_set_owner_name_request_key_key,"CREATE UNIQUE INDEX candidate_set_owner_name_request_key_key ON drugtarget.candidate_set USING btree (owner_name, request_key)"
+candidate_set,candidate_set_pkey,"CREATE UNIQUE INDEX candidate_set_pkey ON drugtarget.candidate_set USING btree (owner_name, request_key)"
+cdna,cdna_pkey,"CREATE UNIQUE INDEX cdna_pkey ON drugtarget.cdna USING btree (snapshot_id, transcript_id)"
+component,component_accession,"CREATE INDEX component_accession ON drugtarget.component USING btree (snapshot_id, accession)"
+component,component_pkey,"CREATE UNIQUE INDEX component_pkey ON drugtarget.component USING btree (snapshot_id, chembl_component_id)"
+component_sequence,component_sequence_hash,CREATE INDEX component_sequence_hash ON drugtarget.component_sequence USING btree (aa_sha256)
+component_sequence,component_sequence_pkey,"CREATE UNIQUE INDEX component_sequence_pkey ON drugtarget.component_sequence USING btree (snapshot_id, chembl_component_id)"
+compound,compound_has_name,"CREATE INDEX compound_has_name ON drugtarget.compound USING btree (snapshot_id, compound_id) INCLUDE (name) WHERE (name IS NOT NULL)"
+compound,compound_named,"CREATE INDEX compound_named ON drugtarget.compound USING btree (snapshot_id, compound_id) WHERE (max_phase >= 0.5)"
+compound,compound_pkey,"CREATE UNIQUE INDEX compound_pkey ON drugtarget.compound USING btree (snapshot_id, compound_id)"
+credential,credential_pkey,CREATE UNIQUE INDEX credential_pkey ON drugtarget.credential USING btree (username)
+dataset_snapshot,dataset_snapshot_manifest_sha256_key,CREATE UNIQUE INDEX dataset_snapshot_manifest_sha256_key ON drugtarget.dataset_snapshot USING btree (manifest_sha256)
+dataset_snapshot,dataset_snapshot_pkey,CREATE UNIQUE INDEX dataset_snapshot_pkey ON drugtarget.dataset_snapshot USING btree (snapshot_id)
+document,document_pkey,"CREATE UNIQUE INDEX document_pkey ON drugtarget.document USING btree (snapshot_id, document_id)"
+enrichment_record,enrichment_record_pkey,"CREATE UNIQUE INDEX enrichment_record_pkey ON drugtarget.enrichment_record USING btree (snapshot_id, chembl_component_id, provider)"
+esm_feature,esm_feature_pkey,"CREATE UNIQUE INDEX esm_feature_pkey ON drugtarget.esm_feature USING btree (aa_sha256, model_key)"
+esm_model,esm_model_pkey,CREATE UNIQUE INDEX esm_model_pkey ON drugtarget.esm_model USING btree (model_key)
+gene,gene_pkey,"CREATE UNIQUE INDEX gene_pkey ON drugtarget.gene USING btree (snapshot_id, gene_id)"
+gene,gene_symbol_search,"CREATE INDEX gene_symbol_search ON drugtarget.gene USING btree (snapshot_id, upper(symbol))"
+go_term,go_term_pkey,"CREATE UNIQUE INDEX go_term_pkey ON drugtarget.go_term USING btree (snapshot_id, go_id)"
+import_batch,import_batch_pkey,"CREATE UNIQUE INDEX import_batch_pkey ON drugtarget.import_batch USING btree (snapshot_id, batch_key)"
+import_reject,import_reject_pkey,"CREATE UNIQUE INDEX import_reject_pkey ON drugtarget.import_reject USING btree (snapshot_id, batch_key, file_label, record_key)"
+isoform,isoform_accession,"CREATE INDEX isoform_accession ON drugtarget.isoform USING btree (snapshot_id, accession)"
+isoform,isoform_pkey,"CREATE UNIQUE INDEX isoform_pkey ON drugtarget.isoform USING btree (snapshot_id, isoform_id)"
+mechanism,mechanism_compound,"CREATE INDEX mechanism_compound ON drugtarget.mechanism USING btree (snapshot_id, compound_id)"
+mechanism,mechanism_pkey,"CREATE UNIQUE INDEX mechanism_pkey ON drugtarget.mechanism USING btree (snapshot_id, mechanism_id)"
+mechanism,mechanism_target,"CREATE INDEX mechanism_target ON drugtarget.mechanism USING btree (snapshot_id, target_id)"
+mv_mapping_counts,mv_mapping_counts_key,"CREATE UNIQUE INDEX mv_mapping_counts_key ON drugtarget.mv_mapping_counts USING btree (snapshot_id, mapping_status)"
+protein,protein_pkey,"CREATE UNIQUE INDEX protein_pkey ON drugtarget.protein USING btree (snapshot_id, accession)"
+protein_symbol,protein_symbol_pkey,"CREATE UNIQUE INDEX protein_symbol_pkey ON drugtarget.protein_symbol USING btree (snapshot_id, accession)"
+protein_transcript_map,map_transcript_search,"CREATE INDEX map_transcript_search ON drugtarget.protein_transcript_map USING btree (snapshot_id, transcript_id)"
+protein_transcript_map,protein_transcript_map_pkey,"CREATE UNIQUE INDEX protein_transcript_map_pkey ON drugtarget.protein_transcript_map USING btree (snapshot_id, isoform_id, transcript_id)"
+rna_xref,rna_xref_pkey,"CREATE UNIQUE INDEX rna_xref_pkey ON drugtarget.rna_xref USING btree (snapshot_id, accession, transcript_id, isoform_label)"
+rna_xref,rna_xref_t,"CREATE INDEX rna_xref_t ON drugtarget.rna_xref USING btree (snapshot_id, transcript_id)"
+selection_rule,selection_rule_pkey,"CREATE UNIQUE INDEX selection_rule_pkey ON drugtarget.selection_rule USING btree (snapshot_id, owner_name, rule_name)"
+source_file,source_file_pkey,CREATE UNIQUE INDEX source_file_pkey ON drugtarget.source_file USING btree (source_file_id)
+source_file,source_file_snapshot_id_file_label_key,"CREATE UNIQUE INDEX source_file_snapshot_id_file_label_key ON drugtarget.source_file USING btree (snapshot_id, file_label)"
+source_file,source_file_snapshot_id_source_file_id_key,"CREATE UNIQUE INDEX source_file_snapshot_id_source_file_id_key ON drugtarget.source_file USING btree (snapshot_id, source_file_id)"
+target,target_by_type_and_taxon,"CREATE INDEX target_by_type_and_taxon ON drugtarget.target USING btree (snapshot_id, target_type, taxon_id)"
+target,target_pkey,"CREATE UNIQUE INDEX target_pkey ON drugtarget.target USING btree (snapshot_id, chembl_id)"
+target_component,component_targets,"CREATE INDEX component_targets ON drugtarget.target_component USING btree (snapshot_id, chembl_component_id)"
+target_component,target_component_pkey,"CREATE UNIQUE INDEX target_component_pkey ON drugtarget.target_component USING btree (snapshot_id, chembl_id, chembl_component_id)"
+taxon,taxon_pkey,"CREATE UNIQUE INDEX taxon_pkey ON drugtarget.taxon USING btree (snapshot_id, taxon_id)"
+taxon_alias,taxon_alias_pkey,"CREATE UNIQUE INDEX taxon_alias_pkey ON drugtarget.taxon_alias USING btree (snapshot_id, taxon_id, source_name)"
+transcript,transcript_gene,"CREATE INDEX transcript_gene ON drugtarget.transcript USING btree (snapshot_id, gene_id)"
+transcript,transcript_pkey,"CREATE UNIQUE INDEX transcript_pkey ON drugtarget.transcript USING btree (snapshot_id, transcript_id)"
+transcript,transcript_translation,"CREATE INDEX transcript_translation ON drugtarget.transcript USING btree (snapshot_id, translation_id) WHERE (translation_id IS NOT NULL)"
+translation,translation_pkey,"CREATE UNIQUE INDEX translation_pkey ON drugtarget.translation USING btree (snapshot_id, translation_id)"
+tss_biosample,tss_biosample_pkey,CREATE UNIQUE INDEX tss_biosample_pkey ON drugtarget.tss_biosample USING btree (term_id)
+tss_experiment,tss_experiment_pkey,CREATE UNIQUE INDEX tss_experiment_pkey ON drugtarget.tss_experiment USING btree (experiment)
+tss_peak,tss_peak_interval,"CREATE INDEX tss_peak_interval ON drugtarget.tss_peak USING gist (int4range(start0, end0, '[)'::text))"
+tss_peak,tss_peak_pkey,"CREATE UNIQUE INDEX tss_peak_pkey ON drugtarget.tss_peak USING btree (snapshot_id, file_label, line_no)"
+tss_track,tss_track_pkey,"CREATE UNIQUE INDEX tss_track_pkey ON drugtarget.tss_track USING btree (snapshot_id, file_label)"
+web_session,web_session_pkey,CREATE UNIQUE INDEX web_session_pkey ON drugtarget.web_session USING btree (token_hash)

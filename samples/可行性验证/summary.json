@@ -1,0 +1,517 @@
+{
+  "successful_requests": 14,
+  "total_requests": 14,
+  "targets": [
+    {
+      "id": "CHEMBL203",
+      "name": "Epidermal growth factor receptor",
+      "type": "SINGLE PROTEIN",
+      "tax_id": 9606,
+      "components": [
+        {
+          "accession": "P00533",
+          "component_type": "PROTEIN"
+        }
+      ]
+    },
+    {
+      "id": "CHEMBL1824",
+      "name": "Receptor tyrosine-protein kinase erbB-2",
+      "type": "SINGLE PROTEIN",
+      "tax_id": 9606,
+      "components": [
+        {
+          "accession": "P04626",
+          "component_type": "PROTEIN"
+        }
+      ]
+    },
+    {
+      "id": "CHEMBL279",
+      "name": "Vascular endothelial growth factor receptor 2",
+      "type": "SINGLE PROTEIN",
+      "tax_id": 9606,
+      "components": [
+        {
+          "accession": "P35968",
+          "component_type": "PROTEIN"
+        }
+      ]
+    },
+    {
+      "id": "CHEMBL3717",
+      "name": "Hepatocyte growth factor receptor",
+      "type": "SINGLE PROTEIN",
+      "tax_id": 9606,
+      "components": [
+        {
+          "accession": "P08581",
+          "component_type": "PROTEIN"
+        }
+      ]
+    },
+    {
+      "id": "CHEMBL4247",
+      "name": "ALK tyrosine kinase receptor",
+      "type": "SINGLE PROTEIN",
+      "tax_id": 9606,
+      "components": [
+        {
+          "accession": "Q9UM73",
+          "component_type": "PROTEIN"
+        }
+      ]
+    }
+  ],
+  "chembl": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "ensembl": {
+    "releases": [
+      116
+    ]
+  },
+  "egfr_gene": {
+    "id": "ENSG00000146648",
+    "version": 23,
+    "assembly": "GRCh38",
+    "transcript_count": 23,
+    "protein_coding_count": 16,
+    "canonical_transcript": "ENST00000275493.7"
+  },
+  "activities_total_before_quality_filter": 24925,
+  "activities_first_five": [
+    {
+      "activity_id": 32260,
+      "molecule_chembl_id": "CHEMBL68920",
+      "assay_chembl_id": "CHEMBL674637",
+      "document_chembl_id": "CHEMBL1134862",
+      "type": "IC50",
+      "value": "0.041",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "41.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 32267,
+      "molecule_chembl_id": "CHEMBL69960",
+      "assay_chembl_id": "CHEMBL674637",
+      "document_chembl_id": "CHEMBL1134862",
+      "type": "IC50",
+      "value": "0.17",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "170.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 32680,
+      "molecule_chembl_id": "CHEMBL137635",
+      "assay_chembl_id": "CHEMBL677833",
+      "document_chembl_id": "CHEMBL1145114",
+      "type": "IC50",
+      "value": "9.3",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "9300.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 32770,
+      "molecule_chembl_id": "CHEMBL306988",
+      "assay_chembl_id": "CHEMBL674643",
+      "document_chembl_id": "CHEMBL1124610",
+      "type": "IC50",
+      "value": "500.0",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "500000.0",
+      "standard_units": "nM",
+      "data_validity_comment": "Outside typical range",
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 32772,
+      "molecule_chembl_id": "CHEMBL66879",
+      "assay_chembl_id": "CHEMBL674643",
+      "document_chembl_id": "CHEMBL1124610",
+      "type": "IC50",
+      "value": "3000.0",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "3000000.0",
+      "standard_units": "nM",
+      "data_validity_comment": "Outside typical range",
+      "potential_duplicate": 0
+    }
+  ],
+  "assay": {
+    "assay_chembl_id": "CHEMBL674637",
+    "target_chembl_id": "CHEMBL203",
+    "assay_type": "B",
+    "confidence_score": 8,
+    "relationship_type": "H",
+    "description": "Inhibitory activity towards tyrosine phosphorylation for the epidermal growth factor-receptor kinase",
+    "variant_sequence": null
+  },
+  "uniprot_ensembl_xrefs": [
+    {
+      "database": "Ensembl",
+      "id": "ENST00000275493.7",
+      "properties": [
+        {
+          "key": "ProteinId",
+          "value": "ENSP00000275493.2"
+        },
+        {
+          "key": "GeneId",
+          "value": "ENSG00000146648.22"
+        }
+      ],
+      "isoformId": "P00533-1"
+    },
+    {
+      "database": "Ensembl",
+      "id": "ENST00000342916.7",
+      "properties": [
+        {
+          "key": "ProteinId",
+          "value": "ENSP00000342376.3"
+        },
+        {
+          "key": "GeneId",
+          "value": "ENSG00000146648.22"
+        }
+      ],
+      "isoformId": "P00533-4"
+    },
+    {
+      "database": "Ensembl",
+      "id": "ENST00000344576.7",
+      "properties": [
+        {
+          "key": "ProteinId",
+          "value": "ENSP00000345973.2"
+        },
+        {
+          "key": "GeneId",
+          "value": "ENSG00000146648.22"
+        }
+      ],
+      "isoformId": "P00533-3"
+    },
+    {
+      "database": "Ensembl",
+      "id": "ENST00000420316.6",
+      "properties": [
+        {
+          "key": "ProteinId",
+          "value": "ENSP00000413843.2"
+        },
+        {
+          "key": "GeneId",
+          "value": "ENSG00000146648.22"
+        }
+      ],
+      "isoformId": "P00533-2"
+    }
+  ],
+  "go_sample": {
+    "numberOfHits": 969,
+    "results": [
+      {
+        "id": "UniProtKB:P00533!447040708",
+        "geneProductId": "UniProtKB:P00533",
+        "qualifier": "acts_upstream_of",
+        "goId": "GO:1900087",
+        "goName": null,
+        "goEvidence": "IMP",
+        "goAspect": "biological_process",
+        "evidenceCode": "ECO:0000315",
+        "reference": "PMID:18483258",
+        "withFrom": null,
+        "taxonId": 9606,
+        "taxonName": null,
+        "assignedBy": "BHF-UCL",
+        "extensions": null,
+        "targetSets": [
+          "BHF-UCL",
+          "Exosome",
+          "KRUK",
+          "ReferenceGenome"
+        ],
+        "symbol": "EGFR",
+        "date": "20241216",
+        "synonyms": null,
+        "name": null
+      },
+      {
+        "id": "UniProtKB:P00533!447040709",
+        "geneProductId": "UniProtKB:P00533",
+        "qualifier": "acts_upstream_of_or_within",
+        "goId": "GO:0007166",
+        "goName": null,
+        "goEvidence": "IDA",
+        "goAspect": "biological_process",
+        "evidenceCode": "ECO:0000314",
+        "reference": "PMID:7736574",
+        "withFrom": null,
+        "taxonId": 9606,
+        "taxonName": null,
+        "assignedBy": "MGI",
+        "extensions": null,
+        "targetSets": [
+          "BHF-UCL",
+          "Exosome",
+          "KRUK",
+          "ReferenceGenome"
+        ],
+        "symbol": "EGFR",
+        "date": "20101102",
+        "synonyms": null,
+        "name": null
+      },
+      {
+        "id": "UniProtKB:P00533!447040710",
+        "geneProductId": "UniProtKB:P00533",
+        "qualifier": "acts_upstream_of_or_within",
+        "goId": "GO:0007173",
+        "goName": null,
+        "goEvidence": "IDA",
+        "goAspect": "biological_process",
+        "evidenceCode": "ECO:0000314",
+        "reference": "PMID:7736574",
+        "withFrom": null,
+        "taxonId": 9606,
+        "taxonName": null,
+        "assignedBy": "MGI",
+        "extensions": null,
+        "targetSets": [
+          "BHF-UCL",
+          "Exosome",
+          "KRUK",
+          "ReferenceGenome"
+        ],
+        "symbol": "EGFR",
+        "date": "20101102",
+        "synonyms": null,
+        "name": null
+      },
+      {
+        "id": "UniProtKB:P00533!447040711",
+        "geneProductId": "UniProtKB:P00533",
+        "qualifier": "acts_upstream_of_or_within",
+        "goId": "GO:0007173",
+        "goName": null,
+        "goEvidence": "IDA",
+        "goAspect": "biological_process",
+        "evidenceCode": "ECO:0000314",
+        "reference": "PMID:9890893",
+        "withFrom": null,
+        "taxonId": 9606,
+        "taxonName": null,
+        "assignedBy": "MGI",
+        "extensions": null,
+        "targetSets": [
+          "BHF-UCL",
+          "Exosome",
+          "KRUK",
+          "ReferenceGenome"
+        ],
+        "symbol": "EGFR",
+        "date": "20220304",
+        "synonyms": null,
+        "name": null
+      },
+      {
+        "id": "UniProtKB:P00533!447040712",
+        "geneProductId": "UniProtKB:P00533",
+        "qualifier": "acts_upstream_of_or_within",
+        "goId": "GO:0008284",
+        "goName": null,
+        "goEvidence": "IDA",
+        "goAspect": "biological_process",
+        "evidenceCode": "ECO:0000314",
+        "reference": "PMID:7736574",
+        "withFrom": null,
+        "taxonId": 9606,
+        "taxonName": null,
+        "assignedBy": "MGI",
+        "extensions": null,
+        "targetSets": [
+          "BHF-UCL",
+          "Exosome",
+          "KRUK",
+          "ReferenceGenome"
+        ],
+        "symbol": "EGFR",
+        "date": "20101102",
+        "synonyms": null,
+        "name": null
+      }
+    ],
+    "pageInfo": {
+      "resultsPerPage": 5,
+      "current": 1,
+      "total": 194
+    }
+  },
+  "sequence": {
+    "id": "ENST00000275493",
+    "molecule": "dna",
+    "length": 9905,
+    "alphabet": [
+      "A",
+      "C",
+      "G",
+      "T"
+    ]
+  },
+  "strict_assay_total": 4995,
+  "strict_activity_sample": [
+    {
+      "activity_id": 2228674,
+      "molecule_chembl_id": "CHEMBL607707",
+      "assay_chembl_id": "CHEMBL1003097",
+      "document_chembl_id": "CHEMBL1156626",
+      "type": "IC50",
+      "value": "38.5",
+      "units": "nM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "38.5",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 1
+    },
+    {
+      "activity_id": 2316195,
+      "molecule_chembl_id": "CHEMBL464721",
+      "assay_chembl_id": "CHEMBL1005068",
+      "document_chembl_id": "CHEMBL1145687",
+      "type": "IC50",
+      "value": "1.6",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "1600.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 2567844,
+      "molecule_chembl_id": "CHEMBL255871",
+      "assay_chembl_id": "CHEMBL1007322",
+      "document_chembl_id": "CHEMBL1155952",
+      "type": "IC50",
+      "value": "0.008",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "8.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 1
+    },
+    {
+      "activity_id": 2567849,
+      "molecule_chembl_id": "CHEMBL525725",
+      "assay_chembl_id": "CHEMBL1007322",
+      "document_chembl_id": "CHEMBL1155952",
+      "type": "IC50",
+      "value": "0.049",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "49.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    },
+    {
+      "activity_id": 2567850,
+      "molecule_chembl_id": "CHEMBL497863",
+      "assay_chembl_id": "CHEMBL1007322",
+      "document_chembl_id": "CHEMBL1155952",
+      "type": "IC50",
+      "value": "0.052",
+      "units": "uM",
+      "relation": "=",
+      "standard_type": "IC50",
+      "standard_relation": "=",
+      "standard_value": "52.0",
+      "standard_units": "nM",
+      "data_validity_comment": null,
+      "potential_duplicate": 0
+    }
+  ],
+  "go_term": {
+    "numberOfHits": 1,
+    "results": [
+      {
+        "id": "GO:1900087",
+        "isObsolete": false,
+        "name": "positive regulation of G1/S transition of mitotic cell cycle",
+        "definition": {
+          "text": "Any signaling pathway that increases or activates a cell cycle cyclin-dependent protein kinase to modulate the switch from G1 phase to S phase of the mitotic cell cycle."
+        },
+        "synonyms": [
+          {
+            "name": "activation of G1/S transition of mitotic cell cycle",
+            "type": "narrow"
+          },
+          {
+            "name": "up regulation of G1/S transition of mitotic cell cycle",
+            "type": "exact"
+          },
+          {
+            "name": "up-regulation of G1/S transition of mitotic cell cycle",
+            "type": "exact"
+          },
+          {
+            "name": "upregulation of G1/S transition of mitotic cell cycle",
+            "type": "exact"
+          }
+        ],
+        "children": [
+          {
+            "id": "GO:0007089",
+            "relation": "is_a"
+          }
+        ],
+        "aspect": "biological_process",
+        "usage": "Unrestricted"
+      }
+    ],
+    "pageInfo": null
+  }
+}

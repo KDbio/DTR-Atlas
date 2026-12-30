@@ -1,0 +1,131 @@
+﻿名称,类型,查询定义
+mv_mapping_counts,物化视图," SELECT v_mapping.snapshot_id,
+    v_mapping.mapping_status,
+    count(*) AS n
+   FROM v_mapping
+  GROUP BY v_mapping.snapshot_id, v_mapping.mapping_status;"
+v_exact_eligible_activity,普通视图," SELECT a.snapshot_id,
+    a.activity_id,
+    a.compound_id,
+    a.assay_id,
+    s.target_id,
+    a.standard_type,
+    to_nm(a.standard_value, a.standard_units) AS value_nm
+   FROM activity a
+     JOIN assay s USING (snapshot_id, assay_id)
+  WHERE a.standard_relation = '='::text AND a.potential_duplicate IS FALSE AND a.data_validity_comment IS NULL AND to_nm(a.standard_value, a.standard_units) > 0::numeric AND a.standard_value < 'Infinity'::numeric;"
+v_mapping,普通视图," SELECT m.snapshot_id,
+    m.transcript_id,
+    m.isoform_id,
+    m.ref_transcript_version,
+    m.ref_gene_id,
+    m.ref_gene_version,
+    m.ref_translation_id,
+    m.ref_translation_version,
+    m.file_label,
+    i.accession,
+    t.version AS transcript_version,
+    t.translation_id,
+    p.version AS translation_version,
+    t.gene_id,
+    g.version AS gene_version,
+        CASE
+            WHEN m.ref_gene_id IS DISTINCT FROM g.gene_id OR m.ref_translation_id IS DISTINCT FROM t.translation_id OR m.ref_translation_id IS NULL OR m.ref_transcript_version IS NULL OR m.ref_translation_version IS NULL OR t.version IS NULL OR p.version IS NULL THEN 'ambiguous'::text
+            WHEN m.ref_transcript_version <> t.version OR m.ref_translation_version <> p.version THEN 'version_mismatch'::text
+            ELSE 'verified'::text
+        END AS mapping_status,
+    m.ref_gene_version <> g.version AS gene_version_differs
+   FROM protein_transcript_map m
+     JOIN isoform i USING (snapshot_id, isoform_id)
+     JOIN transcript t USING (snapshot_id, transcript_id)
+     JOIN gene g USING (snapshot_id, gene_id)
+     LEFT JOIN translation p USING (snapshot_id, translation_id);"
+v_member_evidence,普通视图," SELECT s.snapshot_id,
+    e.owner_name,
+    e.request_key,
+    a.compound_id,
+    a.activity_id
+   FROM candidate_member_evidence e
+     JOIN candidate_set s USING (owner_name, request_key)
+     JOIN activity a USING (snapshot_id, activity_id);"
+v_rejection_counts,普通视图," SELECT import_reject.snapshot_id,
+    split_part(import_reject.record_key, ':'::text, 1) AS origin,
+    count(*) AS rejected
+   FROM import_reject
+  GROUP BY import_reject.snapshot_id, (split_part(import_reject.record_key, ':'::text, 1));"
+v_target,普通视图," SELECT t.snapshot_id,
+    t.chembl_id,
+    t.name,
+    t.target_type,
+    COALESCE(x.organism, t.unclassified_name) AS organism,
+    t.taxon_id,
+    t.file_label
+   FROM target t
+     LEFT JOIN taxon x USING (snapshot_id, taxon_id);"
+v_target_evidence_summary,普通视图," WITH stats AS (
+         SELECT s.snapshot_id,
+            s.target_id,
+            a.standard_type,
+            count(*) AS measurements,
+            count(DISTINCT a.compound_id) AS compounds
+           FROM assay s
+             JOIN activity a USING (snapshot_id, assay_id)
+          GROUP BY s.snapshot_id, s.target_id, a.standard_type
+        )
+ SELECT t.snapshot_id,
+    t.chembl_id,
+    stats.standard_type,
+    COALESCE(stats.measurements, 0::bigint) AS measurements,
+    COALESCE(stats.compounds, 0::bigint) AS compounds
+   FROM target t
+     LEFT JOIN stats ON t.snapshot_id = stats.snapshot_id AND t.chembl_id = stats.target_id;"
+v_target_transcript_summary,普通视图," WITH coverage AS (
+         SELECT t.snapshot_id,
+            t.chembl_id,
+            count(DISTINCT c.chembl_component_id) AS proteins,
+            count(DISTINCT c.chembl_component_id) FILTER (WHERE COALESCE(e.status, 'pending'::text) = 'pending'::text) AS pending,
+            count(DISTINCT ROW(m.accession, m.transcript_id, m.isoform_id)) FILTER (WHERE m.mapping_status = 'verified'::text) AS verified,
+            count(DISTINCT ROW(m.accession, m.transcript_id, m.isoform_id)) FILTER (WHERE m.mapping_status = 'version_mismatch'::text) AS mismatches,
+            count(m.transcript_id) FILTER (WHERE m.mapping_status = 'ambiguous'::text) AS ambiguous
+           FROM target t
+             LEFT JOIN target_component tc USING (snapshot_id, chembl_id)
+             LEFT JOIN component c ON c.snapshot_id = tc.snapshot_id AND c.chembl_component_id = tc.chembl_component_id AND c.component_type = 'PROTEIN'::text
+             LEFT JOIN enrichment_record e ON e.snapshot_id = c.snapshot_id AND e.chembl_component_id = c.chembl_component_id AND e.provider = 'Ensembl'::text
+             LEFT JOIN v_mapping m ON m.snapshot_id = c.snapshot_id AND m.accession = c.accession
+          GROUP BY t.snapshot_id, t.chembl_id
+        )
+ SELECT coverage.snapshot_id,
+    coverage.chembl_id,
+    coverage.proteins,
+    coverage.pending,
+    coverage.verified,
+    coverage.mismatches,
+    coverage.ambiguous,
+        CASE
+            WHEN coverage.proteins = 0 THEN 'not_applicable'::text
+            WHEN coverage.verified > 0 THEN 'verified'::text
+            WHEN coverage.mismatches > 0 THEN 'version_mismatch'::text
+            WHEN coverage.ambiguous > 0 THEN 'ambiguous'::text
+            WHEN coverage.pending > 0 THEN 'pending'::text
+            ELSE 'unmapped'::text
+        END AS status
+   FROM coverage;"
+v_transcript_start,普通视图," SELECT t.snapshot_id,
+    t.gene_id,
+    g.symbol,
+    g.species,
+    g.assembly,
+    g.region,
+    t.transcript_id,
+    t.version,
+    t.strand,
+        CASE
+            WHEN t.strand = 1 THEN t.start_pos
+            WHEN t.strand = '-1'::integer THEN t.end_pos
+            ELSE NULL::bigint
+        END AS tss1,
+    t.is_canonical,
+    t.biotype,
+    t.file_label
+   FROM transcript t
+     JOIN gene g USING (snapshot_id, gene_id);"

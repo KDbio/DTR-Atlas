@@ -1,0 +1,9 @@
+nginx: the configuration file /tmp/dtr-0raebapk/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-0raebapk/nginx.conf test is successful
+snapshot, component, unique, encoded [(1, 14, 14, 14), (10, 12325, 12216, 12325)]
+PASS token roundtrip and embedding shapes 12216 7281742
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS FASTA P00533 1210
+PASS NPZ P00533 (1210, 320) sequence, tokens, residue matrix, mean
+PASS NPZ Q8WZ42 (34350, 320) sequence, tokens, residue matrix, mean
+PASS display, mobile, target, merged mechanisms, errors, shutdown

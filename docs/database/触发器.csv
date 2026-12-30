@@ -1,0 +1,9 @@
+﻿表,名称,定义
+activity,freeze_activity,"CREATE TRIGGER freeze_activity BEFORE DELETE OR UPDATE OF snapshot_id, activity_id, compound_id ON drugtarget.activity FOR EACH ROW EXECUTE FUNCTION immutable_identity()"
+candidate_member,freeze_member,"CREATE TRIGGER freeze_member BEFORE DELETE OR UPDATE OF owner_name, request_key, compound_id ON drugtarget.candidate_member FOR EACH ROW EXECUTE FUNCTION immutable_identity()"
+candidate_member,validate_member,CREATE TRIGGER validate_member BEFORE INSERT ON drugtarget.candidate_member FOR EACH ROW EXECUTE FUNCTION validate_candidate()
+candidate_member_evidence,validate_evidence,CREATE TRIGGER validate_evidence BEFORE INSERT OR UPDATE ON drugtarget.candidate_member_evidence FOR EACH ROW EXECUTE FUNCTION validate_candidate()
+candidate_set,freeze_set,"CREATE TRIGGER freeze_set BEFORE UPDATE OF snapshot_id, owner_name, request_key, rule_name ON drugtarget.candidate_set FOR EACH ROW EXECUTE FUNCTION immutable_identity()"
+compound,freeze_compound,"CREATE TRIGGER freeze_compound BEFORE DELETE OR UPDATE OF snapshot_id, compound_id ON drugtarget.compound FOR EACH ROW EXECUTE FUNCTION immutable_identity()"
+esm_feature,validate_feature_shape,CREATE TRIGGER validate_feature_shape BEFORE INSERT OR UPDATE ON drugtarget.esm_feature FOR EACH ROW EXECUTE FUNCTION check_feature_shape()
+selection_rule,freeze_rule,CREATE TRIGGER freeze_rule BEFORE UPDATE ON drugtarget.selection_rule FOR EACH ROW EXECUTE FUNCTION immutable_identity()

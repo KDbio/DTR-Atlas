@@ -1,0 +1,1 @@
+{"page_meta": {"limit": 1, "next": "/chembl/api/data/target.json?limit=1&offset=1&target_type=CELL-LINE", "offset": 0, "previous": null, "total_count": 2000}, "targets": [{"cross_references": [], "organism": "Homo sapiens", "pref_name": "143B", "species_group_flag": false, "target_chembl_id": "CHEMBL614508", "target_components": [], "target_type": "CELL-LINE", "tax_id": 9606}]}

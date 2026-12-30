@@ -1,0 +1,110 @@
+{
+  "snapshot": 10,
+  "queries": {
+    "activity_flags": "select count(*),count(*) filter(where potential_duplicate),count(*) filter(where potential_duplicate is null) from activity where snapshot_id=10",
+    "go_visible": "select count(*),coalesce(sum(n-1),0)::bigint from (select count(*) n from annotation where snapshot_id=10 group by accession,go_id,evidence,assigned_by having count(*)>1)x",
+    "go_multi": "select count(*),coalesce(sum(n-1),0)::bigint from (select count(*) n from annotation where snapshot_id=10 group by accession,go_id having count(*)>1)x",
+    "mechanisms": "select count(*),coalesce(sum(n-1),0)::bigint from (select count(*) n from mechanism where snapshot_id=10 group by compound_id,target_id,action_type,description having count(*)>1)x",
+    "duplicate_protein": "select count(*),count(distinct accession) from protein where snapshot_id=10",
+    "peak_count": "select count(*),count(distinct file_label) from tss_peak where snapshot_id=10",
+    "peak_within_file": "select count(*),coalesce(sum(n-1),0)::bigint from (select count(*) n from tss_peak where snapshot_id=10 group by file_label,chrom,start0,end0,strand,bed_score having count(*)>1)x",
+    "peak_files": "select count(*),count(distinct md5sum) from tss_track where snapshot_id=10",
+    "EGFR": "select count(*),count(distinct a.compound_id),count(distinct a.assay_id),count(distinct (a.compound_id,a.standard_type,a.standard_relation,a.standard_value,a.standard_units,coalesce(a.document_id,s.document_id))) from activity a join assay s using(snapshot_id,assay_id) where a.snapshot_id=10 and s.target_id='CHEMBL203'",
+    "go_ids": "select count(*),count(distinct go_id) from annotation where snapshot_id=10 and accession='P00533'",
+    "CHEMBL939": "select count(*),count(distinct a.assay_id),count(distinct a.standard_type) from activity a join assay s using(snapshot_id,assay_id) where a.snapshot_id=10 and s.target_id='CHEMBL203' and a.compound_id='CHEMBL939'",
+    "gene_symbol": "select species,count(*) from gene where snapshot_id=10 and upper(symbol)='EGFR' group by species",
+    "drug_duplicates": "select count(*),coalesce(sum(n-1),0)::bigint from (select count(*) n from compound where snapshot_id=10 and name is not null group by name having count(*)>1)x"
+  },
+  "results": {
+    "activity_flags": [
+      [
+        24527044,
+        355508,
+        0
+      ]
+    ],
+    "go_visible": [
+      [
+        0,
+        0
+      ]
+    ],
+    "go_multi": [
+      [
+        0,
+        0
+      ]
+    ],
+    "mechanisms": [
+      [
+        30,
+        36
+      ]
+    ],
+    "duplicate_protein": [
+      [
+        12110,
+        12110
+      ]
+    ],
+    "peak_count": [
+      [
+        472827,
+        82
+      ]
+    ],
+    "peak_within_file": [
+      [
+        0,
+        0
+      ]
+    ],
+    "peak_files": [
+      [
+        82,
+        82
+      ]
+    ],
+    "EGFR": [
+      [
+        58847,
+        19118,
+        5966,
+        49272
+      ]
+    ],
+    "go_ids": [
+      [
+        85,
+        85
+      ]
+    ],
+    "CHEMBL939": [
+      [
+        463,
+        440,
+        14
+      ]
+    ],
+    "gene_symbol": [
+      [
+        "mus_musculus",
+        1
+      ],
+      [
+        "rattus_norvegicus",
+        1
+      ],
+      [
+        "homo_sapiens",
+        1
+      ]
+    ],
+    "drug_duplicates": [
+      [
+        193,
+        1072
+      ]
+    ]
+  }
+}

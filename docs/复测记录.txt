@@ -1,0 +1,47 @@
+python -m pip check
+No broken requirements found.
+python -m unittest test_db test_web test_bulk test_full test_exports
+......................[2026-12-23 17:38:23,222] WARNING in server: 查询已中止 /api/1/resources
+...PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+快照 2：12 个靶点，14 个组件，14 条关联。
+样例快照 2 / ChEMBL_37 / 导入完成
+同一快照已导入，跳过重复写入。
+样例快照 2 / ChEMBL_37 / 同批次已核验，跳过写入
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+2026-12-23T17:38:24 1 document 1 1 False
+2026-12-23T17:38:24 1 document 1 1 True
+2026-12-23T17:38:24 1 compound 1 1 False
+2026-12-23T17:38:24 1 compound 2 2 False
+2026-12-23T17:38:24 1 compound 2 2 True
+2026-12-23T17:38:24 1 assay 1 1 False
+2026-12-23T17:38:24 1 assay 1 1 True
+2026-12-23T17:38:24 1 activity 1 1 False
+2026-12-23T17:38:24 1 activity 3 3 False
+2026-12-23T17:38:24 1 activity 3 3 True
+...........
+----------------------------------------------------------------------
+Ran 36 tests in 10.182s
+
+OK
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+python deploy/verify.py
+nginx: the configuration file /tmp/dtr-0d1pkfn6/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-0d1pkfn6/nginx.conf test is successful
+nginx: the configuration file /tmp/dtr-cuwicezw/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-cuwicezw/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed
+API only {"database":"ready","status":"ok"}
+
+PASS socket cleaned

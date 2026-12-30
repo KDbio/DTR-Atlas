@@ -1,0 +1,25 @@
+
+> test
+> node tests/download.test.mjs
+
+PASS GO 预览与下载使用同一对象和分类
+PASS TSS 只发送同链重叠参数，不带 GO 分类
+PASS 无结果和超限禁止下载
+nginx: the configuration file /tmp/dtr-pvr9ost0/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-pvr9ost0/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS React target, IC50, evidence, RNA mappings, GO CSV 18 rows
+PASS React five searches, dialogs, snapshot switching, mobile width
+nginx: the configuration file /tmp/dtr-7eslllwk/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-7eslllwk/nginx.conf test is successful
+nginx: the configuration file /tmp/dtr-a4cl13oi/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-a4cl13oi/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed
+['中断退出  PASS，0.63 秒，原端口无法再连接', '自动关闭  PASS，60.46 秒，原端口无法再连接']

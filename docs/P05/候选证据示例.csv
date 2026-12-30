@@ -1,0 +1,5 @@
+﻿snapshot_id,owner_name,request_key,name,version,target_id,standard_type,max_nm,compound_id,reason,activity_id,assay_id,activity_document,assay_document,published_type,published_relation,published_value,published_units,standard_relation,standard_value,standard_units,value_nm
+1,curator,demo-key,课堂核对,2,CHEMBL203,IC50,100,CHEMBL304271,重新检查证据,34669,CHEMBL674637,CHEMBL1134862,CHEMBL1134862,IC50,=,0.00045,uM,=,0.45,nM,0.45
+1,curator,demo-key,课堂核对,2,CHEMBL203,IC50,100,CHEMBL497863,检查来源,2567850,CHEMBL1007322,CHEMBL1155952,CHEMBL1155952,IC50,=,0.052,uM,=,52.0,nM,52.0
+1,curator,demo-key,课堂核对,2,CHEMBL203,IC50,100,CHEMBL525725,检查来源,2567849,CHEMBL1007322,CHEMBL1155952,CHEMBL1155952,IC50,=,0.049,uM,=,49.0,nM,49.0
+1,curator,demo-key,课堂核对,2,CHEMBL203,IC50,100,CHEMBL68920,检查来源,32260,CHEMBL674637,CHEMBL1134862,CHEMBL1134862,IC50,=,0.041,uM,=,41.0,nM,41.0

@@ -1,0 +1,145 @@
+[
+  {
+    "name": "chembl_status",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+    "ok": true,
+    "file": "raw/chembl_status.json",
+    "sha256": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740",
+    "bytes": 212,
+    "retrieved_at_utc": "2026-10-25T08:29:50.078695+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "targets",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/target.json?target_chembl_id__in=CHEMBL203,CHEMBL1824,CHEMBL3717,CHEMBL4247,CHEMBL279&limit=20",
+    "ok": true,
+    "file": "raw/targets.json",
+    "sha256": "88ac066e0cd4e6fe735369a0f1e2a68decc232647739d47747a3d381c80f6fe4",
+    "bytes": 167169,
+    "retrieved_at_utc": "2026-10-25T08:29:49.114279+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_activities",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL203&standard_type=IC50&assay_type=B&limit=20&order_by=activity_id",
+    "ok": true,
+    "file": "raw/egfr_activities.json",
+    "sha256": "695eccdcd1658f37207e10fa1f0a17acabb2e72c83785a06e47ffaa93c46d5ad",
+    "bytes": 30660,
+    "retrieved_at_utc": "2026-10-25T08:29:48.688611+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_assay",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL674637.json",
+    "ok": true,
+    "file": "raw/egfr_assay.json",
+    "sha256": "900b81015d5228688f774714f39ca6070eda6299b11e59b7a6c89bbd081ab32a",
+    "bytes": 936,
+    "retrieved_at_utc": "2026-10-25T08:29:48.364724+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "sample_compound",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL68920.json",
+    "ok": true,
+    "file": "raw/sample_compound.json",
+    "sha256": "8a21b70d4ed61d9266648fd19197ac18b7b1edc8cfbdd1886848b027ece7f946",
+    "bytes": 3973,
+    "retrieved_at_utc": "2026-10-25T08:29:49.683679+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "sample_document",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL1134862.json",
+    "ok": true,
+    "file": "raw/sample_document.json",
+    "sha256": "426a74f95c053b8133aa3d20d718c600020d7ebb3deda47c46e9a96f7a7d8347",
+    "bytes": 1202,
+    "retrieved_at_utc": "2026-10-25T08:29:49.992168+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_uniprot",
+    "url": "https://rest.uniprot.org/uniprotkb/P00533.json",
+    "ok": true,
+    "file": "raw/egfr_uniprot.json",
+    "sha256": "90c459656751eac791efc2f369f49145d38cc949f5b41bf628180ac0a6874b02",
+    "bytes": 418611,
+    "retrieved_at_utc": "2026-10-25T08:29:51.266801+00:00",
+    "release_headers": {
+      "X-UniProt-Release": "2026_03",
+      "X-UniProt-Release-Date": "02-September-2026"
+    }
+  },
+  {
+    "name": "egfr_ensembl",
+    "url": "https://rest.ensembl.org/lookup/id/ENSG00000146648?expand=1&content-type=application/json",
+    "ok": true,
+    "file": "raw/egfr_ensembl.json",
+    "sha256": "9bf50bcfc0ddf80d055858b492b1cc03eeb0487f52fe94c8d1c7368ffd5b8bb7",
+    "bytes": 79428,
+    "retrieved_at_utc": "2026-10-25T08:29:51.446525+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "ensembl_release",
+    "url": "https://rest.ensembl.org/info/data?content-type=application/json",
+    "ok": true,
+    "file": "raw/ensembl_release.json",
+    "sha256": "86e87c46ae1a424702676493d024d0508ce60f6c951b0b2803ce10269e09c20c",
+    "bytes": 18,
+    "retrieved_at_utc": "2026-10-25T08:29:51.381736+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_go",
+    "url": "https://www.ebi.ac.uk/QuickGO/services/annotation/search?geneProductId=UniProtKB%3AP00533&limit=5&page=1",
+    "ok": true,
+    "file": "raw/egfr_go.json",
+    "sha256": "f91ac5906fe3bf4f9ebe8b67524b36ce81866a20d2ea0596d78716415d5e67c1",
+    "bytes": 2383,
+    "retrieved_at_utc": "2026-10-25T08:29:51.376927+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_cdna",
+    "url": "https://rest.ensembl.org/sequence/id/ENST00000275493?type=cdna&content-type=application/json",
+    "ok": true,
+    "file": "raw/egfr_cdna.json",
+    "sha256": "60459fb2ac1b426ecabbf0aa082d89ab9382ac429126eb13b4675da90ffd3504",
+    "bytes": 10005,
+    "retrieved_at_utc": "2026-10-25T08:29:52.559866+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_strict_assays",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?target_chembl_id=CHEMBL203&confidence_score=9&assay_type=B&limit=5&order_by=assay_chembl_id",
+    "ok": true,
+    "file": "raw/egfr_strict_assays.json",
+    "sha256": "ae14044b0c574714dacac5d24ef9a4d9e58890d661dcfd1b802b065aefb72903",
+    "bytes": 7367,
+    "retrieved_at_utc": "2026-10-25T08:29:52.863203+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "sample_go_term",
+    "url": "https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO%3A1900087",
+    "ok": true,
+    "file": "raw/sample_go_term.json",
+    "sha256": "7a769b9a087b971f7f45f07ee1d0bfd1855cb6c603a7d0b1ff4d5d197f6fb840",
+    "bytes": 787,
+    "retrieved_at_utc": "2026-10-25T08:29:52.602841+00:00",
+    "release_headers": {}
+  },
+  {
+    "name": "egfr_strict_activity_sample",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id__in=CHEMBL1003097,CHEMBL1005068,CHEMBL1007322,CHEMBL1015942,CHEMBL1015943&standard_type=IC50&limit=5&order_by=activity_id",
+    "ok": true,
+    "file": "raw/egfr_strict_activity_sample.json",
+    "sha256": "f5ac6cf99bbc319a2bdebe7553f3183dafe138aee82eb52acca00d6d0e7c55d5",
+    "bytes": 7667,
+    "retrieved_at_utc": "2026-10-25T08:29:54.364658+00:00",
+    "release_headers": {}
+  }
+]

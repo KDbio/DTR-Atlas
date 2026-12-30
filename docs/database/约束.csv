@@ -1,0 +1,167 @@
+﻿表,名称,类别,定义,已验证,删除语义
+aa_sequence,aa_sequence_aa_sha256_check,检查,CHECK ((aa_sha256 ~ '^[0-9a-f]{64}$'::text)),True,
+aa_sequence,aa_sequence_check,检查,"CHECK ((aa_sha256 = encode(sha256(convert_to(residues, 'UTF8'::name)), 'hex'::text)))",True,
+aa_sequence,aa_sequence_pkey,主键,PRIMARY KEY (aa_sha256),True,
+aa_sequence,aa_sequence_residues_check,检查,CHECK ((residues ~ '^[ACDEFGHIKLMNPQRSTVWYBXUZO]+$'::text)),True,
+activity,activity_activity_id_check,检查,CHECK ((activity_id > 0)),True,
+activity,activity_pkey,主键,"PRIMARY KEY (snapshot_id, activity_id)",True,
+activity,activity_snapshot_id_assay_id_fkey,外键,"FOREIGN KEY (snapshot_id, assay_id) REFERENCES assay(snapshot_id, assay_id)",True,NO ACTION
+activity,activity_snapshot_id_compound_id_fkey,外键,"FOREIGN KEY (snapshot_id, compound_id) REFERENCES compound(snapshot_id, compound_id)",True,NO ACTION
+activity,activity_snapshot_id_document_id_fkey,外键,"FOREIGN KEY (snapshot_id, document_id) REFERENCES document(snapshot_id, document_id)",True,NO ACTION
+activity,activity_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+annotation,annotation_pkey,主键,"PRIMARY KEY (snapshot_id, annotation_id)",True,
+annotation,annotation_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
+annotation,annotation_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+annotation,annotation_snapshot_id_go_id_fkey,外键,"FOREIGN KEY (snapshot_id, go_id) REFERENCES go_term(snapshot_id, go_id)",True,NO ACTION
+annotation_reference,annotation_reference_pkey,主键,"PRIMARY KEY (snapshot_id, annotation_id, reference_id)",True,
+annotation_reference,annotation_reference_snapshot_id_annotation_id_fkey,外键,"FOREIGN KEY (snapshot_id, annotation_id) REFERENCES annotation(snapshot_id, annotation_id)",True,NO ACTION
+app_user,app_user_pkey,主键,PRIMARY KEY (username),True,
+app_user,app_user_role_name_check,检查,"CHECK ((role_name = ANY (ARRAY['reader'::text, 'curator'::text])))",True,
+app_user,app_user_username_check,检查,CHECK ((btrim(username) <> ''::text)),True,
+assay,assay_assay_id_check,检查,CHECK ((assay_id ~ '^CHEMBL[0-9]+$'::text)),True,
+assay,assay_confidence_score_check,检查,CHECK (((confidence_score >= 0) AND (confidence_score <= 9))),True,
+assay,assay_pkey,主键,"PRIMARY KEY (snapshot_id, assay_id)",True,
+assay,assay_snapshot_id_document_id_fkey,外键,"FOREIGN KEY (snapshot_id, document_id) REFERENCES document(snapshot_id, document_id)",True,NO ACTION
+assay,assay_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+assay,assay_snapshot_id_target_id_fkey,外键,"FOREIGN KEY (snapshot_id, target_id) REFERENCES target(snapshot_id, chembl_id)",True,NO ACTION
+audit_log,audit_log_actor_fkey,外键,FOREIGN KEY (actor) REFERENCES app_user(username),True,NO ACTION
+audit_log,audit_log_actor_request_key_fkey,外键,"FOREIGN KEY (actor, request_key) REFERENCES candidate_set(owner_name, request_key)",True,NO ACTION
+audit_log,audit_log_pkey,主键,PRIMARY KEY (event_id),True,
+batch_manifest,batch_manifest_batch_key_check,检查,CHECK ((batch_key ~ '^[a-f0-9]{64}$'::text)),True,
+batch_manifest,batch_manifest_pkey,主键,PRIMARY KEY (batch_key),True,
+bulk_checkpoint,bulk_checkpoint_pkey,主键,"PRIMARY KEY (snapshot_id, job)",True,
+bulk_checkpoint,bulk_checkpoint_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+candidate_member,candidate_member_owner_name_request_key_fkey,外键,"FOREIGN KEY (owner_name, request_key) REFERENCES candidate_set(owner_name, request_key)",True,NO ACTION
+candidate_member,candidate_member_pkey,主键,"PRIMARY KEY (owner_name, request_key, compound_id)",True,
+candidate_member,candidate_member_reason_check,检查,CHECK ((btrim(reason) <> ''::text)),True,
+candidate_member,candidate_member_review_status_check,检查,"CHECK ((review_status = ANY (ARRAY['pending'::text, 'accepted'::text, 'rejected'::text])))",True,
+candidate_member_evidence,candidate_member_evidence_owner_name_request_key_fkey,外键,"FOREIGN KEY (owner_name, request_key) REFERENCES candidate_set(owner_name, request_key)",True,NO ACTION
+candidate_member_evidence,candidate_member_evidence_pkey,主键,"PRIMARY KEY (owner_name, request_key, activity_id)",True,
+candidate_set,candidate_set_name_check,检查,CHECK ((btrim(name) <> ''::text)),True,
+candidate_set,candidate_set_owner_name_request_key_key,唯一,"UNIQUE (owner_name, request_key)",True,
+candidate_set,candidate_set_pkey,主键,"PRIMARY KEY (owner_name, request_key)",True,
+candidate_set,candidate_set_request_hash_check,检查,CHECK ((request_hash ~ '^[a-f0-9]{64}$'::text)),True,
+candidate_set,candidate_set_snapshot_id_owner_name_rule_name_fkey,外键,"FOREIGN KEY (snapshot_id, owner_name, rule_name) REFERENCES selection_rule(snapshot_id, owner_name, rule_name)",True,NO ACTION
+candidate_set,candidate_set_version_check,检查,CHECK ((version > 0)),True,
+cdna,cdna_pkey,主键,"PRIMARY KEY (snapshot_id, transcript_id)",True,
+cdna,cdna_sequence_check,检查,CHECK ((sequence ~ '^[ACGTRYSWKMBDHVN]+$'::text)),True,
+cdna,cdna_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+cdna,cdna_snapshot_id_transcript_id_fkey,外键,"FOREIGN KEY (snapshot_id, transcript_id) REFERENCES transcript(snapshot_id, transcript_id)",True,NO ACTION
+component,component_chembl_component_id_check,检查,CHECK ((chembl_component_id > 0)),True,
+component,component_pkey,主键,"PRIMARY KEY (snapshot_id, chembl_component_id)",True,
+component,component_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+component_sequence,component_sequence_aa_sha256_fkey,外键,FOREIGN KEY (aa_sha256) REFERENCES aa_sequence(aa_sha256),True,NO ACTION
+component_sequence,component_sequence_pkey,主键,"PRIMARY KEY (snapshot_id, chembl_component_id)",True,
+component_sequence,component_sequence_snapshot_id_chembl_component_id_fkey,外键,"FOREIGN KEY (snapshot_id, chembl_component_id) REFERENCES component(snapshot_id, chembl_component_id)",True,NO ACTION
+component_sequence,component_sequence_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+compound,compound_compound_id_check,检查,CHECK ((compound_id ~ '^CHEMBL[0-9]+$'::text)),True,
+compound,compound_pkey,主键,"PRIMARY KEY (snapshot_id, compound_id)",True,
+compound,compound_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+credential,credential_pkey,主键,PRIMARY KEY (username),True,
+credential,credential_username_fkey,外键,FOREIGN KEY (username) REFERENCES app_user(username),True,NO ACTION
+dataset_snapshot,dataset_snapshot_manifest_sha256_check,检查,CHECK ((manifest_sha256 ~ '^[0-9a-f]{64}$'::text)),True,
+dataset_snapshot,dataset_snapshot_manifest_sha256_key,唯一,UNIQUE (manifest_sha256),True,
+dataset_snapshot,dataset_snapshot_pkey,主键,PRIMARY KEY (snapshot_id),True,
+dataset_snapshot,dataset_snapshot_scope_check,检查,"CHECK ((scope = ANY (ARRAY['pilot'::text, 'catalog'::text])))",True,
+document,document_document_id_check,检查,CHECK ((document_id ~ '^CHEMBL[0-9]+$'::text)),True,
+document,document_pkey,主键,"PRIMARY KEY (snapshot_id, document_id)",True,
+document,document_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+enrichment_record,enrichment_record_pkey,主键,"PRIMARY KEY (snapshot_id, chembl_component_id, provider)",True,
+enrichment_record,enrichment_record_snapshot_id_chembl_component_id_fkey,外键,"FOREIGN KEY (snapshot_id, chembl_component_id) REFERENCES component(snapshot_id, chembl_component_id)",True,NO ACTION
+enrichment_record,enrichment_record_status_check,检查,"CHECK ((status = ANY (ARRAY['pending'::text, 'mapped'::text, 'unmapped'::text, 'unsupported_species'::text, 'not_applicable'::text])))",True,
+esm_feature,esm_feature_aa_sha256_fkey,外键,FOREIGN KEY (aa_sha256) REFERENCES aa_sequence(aa_sha256),True,NO ACTION
+esm_feature,esm_feature_model_key_fkey,外键,FOREIGN KEY (model_key) REFERENCES esm_model(model_key),True,NO ACTION
+esm_feature,esm_feature_pkey,主键,"PRIMARY KEY (aa_sha256, model_key)",True,
+esm_model,esm_model_embedding_dim_check,检查,CHECK ((embedding_dim > 0)),True,
+esm_model,esm_model_model_layer_check,检查,CHECK ((model_layer > 0)),True,
+esm_model,esm_model_pkey,主键,PRIMARY KEY (model_key),True,
+esm_model,esm_model_vocabulary_check,检查,CHECK ((jsonb_typeof(vocabulary) = 'array'::text)),True,
+esm_model,esm_model_weights_sha256_check,检查,CHECK ((weights_sha256 ~ '^[a-f0-9]{64}$'::text)),True,
+esm_model,esm_model_window_aa_check,检查,CHECK ((window_aa > 0)),True,
+gene,gene_pkey,主键,"PRIMARY KEY (snapshot_id, gene_id)",True,
+gene,gene_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+gene,gene_version_check,检查,CHECK ((version > 0)),True,
+go_term,go_term_go_id_check,检查,CHECK ((go_id ~ '^GO:[0-9]{7}$'::text)),True,
+go_term,go_term_pkey,主键,"PRIMARY KEY (snapshot_id, go_id)",True,
+go_term,go_term_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+import_batch,import_batch_batch_key_check,检查,CHECK ((batch_key ~ '^[a-f0-9]{64}$'::text)),True,
+import_batch,import_batch_batch_key_fkey,外键,FOREIGN KEY (batch_key) REFERENCES batch_manifest(batch_key),True,NO ACTION
+import_batch,import_batch_pkey,主键,"PRIMARY KEY (snapshot_id, batch_key)",True,
+import_batch,import_batch_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+import_reject,import_reject_pkey,主键,"PRIMARY KEY (snapshot_id, batch_key, file_label, record_key)",True,
+import_reject,import_reject_snapshot_id_batch_key_fkey,外键,"FOREIGN KEY (snapshot_id, batch_key) REFERENCES import_batch(snapshot_id, batch_key)",True,NO ACTION
+import_reject,import_reject_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+isoform,isoform_pkey,主键,"PRIMARY KEY (snapshot_id, isoform_id)",True,
+isoform,isoform_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
+mechanism,mechanism_pkey,主键,"PRIMARY KEY (snapshot_id, mechanism_id)",True,
+mechanism,mechanism_snapshot_id_compound_id_fkey,外键,"FOREIGN KEY (snapshot_id, compound_id) REFERENCES compound(snapshot_id, compound_id)",True,NO ACTION
+mechanism,mechanism_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+mechanism,mechanism_snapshot_id_target_id_fkey,外键,"FOREIGN KEY (snapshot_id, target_id) REFERENCES target(snapshot_id, chembl_id)",True,NO ACTION
+protein,protein_pkey,主键,"PRIMARY KEY (snapshot_id, accession)",True,
+protein,protein_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+protein,protein_taxon_id_check,检查,CHECK ((taxon_id > 0)),True,
+protein_symbol,protein_symbol_pkey,主键,"PRIMARY KEY (snapshot_id, accession)",True,
+protein_symbol,protein_symbol_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
+protein_transcript_map,protein_transcript_map_pkey,主键,"PRIMARY KEY (snapshot_id, isoform_id, transcript_id)",True,
+protein_transcript_map,protein_transcript_map_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+protein_transcript_map,protein_transcript_map_snapshot_id_isoform_id_fkey,外键,"FOREIGN KEY (snapshot_id, isoform_id) REFERENCES isoform(snapshot_id, isoform_id)",True,NO ACTION
+protein_transcript_map,protein_transcript_map_snapshot_id_transcript_id_fkey,外键,"FOREIGN KEY (snapshot_id, transcript_id) REFERENCES transcript(snapshot_id, transcript_id)",True,NO ACTION
+rna_xref,rna_xref_pkey,主键,"PRIMARY KEY (snapshot_id, accession, transcript_id, isoform_label)",True,
+rna_xref,rna_xref_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
+rna_xref,rna_xref_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+selection_rule,selection_rule_max_nm_check,检查,CHECK (((max_nm > (0)::numeric) AND (max_nm < 'Infinity'::numeric))),True,
+selection_rule,selection_rule_owner_name_fkey,外键,FOREIGN KEY (owner_name) REFERENCES app_user(username),True,NO ACTION
+selection_rule,selection_rule_pkey,主键,"PRIMARY KEY (snapshot_id, owner_name, rule_name)",True,
+selection_rule,selection_rule_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+selection_rule,selection_rule_snapshot_id_target_id_fkey,外键,"FOREIGN KEY (snapshot_id, target_id) REFERENCES target(snapshot_id, chembl_id)",True,NO ACTION
+source_file,source_file_pkey,主键,PRIMARY KEY (source_file_id),True,
+source_file,source_file_sha256_check,检查,CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text)),True,
+source_file,source_file_snapshot_id_file_label_key,唯一,"UNIQUE (snapshot_id, file_label)",True,
+source_file,source_file_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+source_file,source_file_snapshot_id_source_file_id_key,唯一,"UNIQUE (snapshot_id, source_file_id)",True,
+target,target_check,检查,CHECK (((taxon_id IS NULL) OR (unclassified_name IS NULL))),True,
+target,target_chembl_id_check,检查,CHECK ((chembl_id ~ '^CHEMBL[0-9]+$'::text)),True,
+target,target_pkey,主键,"PRIMARY KEY (snapshot_id, chembl_id)",True,
+target,target_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+target,target_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+target,target_snapshot_id_taxon_id_fkey,外键,"FOREIGN KEY (snapshot_id, taxon_id) REFERENCES taxon(snapshot_id, taxon_id)",True,NO ACTION
+target,target_target_type_check,检查,CHECK ((btrim(target_type) <> ''::text)),True,
+target,target_taxon_id_check,检查,CHECK ((taxon_id > 0)),True,
+target_component,target_component_pkey,主键,"PRIMARY KEY (snapshot_id, chembl_id, chembl_component_id)",True,
+target_component,target_component_snapshot_id_chembl_component_id_fkey,外键,"FOREIGN KEY (snapshot_id, chembl_component_id) REFERENCES component(snapshot_id, chembl_component_id)",True,NO ACTION
+target_component,target_component_snapshot_id_chembl_id_fkey,外键,"FOREIGN KEY (snapshot_id, chembl_id) REFERENCES target(snapshot_id, chembl_id)",True,NO ACTION
+taxon,taxon_pkey,主键,"PRIMARY KEY (snapshot_id, taxon_id)",True,
+taxon,taxon_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+taxon,taxon_taxon_id_check,检查,CHECK ((taxon_id > 0)),True,
+taxon_alias,taxon_alias_pkey,主键,"PRIMARY KEY (snapshot_id, taxon_id, source_name)",True,
+taxon_alias,taxon_alias_snapshot_id_taxon_id_fkey,外键,"FOREIGN KEY (snapshot_id, taxon_id) REFERENCES taxon(snapshot_id, taxon_id)",True,NO ACTION
+transcript,transcript_check,检查,CHECK ((end_pos >= start_pos)),True,
+transcript,transcript_pkey,主键,"PRIMARY KEY (snapshot_id, transcript_id)",True,
+transcript,transcript_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+transcript,transcript_snapshot_id_gene_id_fkey,外键,"FOREIGN KEY (snapshot_id, gene_id) REFERENCES gene(snapshot_id, gene_id)",True,NO ACTION
+transcript,transcript_snapshot_id_translation_id_fkey,外键,"FOREIGN KEY (snapshot_id, translation_id) REFERENCES translation(snapshot_id, translation_id)",True,NO ACTION
+transcript,transcript_start_pos_check,检查,CHECK ((start_pos > 0)),True,
+transcript,transcript_strand_check,检查,"CHECK ((strand = ANY (ARRAY['-1'::integer, 1])))",True,
+transcript,transcript_version_check,检查,CHECK ((version > 0)),True,
+translation,translation_pkey,主键,"PRIMARY KEY (snapshot_id, translation_id)",True,
+translation,translation_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
+translation,translation_version_check,检查,CHECK ((version > 0)),True,
+tss_biosample,tss_biosample_pkey,主键,PRIMARY KEY (term_id),True,
+tss_experiment,tss_experiment_assay_check,检查,CHECK ((assay = 'RAMPAGE'::text)),True,
+tss_experiment,tss_experiment_experiment_check,检查,CHECK ((experiment ~ '^ENCSR[0-9]{3}[A-Z]{3}$'::text)),True,
+tss_experiment,tss_experiment_pkey,主键,PRIMARY KEY (experiment),True,
+tss_experiment,tss_experiment_term_id_fkey,外键,FOREIGN KEY (term_id) REFERENCES tss_biosample(term_id),True,NO ACTION
+tss_peak,tss_peak_bed_score_check,检查,CHECK (((bed_score >= 0) AND (bed_score <= 1000))),True,
+tss_peak,tss_peak_check,检查,CHECK ((end0 > start0)),True,
+tss_peak,tss_peak_line_no_check,检查,CHECK ((line_no > 0)),True,
+tss_peak,tss_peak_pkey,主键,"PRIMARY KEY (snapshot_id, file_label, line_no)",True,
+tss_peak,tss_peak_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES tss_track(snapshot_id, file_label)",True,NO ACTION
+tss_peak,tss_peak_start0_check,检查,CHECK ((start0 >= 0)),True,
+tss_peak,tss_peak_strand_check,检查,"CHECK ((strand = ANY (ARRAY['-1'::integer, 1])))",True,
+tss_track,tss_track_assembly_check,检查,CHECK ((assembly = 'GRCh38'::text)),True,
+tss_track,tss_track_experiment_fkey,外键,FOREIGN KEY (experiment) REFERENCES tss_experiment(experiment),True,NO ACTION
+tss_track,tss_track_md5sum_check,检查,CHECK ((md5sum ~ '^[a-f0-9]{32}$'::text)),True,
+tss_track,tss_track_pkey,主键,"PRIMARY KEY (snapshot_id, file_label)",True,
+tss_track,tss_track_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+web_session,web_session_pkey,主键,PRIMARY KEY (token_hash),True,
+web_session,web_session_username_fkey,外键,FOREIGN KEY (username) REFERENCES app_user(username),True,NO ACTION

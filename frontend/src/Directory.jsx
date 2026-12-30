@@ -1,0 +1,361 @@
+import React, { useState, useEffect } from 'react'
+import { Icon, resources, tone, columns, type, Pager, Table } from './shared'
+import { api, download } from './api'
+
+export function Search({ search, find }) {
+  const [kind, choose] = useState(search.kind),
+    [query, setQuery] = useState(search.q)
+  useEffect(() => {
+    choose(search.kind)
+    setQuery(search.q)
+  }, [search])
+  return (
+    <section className="searchHub">
+      <form
+        className="finder"
+        onSubmit={(e) => {
+          e.preventDefault()
+          find(kind, query)
+        }}
+      >
+        <select
+          value={kind}
+          onChange={(e) => {
+            choose(e.target.value)
+            setQuery('')
+          }}
+          aria-label="选择资源库"
+        >
+          {Object.entries(resources).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v.label}
+            </option>
+          ))}
+        </select>
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={resources[kind].hint}
+          aria-label="输入搜索词"
+          maxLength={100}
+        />
+        <button className="primary">
+          <Icon name="search" />
+          检索
+        </button>
+      </form>
+      <div className="examples">
+        示例{' '}
+        {resources[kind].examples.map((eg) => (
+          <button key={eg} onClick={() => find(kind, eg)}>
+            {eg}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, reload }) {
+  const ready = summaryState === 'ready',
+    verified = stats.mapping.verified || 0,
+    mismatch = stats.mapping.version_mismatch || 0
+  const finished = jobs.filter((j) => j.complete).length
+  const complete =
+    ['directory', 'compound', 'assay', 'document', 'activity', 'linked'].every((name) =>
+      jobs.some((j) => j.job === name && j.complete),
+    ) && finished === jobs.length
+  return (
+    <>
+      <div className="homeGrid">
+        <article className="panel directory">
+          <div className="between">
+            <h2>数据目录</h2>
+            <button className="link" onClick={() => nav('exports')}>
+              <Icon name="download" />
+              下载 GO / TSS
+            </button>
+            <small>{ready ? '当前快照记录数' : '点击进入检索'}</small>
+          </div>
+          {Object.entries(resources).map(([k, res], i) => (
+            <button className="resource" key={k} onClick={() => find(k)}>
+              <i style={tone(i)}>
+                <Icon name={res.icon} />
+              </i>
+              <div>
+                <strong>{res.label}</strong>
+                <p>{res.desc}</p>
+              </div>
+              {ready ? (
+                <b>
+                  {k === 'activity' && !stats.activity && jobs.length ? '待导入' : stats[k].toLocaleString()}
+                </b>
+              ) : (
+                <span style={{ marginLeft: 'auto' }} />
+              )}
+              <Icon name="right" />
+            </button>
+          ))}
+          <div className="coverage">
+            <div className="between">
+              <strong>蛋白与转录本映射</strong>
+              <button className="link" onClick={() => find('rna', '', true)}>
+                浏览已关联 RNA →
+              </button>
+            </div>
+            {!!stats.xref && (
+              <div className="meter" aria-hidden="true">
+                <i style={{ width: (100 * verified) / stats.xref + '%' }} />
+                <i style={{ width: (100 * mismatch) / stats.xref + '%' }} />
+              </div>
+            )}
+            {ready && (
+              <div className="between">
+                <span className="status verified">版本一致 {verified.toLocaleString()}</span>
+                <span className="status version_mismatch">版本差异 {mismatch.toLocaleString()}</span>
+              </div>
+            )}
+          </div>
+        </article>
+        <aside>
+          <article className="panel exampleCard">
+            <h2>从一个问题开始</h2>
+            <button onClick={() => find('drugs', 'GEFITINIB')}>
+              吉非替尼作用于哪些靶点？<small>药物与化合物 → GEFITINIB → 作用机制</small>
+            </button>
+            <button onClick={() => find('targets', 'EGFR')}>
+              EGFR 有哪些相关药物？<small>靶点 → EGFR → 关联药物</small>
+            </button>
+            <button onClick={() => find('rna', 'P00533')}>
+              蛋白 P00533 对应哪些转录本？<small>RNA 转录本 → 按 UniProt 编号检索</small>
+            </button>
+            <button onClick={() => find('go', 'GO:0007166')}>
+              哪些蛋白参与信号转导？<small>功能注释 → GO:0007166</small>
+            </button>
+            <button onClick={() => inspect('activities', 32260)}>
+              测定 32260 的原始文献在哪里？<small>查看发表值、标准值与 PubMed 来源</small>
+            </button>
+          </article>
+          <article className="panel report">
+            <div className="between">
+              <h2>入库状态</h2>
+              <button className="link" onClick={reload} disabled={summaryState === 'loading'}>
+                {summaryState === 'failed' ? '重试统计' : '刷新'}
+              </button>
+            </div>
+            {!ready ? (
+              <p role="status">
+                {summaryState === 'loading'
+                  ? '正在读取统计，可先检索。'
+                  : '统计暂时不可用，仍可检索。请重试统计。'}
+              </p>
+            ) : jobs.length ? (
+              <>
+                <p>
+                  <strong className={'status ' + (complete ? 'verified' : 'pending')}>
+                    {complete ? '导入完成' : '导入中'} · {finished} / {jobs.length} 项
+                  </strong>
+                  {'　拒绝 ' + stats.rejected.toLocaleString() + ' 行'}
+                </p>
+                <p>
+                  机制来源 <b>{stats.mechanism.toLocaleString()}</b>
+                  {' 条　蛋白 '}
+                  <b>{stats.protein.toLocaleString()}</b> 条
+                </p>
+                <p>
+                  实验 <b>{stats.assays.toLocaleString()}</b>
+                  {' 项　文档 '}
+                  <b>{stats.documents.toLocaleString()}</b> 篇
+                </p>
+                <details>
+                  <summary>查看导入明细</summary>
+                  {jobs.map((j) => (
+                    <div key={j.job} className="job">
+                      <small>{j.job}</small>
+                      <span>
+                        {j.n.toLocaleString()} · {j.complete ? '完成' : '进行中'}
+                      </span>
+                    </div>
+                  ))}
+                </details>
+              </>
+            ) : (
+              <p>教学样例 · {stats.activity} 条测定</p>
+            )}
+          </article>
+        </aside>
+      </div>
+      <details className="sources">
+        <summary>数据来源与使用说明</summary>
+        <p>
+          ChEMBL ·
+          靶点、作用机制、化合物与活性。临床阶段与上市状态需要分别核实。测定值仅在相同实验条件下比较。
+        </p>
+        <p>
+          UniProtKB · 蛋白功能、Ensembl 引用与 GO 证据。GO 功能属于蛋白。Ensembl ·
+          人、小鼠和大鼠转录本，含未关联靶点的记录。
+        </p>
+        <p>
+          ChEMBL 数据遵循 CC BY-SA 3.0，详见{' '}
+          <a href="https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/REQUIRED.ATTRIBUTION">
+            来源引用
+          </a>
+          。UniProt 数据遵循 CC BY 4.0。
+        </p>
+      </details>
+    </>
+  )
+}
+
+export function Results({
+  page,
+  sid,
+  search,
+  criteria,
+  setCriteria,
+  data,
+  detail,
+  open,
+  inspect,
+  notify,
+  nav,
+  find,
+}) {
+  const [result, setResult] = useState(null)
+  const { num, linked, phase, filter } = criteria
+  function change(patch) {
+    setCriteria({ ...criteria, num: 1, ...patch })
+  }
+  useEffect(() => {
+    let live = true
+    setResult(null)
+    const params = new URLSearchParams({
+      q: search.q,
+      page: num,
+      type: linked ? 'linked' : phase ? 'phase' : filter,
+    })
+    api('/' + sid + '/find/' + page + '?' + params)
+      .then((r) => {
+        if (live) setResult(r)
+      })
+      .catch((e) => {
+        if (live) {
+          setResult({ items: [] })
+          notify(e.message)
+        }
+      })
+    return () => {
+      live = false
+    }
+  }, [page, sid, criteria, search])
+  function show(r) {
+    if (page === 'targets') return detail(r)
+    if (page === 'rna') return open({ kind: 'resource', record: r })
+    if (page === 'go') return inspect('protein', r.accession)
+    if (page === 'drugs') return inspect('compound', r.compound_id)
+    inspect('activities', r.activity_id)
+  }
+  const rows = result?.items || []
+  return (
+    <article className="panel tablePanel">
+      <div className="controls between">
+        <h2>
+          {resources[page].label} <small>第 {num} 页</small>
+        </h2>
+        <div className="toolbar">
+          {page === 'targets' && data.types.length > 0 && (
+            <select aria-label="靶点类型" value={filter} onChange={(e) => change({ filter: e.target.value })}>
+              <option value="">全部类型</option>
+              {data.types.map((t) => (
+                <option key={t.target_type} value={t.target_type}>
+                  {type(t.target_type)} ({t.n})
+                </option>
+              ))}
+            </select>
+          )}
+          {page === 'drugs' && (
+            <label>
+              <input type="checkbox" checked={phase} onChange={(e) => change({ phase: e.target.checked })} />{' '}
+              仅最高阶段 ≥ 0.5
+            </label>
+          )}
+          {page === 'rna' && (
+            <label>
+              <input
+                type="checkbox"
+                checked={linked}
+                onChange={(e) => change({ linked: e.target.checked })}
+              />{' '}
+              仅关联靶点蛋白
+            </label>
+          )}
+          {['go', 'rna', 'targets'].includes(page) && (
+            <button className="link" onClick={() => nav('exports', { query: search.q })}>
+              按对象下载
+            </button>
+          )}
+          <button className="outline" disabled={!rows.length} onClick={() => download(rows, page, sid)}>
+            <Icon name="download" />
+            导出本页
+          </button>
+        </div>
+      </div>
+      {!result ? (
+        <div className="empty">正在检索…</div>
+      ) : !rows.length ? (
+        <div className="empty">
+          {page === 'activity' && !data.stats.activity && data.jobs.length
+            ? '全量测定等待入库。可用右上方快照选择器切换到教学样例。'
+            : '当前快照没有匹配记录。'}
+          <button className="link" onClick={() => find(page)}>
+            查看全部
+          </button>
+        </div>
+      ) : (
+        <>
+          <Table labels={[...columns[page].map((c) => c[1]), '相关记录']}>
+            {rows.map((r, j) => (
+              <tr key={j}>
+                {columns[page].map(([key], i) => (
+                  <td key={key} className={key === 'name' ? 'wrap' : ''}>
+                    {!i ? (
+                      <button className="link" onClick={() => show(r)}>
+                        {r[key] || r.chembl_id || '详情'}
+                      </button>
+                    ) : page === 'activity' && ['compound_id', 'target_id'].includes(key) ? (
+                      <button
+                        className="link"
+                        onClick={() => inspect(key === 'compound_id' ? 'compound' : 'targets', r[key])}
+                      >
+                        {r[key]}
+                      </button>
+                    ) : key === 'target_type' ? (
+                      type(r[key])
+                    ) : (
+                      (r[key] ?? '—')
+                    )}
+                  </td>
+                ))}
+                <td>
+                  <button className="link" onClick={() => show(r)}>
+                    {
+                      {
+                        targets: '靶点详情',
+                        drugs: '作用机制',
+                        go: '蛋白详情',
+                        rna: '转录本详情',
+                        activity: '测定详情',
+                      }[page]
+                    }{' '}
+                    →
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </Table>
+          <Pager page={num} go={(num) => change({ num })} more={result.more} />
+        </>
+      )}
+    </article>
+  )
+}

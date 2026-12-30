@@ -1,0 +1,95 @@
+python -m unittest -v test_db test_web test_bulk test_full test_exports
+test_bounds_and_duplicate (test_db.ProjectTests) ... ok
+test_catalog (test_db.ProjectTests) ... ok
+test_confidence (test_db.ProjectTests) ... ok
+test_cross_snapshot (test_db.ProjectTests) ... ok
+test_exact (test_db.ProjectTests) ... ok
+test_explicit_mappings (test_db.ProjectTests) ... ok
+test_go (test_db.ProjectTests) ... ok
+test_reader (test_db.ProjectTests) ... ok
+test_related (test_db.ProjectTests) ... ok
+test_repeat (test_db.ProjectTests) ... ok
+test_retry_and_conflict (test_db.ProjectTests) ... ok
+test_sets (test_db.ProjectTests) ... ok
+test_stats (test_db.ProjectTests) ... ok
+test_summary (test_db.ProjectTests) ... ok
+test_trace (test_db.ProjectTests) ... ok
+test_transaction (test_db.ProjectTests) ... ok
+test_units (test_db.ProjectTests) ... ok
+test_version (test_db.ProjectTests) ... ok
+test_wrong_evidence (test_db.ProjectTests) ... ok
+test_admin (test_web.WebTests) ... ok
+test_forbidden (test_web.WebTests) ... ok
+test_home_mapping_summary (test_web.WebTests) ... ok
+test_home_timeout (test_web.WebTests) ... [2026-12-30 11:06:29,949] WARNING in server: 查询已中止 /api/1/resources
+ok
+test_invalid_pages (test_web.WebTests) ... ok
+test_login (test_web.WebTests) ... ok
+test_read (test_web.WebTests) ... ok
+test_resume (test_bulk.ImportTest) ... PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+快照 2：12 个靶点，14 个组件，14 条关联。
+样例快照 2 / ChEMBL_37 / 导入完成
+同一快照已导入，跳过重复写入。
+样例快照 2 / ChEMBL_37 / 同批次已核验，跳过写入
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+2026-12-30T11:06:31 1 document 1 1 False
+2026-12-30T11:06:31 1 document 1 1 True
+2026-12-30T11:06:31 1 compound 1 1 False
+2026-12-30T11:06:31 1 compound 2 2 False
+2026-12-30T11:06:31 1 compound 2 2 True
+2026-12-30T11:06:31 1 assay 1 1 False
+2026-12-30T11:06:31 1 assay 1 1 True
+2026-12-30T11:06:31 1 activity 1 1 False
+2026-12-30T11:06:31 1 activity 3 3 False
+2026-12-30T11:06:31 1 activity 3 3 True
+ok
+test_activity_paths (test_full.FullCatalog) ... ok
+test_catalog (test_full.FullCatalog) ... ok
+test_distribution (test_full.FullCatalog) ... ok
+test_filter (test_full.FullCatalog) ... ok
+test_filtered_bins (test_full.FullCatalog) ... ok
+test_pair (test_full.FullCatalog) ... ok
+test_rna (test_full.FullCatalog) ... ok
+test_all_rows (test_exports.Downloads) ... ok
+test_errors (test_exports.Downloads) ... ok
+test_filter (test_exports.Downloads) ... ok
+test_species (test_exports.Downloads) ... ok
+test_tss (test_exports.Downloads) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 6.005s
+
+OK
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+python verify_restore.py
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+tables 45 queries [4, 1, 4, 16, 12, 12, 0, 15, 2, 1]
+python deploy/verify.py
+nginx: the configuration file /tmp/dtr-rwr61kli/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-rwr61kli/nginx.conf test is successful
+nginx: the configuration file /tmp/dtr-151f60mi/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-151f60mi/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS page 2: 2 members, CSV: 4 compounds and 4 activities
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed
+python deploy/verify_react.py
+nginx: the configuration file /tmp/dtr-4ld46e4n/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-4ld46e4n/nginx.conf test is successful
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PASS React filtered distribution 1, intersection 668, assay 22, page 2 and mobile
+PASS React target, IC50, evidence, RNA mappings, GO CSV 18 rows
+PASS React five searches, dialogs, snapshot switching, mobile width

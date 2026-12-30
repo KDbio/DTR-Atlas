@@ -1,0 +1,3 @@
+mappings 12339 unique 12216 already computed 12216
+feature rows verified 1121
+completed 12216 14
