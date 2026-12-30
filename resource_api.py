@@ -76,13 +76,15 @@ def register(app,rows,single):
         result={'rejected':sum(rejected.values())}
         def total(table):
             return single('SELECT count(*) n FROM '+table+' WHERE snapshot_id=%(s)s',params)['n']
-        for key,table in [('targets','target'),('go','annotation'),('mechanism','mechanism'),('protein','protein'),('terms','go_term')]:
+        for key,table in [('targets','target'),('genes','gene'),('go','annotation'),('mechanism','mechanism'),('protein','protein'),('terms','go_term')]:
             result[key]=total(table)
         for key,table,origin in [('drugs','compound','molecule_dictionary'),('activity','activity','activities'),
                                  ('assays','assay','assays'),('documents','document','docs')]:
             result[key]=done[table]-rejected.get(origin,0) if table in done else total(table)
         gtf=[n for label,n in done.items() if label.endswith('.gtf.gz')]
         result['rna']=sum(gtf) if len(gtf)==3 else total('transcript')
+        result['protein_catalog']=single("""SELECT count(*) AS n FROM (SELECT accession FROM protein WHERE snapshot_id=%(s)s
+           UNION SELECT accession FROM component WHERE snapshot_id=%(s)s AND component_type='PROTEIN' AND accession IS NOT NULL) x""",params)['n']
         result['mapping']={r['mapping_status']:r['n'] for r in rows(
             'SELECT mapping_status,n FROM mv_mapping_counts WHERE snapshot_id=%(s)s',params)}
         result['xref']=sum(result['mapping'].values())
@@ -117,6 +119,26 @@ def register(app,rows,single):
             if params['typ']=='phase':where+=' AND c.max_phase>=0.5'
             if q:where+= " AND c.compound_id=%(raw)s" if params['raw'].startswith('CHEMBL') else " AND c.name IS NOT NULL AND c.name ILIKE %(q)s ESCAPE '!'"
             order='(upper(c.name)=%(raw)s) DESC NULLS LAST,c.compound_id' if q else 'length(c.compound_id),c.compound_id' if params['typ']=='phase' else 'c.compound_id'
+        elif kind=='genes':
+            params['id']=params['raw'].split('.')[0]
+            query="""SELECT g.gene_id,g.symbol,g.species,g.version,g.assembly,g.region,
+                (SELECT count(*) FROM transcript t WHERE t.snapshot_id=g.snapshot_id AND t.gene_id=g.gene_id) AS transcripts
+                FROM gene g WHERE g.snapshot_id=%(s)s"""
+            if q:
+                where=" AND (g.gene_id=%(id)s OR upper(g.symbol)=%(raw)s)"
+            order="g.gene_id"
+        elif kind=='proteins':
+            query="""WITH catalog AS (SELECT accession,name,taxon_id,snapshot_id,TRUE AS annotated FROM protein WHERE snapshot_id=%(s)s
+                  UNION ALL SELECT c.accession,min(c.description),NULL::int,c.snapshot_id,FALSE FROM component c
+                  WHERE c.snapshot_id=%(s)s AND c.component_type='PROTEIN' AND c.accession IS NOT NULL
+                    AND NOT EXISTS(SELECT FROM protein p WHERE p.snapshot_id=c.snapshot_id AND p.accession=c.accession)
+                  GROUP BY c.snapshot_id,c.accession)
+                SELECT p.accession,s.symbol,p.name,p.taxon_id,p.annotated,
+                EXISTS(SELECT 1 FROM component c JOIN component_sequence cs USING(snapshot_id,chembl_component_id)
+                 WHERE c.snapshot_id=p.snapshot_id AND c.component_type='PROTEIN' AND c.accession=p.accession) AS has_sequence
+                FROM catalog p LEFT JOIN protein_symbol s USING(snapshot_id,accession) WHERE p.snapshot_id=%(s)s"""
+            if q:where=" AND (p.accession=%(raw)s OR upper(s.symbol)=%(raw)s OR p.name ILIKE %(q)s ESCAPE '!')"
+            order="(p.accession=%(raw)s) DESC,(upper(s.symbol)=%(raw)s) DESC NULLS LAST,p.accession"
         elif kind=='rna':
             query="""SELECT t.transcript_id,t.version,t.biotype,t.gene_id,g.symbol,g.species,t.translation_id,
                t.is_canonical,t.start_pos,t.end_pos,g.region,g.assembly,

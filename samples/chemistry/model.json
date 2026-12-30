@@ -1,0 +1,11 @@
+{
+  "rdkit": "2025.09.5",
+  "numpy": "2.2.6",
+  "corpus": "ChEMBL_37",
+  "fingerprint": "Morgan radius=2 bits=2048 chirality=true",
+  "embedding": "centered PCA 64, float32",
+  "training_count": 4096,
+  "training_sha256": "8b34326004dc8d3d52e59831531ba3ad9f9e32ecc883e19435440c948051a9cd",
+  "explained_variance": 0.38193087092399763,
+  "weights_sha256": "7a576839dc4b6efa93ed63c3408619edf2607f5a16e7db8150ae0c20a4e0cc6a"
+}

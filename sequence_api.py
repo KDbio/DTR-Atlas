@@ -1,5 +1,5 @@
 """Read-only sequence and ESM-2 downloads. Never return large tensors in search results."""
-import io,re,struct,textwrap
+import io,re,textwrap
 from flask import Response,abort,jsonify,request,send_file
 from import_sequence import KEY
 
@@ -31,7 +31,7 @@ def register(app,rows,single):
         fmt=request.args.get('format','json')
         if fmt not in ('json','fasta','npz'):abort(400)
         result=rows("""SELECT c.accession,c.chembl_component_id,c.description,d.source_release,
-               cs.file_label,s.aa_sha256,s.residues,f.model_key,f.token_ids,f.mean_f32,
+               cs.file_label,s.aa_sha256,s.residues,f.model_key,f.token_ids,
                m.model_layer,m.embedding_dim,m.window_aa,m.weights_sha256,m.encoding_method
             FROM component c JOIN component_sequence cs USING(snapshot_id,chembl_component_id)
             JOIN aa_sequence s USING(aa_sha256)
@@ -49,21 +49,24 @@ def register(app,rows,single):
             header=f">{acc} ChEMBL_component={r['chembl_component_id']} release={r['source_release']} snapshot={sid} sha256={r['aa_sha256']}"
             return Response(header+'\n'+textwrap.fill(seq,60)+'\n',mimetype='text/x-fasta',
                 headers={'Content-Disposition':f'attachment; filename="{filename}.fasta"'})
-        if fmt=='npz':
-            if not r['model_key']:abort(404)
+        mean=None
+        if r['model_key']:
             import numpy as np
             raw=single('SELECT residue_f16 FROM esm_feature WHERE aa_sha256=%s AND model_key=%s',(r['aa_sha256'],KEY))
+            matrix=np.frombuffer(raw['residue_f16'],dtype='<f2').reshape(len(seq),r['embedding_dim'])
+            mean=matrix.mean(axis=0,dtype='<f4')
+        if fmt=='npz':
+            if mean is None:abort(404)
             buf=io.BytesIO()
             np.savez(buf,accession=acc,snapshot_id=sid,sequence=seq,sha256=r['aa_sha256'],model_key=KEY,
                 weights_sha256=r['weights_sha256'],layer=r['model_layer'],window_aa=r['window_aa'],
                 token_ids=np.frombuffer(r['token_ids'],dtype='u1'),
-                residue_embeddings=np.frombuffer(raw['residue_f16'],dtype='<f2').reshape(len(seq),r['embedding_dim']),
-                protein_embedding=np.frombuffer(r['mean_f32'],dtype='<f4'))
+                residue_embeddings=matrix,
+                protein_embedding=mean)
             buf.seek(0)
             return send_file(buf,mimetype='application/octet-stream',download_name=filename+'-ESM2.npz',as_attachment=True)
         r['snapshot_id']=sid
         r['length']=len(seq)
-        mean=r.pop('mean_f32')
-        r['protein_embedding']=list(struct.unpack('<%df'%r['embedding_dim'],mean)) if mean else None
+        r['protein_embedding']=mean.tolist() if mean is not None else None
         r['token_ids']=list(r['token_ids']) if r['token_ids'] else None
         return jsonify(r)

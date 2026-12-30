@@ -1,4 +1,5 @@
 """Read-only browser regression on the full local catalog. Run in the project root."""
+import json
 import sys,csv
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -92,6 +93,14 @@ def run():
         search('drugs','CHEMBL939')
         rows().first.locator('button').first.click()
         waittext('查看活性测定 →')
+        waittext('Morgan 指纹')
+        with page.expect_download() as dl:
+            click('下载指纹和向量 JSON')
+        mol=json.loads(dl.value.path().read_text())
+        vec=mol['features'][0]
+        assert mol['snapshot_id']==10 and mol['compound_id']=='CHEMBL939'
+        assert len(vec['on_bits'])==60 and len(vec['embedding'])==64
+        print('PASS CHEMBL939 detail JSON, 60 enabled fingerprint bits, 64 PCA values')
         escape()
         search('rna','ENST00000275493')
         rows().first.locator('button').first.click()

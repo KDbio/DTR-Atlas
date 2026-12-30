@@ -1,0 +1,11 @@
+Feature counts {'structures': 2897640, 'fingerprints': 2844663, 'embeddings': 2844663}
+Snapshot coverage [(1, 25), (10, 2897802)]
+TSS projection and reconstruction tss_experiment differences 0
+TSS projection and reconstruction tss_track differences 0
+go-context?go=GO:1900087&protein=P00533&branch=rna 200 12.3 ms
+go-context?go=GO:1900087&protein=P00533&branch=compounds 200 121.6 ms
+molecule-features/CHEMBL939 200 8.9 ms
+CHEMBL939 60 on bits, first three dimensions [-1.5567348003387451, 0.4140777885913849, 1.3824639320373535]
+molecule-features/CHEMBL1200943 200 41.1 ms
+molecule-features/CHEMBL386025 200 7.8 ms
+All checks passed

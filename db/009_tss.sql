@@ -4,11 +4,11 @@ CREATE TABLE IF NOT EXISTS tss_biosample(
 );
 CREATE TABLE IF NOT EXISTS tss_experiment(
  experiment text PRIMARY KEY CHECK(experiment ~ '^ENCSR[0-9]{3}[A-Z]{3}$'),
- term_id text NOT NULL REFERENCES tss_biosample, assay text NOT NULL CHECK(assay='RAMPAGE')
+ term_id text NOT NULL REFERENCES tss_biosample
 );
 CREATE TABLE IF NOT EXISTS tss_track(
  snapshot_id bigint, file_label text, experiment text NOT NULL REFERENCES tss_experiment,
- assembly text NOT NULL CHECK(assembly='GRCh38'), genome_annotation text NOT NULL,
+ genome_annotation text NOT NULL,
  md5sum text NOT NULL CHECK(md5sum ~ '^[a-f0-9]{32}$'),
  PRIMARY KEY(snapshot_id,file_label),
  FOREIGN KEY(snapshot_id,file_label) REFERENCES source_file(snapshot_id,file_label)

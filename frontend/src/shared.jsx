@@ -43,6 +43,20 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
       desc: '查物种、蛋白组件、关联药物和测定',
       examples: ['EGFR', 'CHEMBL203', 'P00533'],
     },
+    genes: {
+      label: '基因',
+      icon: 'dna',
+      hint: '基因符号或 Ensembl 基因编号',
+      desc: '按物种查找基因、转录本和相关蛋白',
+      examples: ['EGFR', 'TP53', 'ENSG00000146648'],
+    },
+    proteins: {
+      label: '蛋白质',
+      icon: 'book',
+      hint: 'UniProt 编号、基因符号或英文蛋白名称',
+      desc: '查找 UniProt 蛋白、关联基因、功能和化合物',
+      examples: ['P00533', 'EGFR'],
+    },
     rna: {
       label: 'RNA 转录本',
       icon: 'dna',
@@ -80,6 +94,23 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
       ['max_phase', '最高阶段'],
       ['mechanisms', '机制来源数'],
     ],
+    genes: [
+      ['gene_id', '基因编号'],
+      ['symbol', '基因符号'],
+      ['species', '物种'],
+      ['version', '版本'],
+      ['assembly', '组装'],
+      ['region', '染色体'],
+      ['transcripts', '转录本数'],
+    ],
+    proteins: [
+      ['accession', 'UniProt'],
+      ['symbol', '基因符号'],
+      ['name', '蛋白名称'],
+      ['taxon_id', '物种编号'],
+      ['has_sequence', '序列'],
+      ['annotated', 'UniProt 注释'],
+    ],
     rna: [
       ['transcript_id', '转录本'],
       ['version', '版本'],
@@ -109,8 +140,9 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
     ],
   },
   subtitles: {
+    study: '按功能查找蛋白，再分别查看 RNA 映射、分子指纹和 64 维结构向量。',
     sequences: '查找 ChEMBL 组件序列，查看 ESM-2 表示或下载 FASTA 和 NPZ。',
-    exports: '选择一个基因、靶点或蛋白，预览并导出全部匹配行。',
+    exports: '批量打包多条记录，或预览单个对象的 GO 注释和转录起始位点。',
     overview: '药物、靶点与 RNA 功能注释数据库',
     targets: '按名称、来源编号、基因符号或蛋白编号检索',
     compare: '按化合物比较两个靶点，或在同一实验和同一测定类型内查看浓度分布。',
@@ -119,7 +151,7 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
   },
   sections: { drugs: '关联药物', activities: '活性测定', maps: 'RNA 转录本', go: '功能与 GO' },
   tone(i) {
-    const color = ['#138f87', '#507dd7', '#9071ce', '#eba752', '#2771a5', '#af6987'][i]
+    const color = ['#41709c', '#138f87', '#507dd7', '#9071ce', '#eba752', '#2771a5', '#af6987'][i]
     return { color, background: color + '15' }
   },
   type(k) {

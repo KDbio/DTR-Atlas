@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { Icon, Pager, Table } from './shared'
 import { api } from './api'
+import { Related } from './Related'
 
-export function Sequences({ sid, start }) {
+export function Sequences({ sid, start, ...actions }) {
   const [input, edit] = useState(''),
     [filters, set] = useState({ q: '', page: 1, mode: 'all' })
   const [result, show] = useState(null),
@@ -80,6 +81,7 @@ export function Sequences({ sid, start }) {
             ← 返回序列列表
           </button>
           <Sequence key={acc} sid={sid} accession={acc} />
+          <Related {...actions} key={'links-' + acc} sid={sid} kind="protein" id={acc} />
         </>
       ) : (
         <article className="panel tablePanel">

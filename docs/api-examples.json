@@ -135,6 +135,7 @@
         "assays": 1970438,
         "documents": 101100,
         "drugs": 2921148,
+        "genes": 200649,
         "go": 233376,
         "mapping": {
           "verified": 13645,
@@ -142,6 +143,7 @@
         },
         "mechanism": 7561,
         "protein": 12110,
+        "protein_catalog": 12325,
         "rejected": 0,
         "rna": 1224005,
         "targets": 18552,
@@ -4592,6 +4594,490 @@
       ],
       "weights_sha256": "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928",
       "window_aa": 1022
+    }
+  },
+  "GET /api/v1/1/go-context?go=GO:0007173&branch=rna": {
+    "response": {
+      "branch": "rna",
+      "items": [
+        {
+          "gene_id": "ENSG00000146648",
+          "isoform_id": "P00533-1",
+          "mapping_status": "verified",
+          "transcript_id": "ENST00000275493",
+          "transcript_version": 7,
+          "translation_id": "ENSP00000275493"
+        },
+        {
+          "gene_id": "ENSG00000146648",
+          "isoform_id": "P00533-4",
+          "mapping_status": "version_mismatch",
+          "transcript_id": "ENST00000342916",
+          "transcript_version": 8,
+          "translation_id": "ENSP00000342376"
+        },
+        {
+          "gene_id": "ENSG00000146648",
+          "isoform_id": "P00533-3",
+          "mapping_status": "version_mismatch",
+          "transcript_id": "ENST00000344576",
+          "transcript_version": 8,
+          "translation_id": "ENSP00000345973"
+        },
+        {
+          "gene_id": "ENSG00000146648",
+          "isoform_id": "P00533-2",
+          "mapping_status": "version_mismatch",
+          "transcript_id": "ENST00000420316",
+          "transcript_version": 7,
+          "translation_id": "ENSP00000413843"
+        }
+      ],
+      "more": false,
+      "protein": "P00533",
+      "proteins": [
+        {
+          "accession": "P00533",
+          "symbol": null
+        }
+      ],
+      "term": {
+        "aspect": "biological_process",
+        "go_id": "GO:0007173",
+        "name": null
+      }
+    }
+  },
+  "GET /api/v1/1/molecule-features/CHEMBL68920": {
+    "response": {
+      "canonical_smiles": "Cc1cc(C)c(/C=C2\\C(=O)Nc3ncnc(Nc4ccc(F)c(Cl)c4)c32)[nH]1",
+      "compound_id": "CHEMBL68920",
+      "features": [
+        {
+          "algorithm": "Morgan radius=2 bits=2048 chirality=true / centered PCA 64, float32",
+          "corpus": "ChEMBL_37",
+          "embedding": [
+            -1.5041027069091797,
+            -0.6749532222747803,
+            0.5283918380737305,
+            0.09607987105846405,
+            -0.337097704410553,
+            -0.8701432347297668,
+            1.31850266456604,
+            0.7207016348838806,
+            -0.6905566453933716,
+            0.21201112866401672,
+            0.007008634507656097,
+            0.30123040080070496,
+            0.722286581993103,
+            -1.1689362525939941,
+            0.5917617082595825,
+            -0.17084084451198578,
+            -0.2946012020111084,
+            -0.12280977517366409,
+            -1.1354457139968872,
+            -0.06139427796006203,
+            0.5504101514816284,
+            -0.06669631600379944,
+            0.2618032693862915,
+            -0.21395133435726166,
+            -0.39888912439346313,
+            0.6195718050003052,
+            -0.9712827205657959,
+            -0.39887088537216187,
+            -0.17249873280525208,
+            0.46495747566223145,
+            -0.33683550357818604,
+            -0.308976411819458,
+            0.15852539241313934,
+            0.4611663520336151,
+            0.35799771547317505,
+            -0.3039063811302185,
+            0.27921658754348755,
+            0.10492484271526337,
+            -0.5862118005752563,
+            -0.2323007434606552,
+            -0.08250627666711807,
+            -0.5075758099555969,
+            0.515428900718689,
+            0.34298089146614075,
+            0.4364985227584839,
+            -0.324948251247406,
+            0.5286585092544556,
+            -1.0725736618041992,
+            -0.28425565361976624,
+            0.38629403710365295,
+            0.08224235475063324,
+            0.5200249552726746,
+            0.1291271150112152,
+            0.012331061065196991,
+            -0.1464107483625412,
+            -0.5544383525848389,
+            0.009303327649831772,
+            -0.4479888379573822,
+            0.4462617039680481,
+            0.06094898283481598,
+            -0.4704890251159668,
+            0.041195452213287354,
+            -0.021847423166036606,
+            -0.7697477340698242
+          ],
+          "explained_variance": 0.38193087092399763,
+          "model_key": "7a576839dc4b6efa93ed63c3408619edf2607f5a16e7db8150ae0c20a4e0cc6a",
+          "n_train": 4096,
+          "on_bits": [
+            191,
+            216,
+            314,
+            315,
+            322,
+            329,
+            366,
+            378,
+            465,
+            489,
+            491,
+            561,
+            574,
+            650,
+            694,
+            699,
+            706,
+            708,
+            764,
+            843,
+            875,
+            888,
+            951,
+            1053,
+            1057,
+            1060,
+            1114,
+            1145,
+            1152,
+            1276,
+            1367,
+            1380,
+            1391,
+            1436,
+            1452,
+            1484,
+            1488,
+            1581,
+            1657,
+            1666,
+            1674,
+            1683,
+            1692,
+            1722,
+            1732,
+            1745,
+            1747,
+            1750,
+            1790,
+            1810,
+            1840,
+            1873,
+            1928,
+            1993,
+            2047
+          ],
+          "rdkit_version": "2025.09.5",
+          "smiles_sha": "fcd06a5c57a9510f7dc29fca3ba73224dc36b65715f1e57bfe7234e713dce3d0"
+        }
+      ],
+      "name": null,
+      "snapshot_id": 1
+    }
+  },
+  "GET /api/v1/1/related/gene/ENSG00000146648?group=core": {
+    "response": {
+      "groups": {
+        "genes": {
+          "items": [
+            {
+              "assembly": "GRCh38",
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "region": "7",
+              "species": "homo_sapiens",
+              "symbol": "EGFR",
+              "version": 23
+            }
+          ],
+          "more": false
+        },
+        "mappings": {
+          "items": [
+            {
+              "accession": "P00533",
+              "file_label": "pilot/egfr_uniprot.json",
+              "gene_id": "ENSG00000146648",
+              "gene_version": 23,
+              "isoform_id": "P00533-4",
+              "mapping_status": "version_mismatch",
+              "ref_gene_version": 22,
+              "ref_transcript_version": 7,
+              "transcript_id": "ENST00000342916",
+              "transcript_version": 8,
+              "translation_id": "ENSP00000342376"
+            },
+            {
+              "accession": "P00533",
+              "file_label": "pilot/egfr_uniprot.json",
+              "gene_id": "ENSG00000146648",
+              "gene_version": 23,
+              "isoform_id": "P00533-3",
+              "mapping_status": "version_mismatch",
+              "ref_gene_version": 22,
+              "ref_transcript_version": 7,
+              "transcript_id": "ENST00000344576",
+              "transcript_version": 8,
+              "translation_id": "ENSP00000345973"
+            },
+            {
+              "accession": "P00533",
+              "file_label": "pilot/egfr_uniprot.json",
+              "gene_id": "ENSG00000146648",
+              "gene_version": 23,
+              "isoform_id": "P00533-2",
+              "mapping_status": "version_mismatch",
+              "ref_gene_version": 22,
+              "ref_transcript_version": 6,
+              "transcript_id": "ENST00000420316",
+              "transcript_version": 7,
+              "translation_id": "ENSP00000413843"
+            },
+            {
+              "accession": "P00533",
+              "file_label": "pilot/egfr_uniprot.json",
+              "gene_id": "ENSG00000146648",
+              "gene_version": 23,
+              "isoform_id": "P00533-1",
+              "mapping_status": "verified",
+              "ref_gene_version": 22,
+              "ref_transcript_version": 7,
+              "transcript_id": "ENST00000275493",
+              "transcript_version": 7,
+              "translation_id": "ENSP00000275493"
+            }
+          ],
+          "more": false
+        },
+        "proteins": {
+          "items": [
+            {
+              "accession": "P00533",
+              "annotated": true,
+              "function_text": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694, PubMed:17115032, PubMed:19560417, PubMed:21258366, PubMed:27153536, PubMed:2790960, PubMed:35538033, PubMed:9488479). Known ligands include EGF, TGFA/TGF-alpha, AREG, epigen/EPGN, BTC/betacellulin, epiregulin/EREG and HBEGF/heparin-binding EGF (PubMed:12297049, PubMed:15611079, PubMed:17909029, PubMed:20837704, PubMed:27153536, PubMed:2790960, PubMed:7679104, PubMed:8144591, PubMed:9419975). Ligand binding triggers receptor homo- and/or heterodimerization and autophosphorylation on key cytoplasmic residues (PubMed:10026169, PubMed:17349580, PubMed:18046415, PubMed:19560417, PubMed:19836242). The phosphorylated receptor recruits adapter proteins like GRB2 which in turn activates complex downstream signaling cascades (PubMed:10026169, PubMed:17349580, PubMed:18046415, PubMed:19560417, PubMed:19836242). Activates at least 4 major downstream signaling cascades including the RAS-RAF-MEK-ERK, PI3 kinase-AKT, PLCgamma-PKC and STATs modules (PubMed:27153536). May also activate the NF-kappa-B signaling cascade (PubMed:11116146). Also directly phosphorylates other proteins like RGS16, activating its GTPase activity and probably coupling the EGF receptor signaling to the G protein-coupled receptor signaling (PubMed:11602604). Also phosphorylates MUC1 and increases its interaction with SRC and CTNNB1/beta-catenin (PubMed:11483589). Positively regulates cell migration via interaction with CCDC88A/GIV which retains EGFR at the cell membrane following ligand stimulation, promoting EGFR signaling which triggers cell migration (PubMed:20462955). Acts as a positive regulator of cGAS-STING signaling by mediating tyrosine phosphorylation of STING1, promoting production of type I interferon (IFN-alpha and IFN-beta), while inhibiting STING1 ability to regulate autophagy (PubMed:32926474). Plays a role in enhancing learning and memory performance (By similarity). Plays a role in mammalian pain signaling (long-lasting hypersensitivity) (By similarity)\nMay act as an antagonist of EGF action\n(Microbial infection) Acts as a receptor for hepatitis C virus (HCV) in hepatocytes and facilitates its cell entry. Mediates HCV entry by promoting the formation of the CD81-CLDN1 receptor complexes that are essential for HCV entry and by enhancing membrane fusion of cells expressing HCV envelope glycoproteins",
+              "has_sequence": true,
+              "name": "Epidermal growth factor receptor",
+              "symbol": null,
+              "taxon_id": 9606
+            }
+          ],
+          "more": false
+        },
+        "rna": {
+          "items": [
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55211628,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": true,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55019017,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000275493",
+              "translation_id": "ENSP00000275493",
+              "version": 7
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55168635,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55018820,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000342916",
+              "translation_id": "ENSP00000342376",
+              "version": 8
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55171037,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55018820,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000344576",
+              "translation_id": "ENSP00000345973",
+              "version": 8
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55156951,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55018820,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000420316",
+              "translation_id": "ENSP00000413843",
+              "version": 7
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55211628,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55109723,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000450046",
+              "translation_id": "ENSP00000413354",
+              "version": 3
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding",
+              "end_pos": 55203076,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55018820,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000455089",
+              "translation_id": "ENSP00000415559",
+              "version": 6
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding_CDS_not_defined",
+              "end_pos": 55046004,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55019131,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000459688",
+              "translation_id": null,
+              "version": 2
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "protein_coding_CDS_not_defined",
+              "end_pos": 55119401,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55019151,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000463948",
+              "translation_id": null,
+              "version": 1
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "retained_intron",
+              "end_pos": 55200802,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55192811,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000485503",
+              "translation_id": null,
+              "version": 1
+            },
+            {
+              "assembly": "GRCh38",
+              "biotype": "retained_intron",
+              "end_pos": 55157014,
+              "file_label": "pilot/egfr_ensembl.json",
+              "gene_id": "ENSG00000146648",
+              "is_canonical": false,
+              "region": "7",
+              "species": "homo_sapiens",
+              "start_pos": 55019088,
+              "strand": 1,
+              "symbol": "EGFR",
+              "transcript_id": "ENST00000700144",
+              "translation_id": null,
+              "version": 1
+            }
+          ],
+          "more": true
+        },
+        "targets": {
+          "items": [
+            {
+              "accessions": "P00533",
+              "mechanism_link": false,
+              "name": "Epidermal growth factor receptor",
+              "organism": "Homo sapiens",
+              "target_id": "CHEMBL203",
+              "target_type": "SINGLE PROTEIN"
+            }
+          ],
+          "more": false
+        }
+      },
+      "kind": "gene",
+      "object": {
+        "id": "ENSG00000146648",
+        "name": "EGFR"
+      },
+      "page": 1,
+      "snapshot_id": 1
+    }
+  },
+  "POST /api/v1/10/batch": {
+    "response": "ZIP binary (manifest.json and matching files)",
+    "request": {
+      "kind": "compound",
+      "ids": [
+        "CHEMBL939",
+        "CHEMBL68920"
+      ],
+      "groups": [
+        "structures",
+        "targets"
+      ]
     }
   }
 }

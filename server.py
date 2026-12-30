@@ -61,7 +61,7 @@ def setup():
 def grant_web(c):
     c.execute("""GRANT USAGE ON SCHEMA drugtarget TO dtr_web;
     REVOKE SELECT ON ALL TABLES IN SCHEMA drugtarget FROM dtr_web;
-    GRANT SELECT ON aa_sequence,component_sequence,esm_model,esm_feature,tss_biosample,tss_experiment,tss_track,tss_peak,v_transcript_start,source_file,mv_mapping_counts,v_rejection_counts,isoform,protein_transcript_map,mechanism,protein_symbol,rna_xref,bulk_checkpoint,taxon_alias,dataset_snapshot,import_batch,v_target,target,component,target_component,
+    GRANT SELECT ON v_tss_experiment,v_tss_track,v_molecule_feature,aa_sequence,component_sequence,esm_model,esm_feature,tss_biosample,tss_experiment,tss_track,tss_peak,v_transcript_start,source_file,mv_mapping_counts,v_rejection_counts,isoform,protein_transcript_map,mechanism,protein_symbol,rna_xref,bulk_checkpoint,taxon_alias,dataset_snapshot,import_batch,v_target,target,component,target_component,
     compound,document,assay,activity,v_exact_eligible_activity,v_target_transcript_summary,
     v_target_evidence_summary,v_mapping,protein,gene,transcript,cdna,annotation,
     annotation_reference,go_term,app_user,credential,web_session,selection_rule,candidate_set,
@@ -147,6 +147,8 @@ def canceled_query(error):
 
 @app.errorhandler(HTTPException)
 def http_error(e):
+    if e.code==413 and request.path.endswith('/batch'):
+        return jsonify(error='批量请求超限。请减少编号或数据类型，单批最多 50,000 行、64 MiB，耗时较长时请分批。'),413
     return jsonify(error={400:'输入有误，请检查字段',401:'用户名或密码错误',403:'需要管理员权限或请求来源不正确',
         404:'未找到记录',409:'数据已变更，请刷新后重试',429:'登录尝试过多，请稍后再试'}.get(e.code,'请求失败')),e.code
 
@@ -339,6 +341,10 @@ import sequence_api
 sequence_api.register(app,rows,single)
 import comparison_api
 comparison_api.register(app,rows,single)
+import go_context
+go_context.register(app,rows,single)
+import related_api
+related_api.register(app,rows,single)
 
 @app.get('/api/health')
 def health():

@@ -1,0 +1,8 @@
+Human EGFR ENSG00000146648, snapshot 10
+group part has_more HTTP rows ZIP_bytes elapsed_seconds result
+['structures'] 1 1 200 1000 792390 0.4 ok
+['structures'] 20 0 200 530 426588 0.27 ok
+['activity'] 1 1 200 1000 13784 0.02 ok
+['activity'] 51 1 200 1000 9768 0.12 ok
+['compounds'] 20 0 200 743 4182 0.33 ok
+['structures'] None None 200 19530 16183667 6.16 ok

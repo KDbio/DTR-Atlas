@@ -40,7 +40,7 @@ user=define('Session','username:?',role_name=enum('curator','reader'))
 snap=define('Snapshot','snapshot_id:i source_release enriched:b',scope=enum('catalog','pilot'))
 typecount=define('TargetType','target_type n:i')
 jobs=define('Checkpoint','job n:i complete:b updated_at')
-stats=define('Stats','activity:i assays:i documents:i drugs:i go:i mechanism:i protein:i rejected:i rna:i targets:i terms:i xref:i',
+stats=define('Stats','activity:i assays:i documents:i drugs:i genes:i go:i mechanism:i protein:i protein_catalog:i rejected:i rna:i targets:i terms:i xref:i',
  mapping=typ('object',additionalProperties=I,description='异构体与转录本配对数。按版本核对状态分组。'))
 resources=define('Resources','',stats=stats,jobs=arr(jobs),types=arr(typecount))
 target=define('TargetRow','snapshot_id:i chembl_id name:? target_type organism:? taxon_id:i? file_label symbol:? accessions:? mechanisms:i')
@@ -89,12 +89,13 @@ def q(name,description,schema=T,example=None,required=False):
 def op(path,title,schema,sample=None,*,method='get',body=None,admin=False,params=(),errors=(),example=None,desc='',csv=False):
     values=dict(sid=10,kind='targets',tid='CHEMBL203',aid=32260,cid='CHEMBL939',accession='P00533',key='study-2026',oid='ENSG00000146648',mode='go')
     export=path.startswith('/{sid}/exports/')
-    if export:values['kind']='gene'
+    if export or '/related/' in path:values['kind']='gene'
     labels=dict(sid='数据快照编号',kind='资源类型',tid='ChEMBL 靶点编号',aid='ChEMBL 测定数字编号',cid='ChEMBL 分子编号',accession='UniProt 主登录号',key='候选集请求键',oid='稳定编号',mode='导出内容')
     pathparams=[]
     for name in re.findall(r'{(\w+)}',path):
         t=I if name in ('aid','sid') else T
-        if name=='kind':t=enum('gene','target','protein') if export else enum('drugs','targets','go','rna','activity')
+        if name=='kind':t=enum('gene','target','protein') if export else enum('drugs','targets','go','rna','activity','genes','proteins')
+        if name=='kind' and '/related/' in path:t=enum('gene','rna','compound','protein','target')
         if name=='mode':t=enum('go','tss')
         pathparams.append({'name':name,'in':'path','description':labels[name],'required':True,'schema':t,'example':values[name]})
     url=sample or path.format(**values)
@@ -128,7 +129,9 @@ op('/logout','结束当前会话',ok,method='post',body=('Logout',{}),example={'
 op('/snapshots','列出可选择快照',arr(snap))
 op('/{sid}/resources','资源与导入状态',resources,desc='导入计数加拒绝统计。映射状态来自物化汇总。')
 op('/{sid}/overview','兼容旧版的概览',anyof(resources,pilot),sample='/1/overview',desc='教学快照返回 PilotOverview，目录快照返回 Resources。')
-op('/{sid}/find/{kind}','按资源检索并分页',page(target,drug,rna,go,measure),sample='/10/find/targets?q=CHEMBL203',
+gene_row=define('GeneSearch','gene_id symbol:? species:? version:i? assembly:? region:? transcripts:i')
+protein_row=define('ProteinSearch','accession symbol:? name:? taxon_id:i? annotated:b has_sequence:b')
+op('/{sid}/find/{kind}','按资源检索并分页',page(target,drug,rna,go,measure,gene_row,protein_row),sample='/10/find/targets?q=CHEMBL203',
  params=[q('q','名称、基因符号或资源编号，活性搜索使用完整编号。',typ(maxLength=100),'CHEMBL203'),q('type','靶点类型，药物用 phase，RNA 用 linked。',T,''),q('page','从 1 开始，每页 20 行。',typ('integer',minimum=1,maximum=150001),1)],errors=(400,),desc='用 more 判断是否还有下一页。')
 op('/{sid}/targets/{tid}','靶点及证据详情',anyof(targetdetail,actpage),sample='/10/targets/CHEMBL203?measure=IC50&cid=CHEMBL68920&max_nm=41',
  params=[q('offset','测定行偏移，每页 100 行。',typ('integer',minimum=0),0),q('only','仅刷新测定列表时传 activities。',enum('activities')),q('measure','标准测定类型',typ(maxLength=100),'IC50'),
@@ -160,6 +163,60 @@ seq=define('Sequence','snapshot_id:i accession chembl_component_id:i description
 seqpath='/{sid}/sequences/{accession}'
 op(seqpath,'蛋白质序列与 ESM-2',seq,params=[q('format','JSON、原始 FASTA 或含残基及蛋白向量的 NPZ',enum('json','fasta','npz'),'json')],errors=(400,409),desc='ChEMBL 组件序列。长序列分段计算，token 不含特殊符号。')
 paths[seqpath]['get']['responses']['200']['content'].update({'text/x-fasta':{'schema':T},'application/octet-stream':{'schema':typ(format='binary')}})
+context_rna=define('ContextRNA','gene_id transcript_id transcript_version:i? isoform_id translation_id:? mapping_status')
+context_mol=define('ContextMolecule','compound_id target_id name:? n:i example_id:i encoded:b')
+branch=enum('rna','compounds')
+context=define('GoContext','protein:? more:b',term=obj(**fields('go_id name:? aspect:?')),branch=branch,
+               proteins=arr(obj(**fields('accession symbol:?'))),items=arr(anyof(context_rna,context_mol),maxItems=20))
+op('/{sid}/go-context','按 GO 注释浏览蛋白、转录本、化合物',context,
+    sample='/1/go-context?go=GO:0007173&branch=rna',
+    params=[q('go','精确 GO ID',typ(pattern='^GO:[0-9]{7}$'),'GO:0007173',True),q('protein','指定已关联蛋白，默认取首个',T,'P00533'),
+            q('branch','默认 rna，compounds 表示有测定的分子',branch,'rna'),
+            q('page','每页 20 条',typ('integer',minimum=1,maximum=99999),1)],errors=(400,),
+    desc='忽略明确否定或已废弃的注释。每页 20 条。')
+model_f=define('MoleculeEncoding','smiles_sha model_key rdkit_version algorithm corpus n_train:i explained_variance:n',
+              on_bits=arr(typ('integer',minimum=0,maximum=2047),uniqueItems=True),
+              embedding=arr(typ('number'),minItems=64,maxItems=64))
+op('/{sid}/molecule-features/{cid}','结构指纹与 PCA 表征',
+   obj(**fields('snapshot_id:i compound_id name:? canonical_smiles:?'),features=arr(model_f)),
+   sample='/1/molecule-features/CHEMBL68920',errors=(400,),
+   desc='按来源 SMILES 的摘要和模型版本取回。缺少结构或未编码时 features 为空。')
+
+
+from related_api import GROUPS,FILES,KINDS
+result_shapes={
+  'genes':obj(**fields('gene_id symbol:? species:? version:i? assembly:? region:? file_label')),
+  'rna':obj(**fields(rna_base+' symbol:? species:? start_pos:i? end_pos:i? strand:i? region:? assembly:? file_label')),
+  'proteins':obj(**fields('accession symbol:? name:? taxon_id:i? annotated:b has_sequence:b function_text:?')),
+  'targets':obj(**fields('target_id name:? target_type organism:? accessions:? mechanism_link:b')),
+  'compounds':obj(**fields('compound_id name:? target_id:? measurements:i mechanisms:i max_phase:?')),
+  'mappings':obj(**fields('accession isoform_id transcript_id transcript_version:i? ref_transcript_version:i? gene_id gene_version:i? ref_gene_version:i? translation_id:? mapping_status file_label')),
+  'go':goExport,'tss':tssExport,
+  'activity':obj(**fields(activity+' potential_duplicate:b? data_validity_comment:? file_label')),
+  'mechanisms':obj(**fields('mechanism_id:i compound_id target_id:? action_type:? description:? file_label'))
+}
+result_groups=typ('object',minProperties=1,additionalProperties=False,properties={
+     k:obj(items=arr(v,maxItems=10),more=B) for k,v in result_shapes.items()})
+related=define('Related','snapshot_id:i page:i',kind=enum(*KINDS),object=obj(id=T,name=nT),groups=result_groups)
+op('/{sid}/related/{kind}/{oid}','按稳定编号取关联数据',related,
+   sample='/1/related/gene/ENSG00000146648?group=core',
+   params=[q('group','省略返回全部组，core 为实体及映射，evidence 为 GO、TSS、机制。',enum(*GROUPS,'core','evidence')),
+        q('page','每组每页 10 行',typ('integer',minimum=1,maximum=9999999),1)],errors=(400,),
+   desc='每个分组独立判断 more，编号按快照解析。')
+S['BatchRequest']=obj(kind=enum(*KINDS),ids=arr(typ(pattern='^[A-Za-z0-9_.-]{1,80}$'),minItems=1,maxItems=50),
+     groups=arr(enum(*FILES),minItems=1,maxItems=len(FILES),uniqueItems=True))
+batch_req=S['BatchRequest']
+batch_req['properties']['part']=typ('integer',minimum=1,maximum=100000,description='单个编号、单个分组时可选。每份 1000 条，从 1 开始。')
+batch_req['if']={'required':['part']}
+batch_req['then']={'properties':{'ids':{'maxItems':1},'groups':{'maxItems':1}}}
+op('/{sid}/batch','打包同类对象的多组数据',T,method='post',errors=(404,413),example='ZIP',
+   body=('BatchRequest',dict(kind='compound',ids=['CHEMBL939','CHEMBL68920'],groups=['structures','targets'])),
+   desc='ZIP 内含 manifest.json 及 CSV、FASTA 或 JSONL。50 个编号、50000 条数据、64 MiB，超限请分批。按份下载查看 X-Has-More，1 表示还有数据。')
+batch=paths['/{sid}/batch']['post']['responses']['200']
+batch['content']={'application/zip':{'schema':{'type':'string','format':'binary'}}}
+batch['headers']={k:{'schema':t} for k,t in [('Content-Disposition',T),('X-Row-Count',I),('X-Missing-Ids',T),('X-Has-More',enum('0','1'))]}
+examples['POST /api/v1/10/batch']['response']='ZIP binary (manifest.json and matching files)'
+
 def verify():
     routes={(method.lower(),re.sub(r'<(?:int:)?(\w+)>',r'{\1}',r.rule[4:])) for r in app.url_map.iter_rules() if r.rule.startswith('/api/') for method in r.methods-{'OPTIONS','HEAD'}}
     documented={(method,path) for path,ops in paths.items() for method in ops}

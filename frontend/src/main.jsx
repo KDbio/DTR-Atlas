@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { resources, subtitles, Icon } from './shared'
 import { api } from './api'
 import { Home, Search, Results } from './Directory'
+import GoStudy from './GoStudy'
 import Downloads from './Downloads'
+import { Batch } from './Related'
 import { Sequences } from './Sequences'
 import Target from './Target'
 import Compare, { Collections } from './Compare'
@@ -12,7 +14,8 @@ import { Dialog, Audit } from './Workspace'
 const empty = { stats: { mapping: {} }, jobs: [], types: [] }
 function route() {
   const page = location.pathname.split('/')[1]
-  return Object.hasOwn(resources, page) || ['compare', 'sets', 'exports', 'audit', 'sequences'].includes(page)
+  return Object.hasOwn(resources, page) ||
+    ['study', 'compare', 'sets', 'exports', 'audit', 'sequences'].includes(page)
     ? page
     : 'overview'
 }
@@ -46,6 +49,7 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
   const admin = session.role_name === 'curator'
   const tabs = {
     overview: '资源首页',
+    study: 'GO 关联',
     ...Object.fromEntries(Object.entries(resources).map(([k, r]) => [k, r.label])),
     sequences: '蛋白序列',
     exports: '数据下载',
@@ -55,6 +59,7 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
   }
   const [page, setPage] = useState(() => (route() === 'audit' && !admin ? 'overview' : route()))
   const [comparison, setComparison] = useState(null)
+  const [goStart, setGoStart] = useState(null)
   const [seqId, setSeqId] = useState(null)
   const [selected, setSelected] = useState(null)
   const [search, setSearch] = useState({ kind: resources[page] ? page : 'targets', q: '', linked: false })
@@ -93,6 +98,7 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
     const path = name === 'overview' ? '/' : '/' + name
     if (location.pathname !== path) history.pushState({}, '', path)
     if (name === 'compare') setComparison(start)
+    if (name === 'study') setGoStart(start)
     if (name === 'exports') setExport(start)
     if (name === 'sequences') setSeqId(start)
     if (name === 'overview') setSearch({ kind: 'targets', q: '' })
@@ -210,7 +216,7 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
                 <h1>{page === 'overview' ? subtitles.overview : tabs[page]}</h1>
                 <p>
                   {page === 'overview'
-                    ? '按数据类型检索，或从示例追溯药物作用机制与实验证据。'
+                    ? '从 GO 功能注释出发，查看蛋白与 RNA、关联化合物及分子表征。'
                     : resources[page]?.desc || subtitles[page]}
                 </p>
               </div>
@@ -239,8 +245,14 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
             {resources[page] && (
               <Results key={'list-' + page} {...actions} {...{ page, search, criteria, setCriteria, data }} />
             )}
-            {page === 'sequences' && <Sequences key={seqId ?? 'all'} sid={sid} start={seqId} />}
-            {page === 'exports' && <Downloads sid={sid} start={exportStart} />}
+            {page === 'study' && <GoStudy key={goStart?.go || 'study'} {...actions} start={goStart} />}
+            {page === 'sequences' && <Sequences key={seqId ?? 'all'} {...actions} start={seqId} />}
+            {page === 'exports' && (
+              <>
+                <Batch key={JSON.stringify(exportStart)} sid={sid} start={exportStart} />
+                <Downloads sid={sid} start={exportStart} />
+              </>
+            )}
             {page === 'compare' && <Compare key={sid} {...actions} start={comparison} />}
             {page === 'sets' && <Collections key={sid} {...actions} {...{ session, revision }} />}
             {page === 'audit' && admin && <Audit notify={notify} />}

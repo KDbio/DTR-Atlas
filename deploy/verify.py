@@ -33,11 +33,15 @@ def main():
              ('10/activities/32260','{sid}/activities/{aid}'),('10/targets/CHEMBL203','{sid}/targets/{tid}'),
              ('10/targets/CHEMBL203?only=activities&exact=1&measure=IC50','{sid}/targets/{tid}'),
              ('10/protein/P00533','{sid}/protein/{accession}'),('10/compound/CHEMBL939','{sid}/compound/{cid}'),
+             ('10/related/gene/ENSG00000146648','{sid}/related/{kind}/{oid}'),
+             ('10/related/compound/CHEMBL939','{sid}/related/{kind}/{oid}'),
              ('10/export-objects?q=EGFR','{sid}/export-objects'),
+             ('10/go-context?go=GO:1900087&protein=P00533&branch=compounds','{sid}/go-context'),
+             ('10/molecule-features/CHEMBL939','{sid}/molecule-features/{cid}'),
              ('10/exports/gene/ENSG00000141510/tss?hits=1','{sid}/exports/{kind}/{oid}/{mode}'),
              ('10/exports/target/CHEMBL203/go','{sid}/exports/{kind}/{oid}/{mode}')]:
             check(base+'/'+suffix,'/'+pattern)
-        for k in ['targets','activity','go','rna','drugs']:check(base+'/10/find/'+k,'/{sid}/find/{kind}')
+        for k in ['targets','activity','go','rna','drugs','genes','proteins']:check(base+'/10/find/'+k,'/{sid}/find/{kind}')
         check(base+'/admin/log','/admin/log',403)
         check(base+'/10/activities/0','/{sid}/activities/{aid}',404)
         check(base+'/10/exports/gene/ENSG00000141510/tss?hits=2','/{sid}/exports/{kind}/{oid}/{mode}',400)

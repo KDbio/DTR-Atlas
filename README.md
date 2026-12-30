@@ -1,10 +1,18 @@
 # DTR Atlas · 药物靶点与 RNA 注释库
 
+[关联检索与批量下载](docs/关联检索与批量下载.md) · [范式与迁移](docs/database/范式核对.md) · [20 项全量回归](docs/database/验证/全量回归.txt) · [浏览器验收](docs/database/验证/正式部署验收.txt)
+
+查询化合物、基因、RNA、蛋白质或靶点，在结果下方切换关联数据。勾选多个同类对象下载 ZIP，单个对象的大结果可分份下载。已有 011 库先查阅[升级步骤](docs/部署与验收.md)。
+
+[分子表征与下载](docs/分子表征.md) · [49 表范式核对](docs/database/范式核对.md) · [实库验收](docs/database/验证/分子表征验收.json)
+
+从「GO 关联」打开 GO:1900087，选择 P00533 后查看 RNA 或关联化合物。打开「指纹与向量」可下载 JSON。目录快照 10 中有 2,897,802 个化合物编号具备 2,048 位 Morgan 指纹和 64 维 PCA 结构向量。
+
 [P05 专项验收](docs/P05/README.md) · [21 项测试对照](docs/P05/测试矩阵.md) · [39 项自动测试和浏览器回归](docs/结项回归.txt)
 
 统计比较页支持两靶点的覆盖比较和单实验同指标分布。候选集合按成员分页，CSV 按证据跨页导出。全量库可运行 .venv/bin/python verify_p05.py 复现核对。正式报告另附 QMD、图片与 PDF。
 
-[蛋白序列与 ESM-2](docs/蛋白序列与去重.md) · [序列验证](docs/序列验收.txt) · [新版 45 表回归](docs/序列回归.txt)
+[蛋白序列与 ESM-2](docs/蛋白序列与去重.md) · [序列验证](docs/序列验收.txt) · [原 45 表回归](docs/序列回归.txt)
 
 [React 前端导读](frontend/README.md) · [React 验收](docs/React验收.txt) · [JSX 练习](learn/react_download_todo.jsx)
 

@@ -36,6 +36,7 @@ document,document_pkey,"CREATE UNIQUE INDEX document_pkey ON drugtarget.document
 enrichment_record,enrichment_record_pkey,"CREATE UNIQUE INDEX enrichment_record_pkey ON drugtarget.enrichment_record USING btree (snapshot_id, chembl_component_id, provider)"
 esm_feature,esm_feature_pkey,"CREATE UNIQUE INDEX esm_feature_pkey ON drugtarget.esm_feature USING btree (aa_sha256, model_key)"
 esm_model,esm_model_pkey,CREATE UNIQUE INDEX esm_model_pkey ON drugtarget.esm_model USING btree (model_key)
+fingerprint_dictionary,fingerprint_dictionary_pkey,CREATE UNIQUE INDEX fingerprint_dictionary_pkey ON drugtarget.fingerprint_dictionary USING btree (fp_key)
 gene,gene_pkey,"CREATE UNIQUE INDEX gene_pkey ON drugtarget.gene USING btree (snapshot_id, gene_id)"
 gene,gene_symbol_search,"CREATE INDEX gene_symbol_search ON drugtarget.gene USING btree (snapshot_id, upper(symbol))"
 go_term,go_term_pkey,"CREATE UNIQUE INDEX go_term_pkey ON drugtarget.go_term USING btree (snapshot_id, go_id)"
@@ -46,6 +47,9 @@ isoform,isoform_pkey,"CREATE UNIQUE INDEX isoform_pkey ON drugtarget.isoform USI
 mechanism,mechanism_compound,"CREATE INDEX mechanism_compound ON drugtarget.mechanism USING btree (snapshot_id, compound_id)"
 mechanism,mechanism_pkey,"CREATE UNIQUE INDEX mechanism_pkey ON drugtarget.mechanism USING btree (snapshot_id, mechanism_id)"
 mechanism,mechanism_target,"CREATE INDEX mechanism_target ON drugtarget.mechanism USING btree (snapshot_id, target_id)"
+molecule_embedding,molecule_embedding_pkey,"CREATE UNIQUE INDEX molecule_embedding_pkey ON drugtarget.molecule_embedding USING btree (fp_key, model_key)"
+molecule_fingerprint,molecule_fingerprint_pkey,CREATE UNIQUE INDEX molecule_fingerprint_pkey ON drugtarget.molecule_fingerprint USING btree (smiles_sha)
+molecule_model,molecule_model_pkey,CREATE UNIQUE INDEX molecule_model_pkey ON drugtarget.molecule_model USING btree (model_key)
 mv_mapping_counts,mv_mapping_counts_key,"CREATE UNIQUE INDEX mv_mapping_counts_key ON drugtarget.mv_mapping_counts USING btree (snapshot_id, mapping_status)"
 protein,protein_pkey,"CREATE UNIQUE INDEX protein_pkey ON drugtarget.protein USING btree (snapshot_id, accession)"
 protein_symbol,protein_symbol_pkey,"CREATE UNIQUE INDEX protein_symbol_pkey ON drugtarget.protein_symbol USING btree (snapshot_id, accession)"

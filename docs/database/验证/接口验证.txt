@@ -1,0 +1,16 @@
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+nginx: the configuration file /tmp/dtr-session/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-session/nginx.conf test is successful
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+nginx: the configuration file /tmp/dtr-session/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-session/nginx.conf test is successful
+PASS page 2: 2 members, CSV: 4 compounds and 4 activities
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed

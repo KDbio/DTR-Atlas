@@ -1,0 +1,7 @@
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+nginx: the configuration file /tmp/dtr-p8bs1255/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-p8bs1255/nginx.conf test is successful
+PASS React filtered distribution 1, intersection 668, assay 22, page 2 and mobile
+PASS React target, IC50, evidence, RNA mappings, GO CSV 18 rows
+PASS CHEMBL939 detail JSON, 60 enabled fingerprint bits, 64 PCA values
+PASS React five searches, dialogs, snapshot switching, mobile width

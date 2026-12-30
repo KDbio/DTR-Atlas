@@ -306,3 +306,48 @@ dialog:has(.values){max-height:92vh}
 .seqScroll b{display:inline-block;min-width:6ch;color:var(--accent);user-select:none}
 .subnav{overflow-x:auto}
 .subnav button{white-space:nowrap}
+
+.goStudy{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.goStudy h2{margin:19px 0 14px}
+.goStudy p{margin-top:12px;line-height:1.65}
+.goStudy .molDetail{margin:0 20px 20px;background:#f7fbfc}
+.goStudy .molDetail h2{margin:0}
+.goStudy .molDetail summary{color:#106860;margin-top:8px}
+.goStudy .molDetail button.outline{margin-top:16px}
+.goStudy .scroll td,.goStudy .scroll th{padding:14px 16px}
+.goStudy .controls .link{margin:12px 0 0}
+@media(min-width:1101px){.top nav{gap:15px}.top{gap:20px}}
+@media(max-width:680px){.goStudy .panel:not(.tablePanel),.goStudy .controls{padding:15px}.goStudy .molDetail{margin:0 12px 12px}.goStudy input:not([type=checkbox]){width:151px}}
+.molDetail{overflow-wrap:anywhere;min-width:0}
+.molDetail summary{cursor:pointer;color:#106860}
+dialog .molDetail{margin:16px 0;padding:14px;background:#f7fbfc}
+.molDetail details{margin:10px 0}
+
+/* Related results, independent group paging and batch downloads */
+.linked,.batch{margin:20px 0;scroll-margin-top:14px}
+.linked .between,.batch .between{flex-wrap:wrap;gap:10px}
+.linked .between h2 small{display:inline-block;margin-left:8px}
+.linked .scroll{margin:12px -12px 0}
+.linked td,.linked th{padding:12px 14px}
+.linked td{min-width:95px;max-width:380px;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.linked td:nth-child(3){min-width:138px}
+.linked td button,.relatedJump{white-space:nowrap}
+.linked td:last-child{min-width:105px}
+.linked .empty{padding:25px 0}
+.relationTabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.relationTabs button{background:#eef4f8;color:#1a4866;padding:7px 12px;border-radius:6px}
+.relationTabs button span{font-size:12px;font-weight:600}
+.relationTabs button[aria-pressed=true]{background:#105994;color:white}
+.relatedJump{margin-right:12px;color:#086b62}
+.currentRecord td{background:#edf8f6}
+.tablePanel th:has(input[type=checkbox]),.tablePanel td:has(input[type=checkbox]){padding:10px 4px 10px 15px}
+.batch summary{font-weight:700;font-size:17px;color:#164a70;cursor:pointer}
+.batch summary small{padding-left:12px}
+.batch fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+.batchGrid{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);gap:30px;margin-bottom:16px}
+.batch textarea{display:block;width:100%;margin:12px 0 6px;padding:12px;resize:vertical;border-radius:6px;border:1px solid #bed0df;font:14px/1.5 monospace}
+.fileGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(199px,1fr));gap:12px 10px;margin-top:18px}
+.fileGrid label{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{accent-color:#086b62}
+@media(min-width:1101px){.top nav{gap:12px;flex-wrap:wrap;overflow:visible;row-gap:0}.top nav button{font-size:13px;height:33px}.top{height:auto;min-height:66px;gap:16px;padding:6px 0}}
+@media(max-width:850px){.batchGrid{grid-template-columns:minmax(0,1fr);gap:15px}.fileGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.linked,.batch{padding:15px}.relationTabs button{padding:6px 8px}.relatedJump{display:block;margin-bottom:4px}.linked .toolbar{gap:9px}}

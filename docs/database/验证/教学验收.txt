@@ -1,0 +1,99 @@
+waiting for server to start.... done
+server started
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+样例快照 1 / ChEMBL_37 / 导入完成
+fingerprint_dictionary 0
+molecule_fingerprint 0
+molecule_embedding 0
+fingerprint_dictionary 0
+molecule_fingerprint 0
+molecule_embedding 0
+test_binary (__main__.check.<locals>.GoTests) ... COPY and checksum OK
+Source structures OK
+fingerprint_dictionary 0
+molecule_fingerprint 0
+molecule_embedding 0
+COPY and checksum OK
+Source structures OK
+fingerprint_dictionary 0
+molecule_fingerprint 0
+molecule_embedding 0
+COPY and checksum OK
+ok
+test_features (__main__.check.<locals>.GoTests) ... ok
+test_go (__main__.check.<locals>.GoTests) ... ok
+test_input (__main__.check.<locals>.GoTests) ... ok
+test_migration (__main__.check.<locals>.GoTests) ... ok
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+快照 2：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+test_bounds_and_duplicate (test_db.ProjectTests) ... ok
+test_catalog (test_db.ProjectTests) ... ok
+test_confidence (test_db.ProjectTests) ... ok
+test_cross_snapshot (test_db.ProjectTests) ... ok
+test_exact (test_db.ProjectTests) ... ok
+test_explicit_mappings (test_db.ProjectTests) ... ok
+test_go (test_db.ProjectTests) ... ok
+test_reader (test_db.ProjectTests) ... ok
+test_related (test_db.ProjectTests) ... ok
+test_repeat (test_db.ProjectTests) ... 样例快照 2 / ChEMBL_37 / 导入完成
+同一快照已导入，跳过重复写入。
+fingerprint_dictionary 0
+molecule_fingerprint 0
+molecule_embedding 0
+ok
+test_retry_and_conflict (test_db.ProjectTests) ... ok
+test_sets (test_db.ProjectTests) ... ok
+test_stats (test_db.ProjectTests) ... ok
+test_summary (test_db.ProjectTests) ... ok
+test_trace (test_db.ProjectTests) ... ok
+test_transaction (test_db.ProjectTests) ... ok
+test_units (test_db.ProjectTests) ... ok
+test_version (test_db.ProjectTests) ... ok
+test_wrong_evidence (test_db.ProjectTests) ... ok
+样例快照 2 / ChEMBL_37 / 同批次已核验，跳过写入
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+test_admin (test_web.WebTests) ... ok
+test_forbidden (test_web.WebTests) ... ok
+test_home_mapping_summary (test_web.WebTests) ... ok
+test_home_timeout (test_web.WebTests) ... [2026-12-30 21:29:48,721] WARNING in server: 查询已中止 /api/1/resources
+ok
+test_invalid_pages (test_web.WebTests) ... ok
+test_login (test_web.WebTests) ... ok
+test_read (test_web.WebTests) ... ok
+test_resume (test_bulk.ImportTest) ... 样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+2026-12-30T21:29:49 1 document 1 1 False
+2026-12-30T21:29:49 1 document 1 1 True
+2026-12-30T21:29:49 1 compound 1 1 False
+2026-12-30T21:29:49 1 compound 2 2 False
+2026-12-30T21:29:49 1 compound 2 2 True
+2026-12-30T21:29:49 1 assay 1 1 False
+2026-12-30T21:29:49 1 assay 1 1 True
+2026-12-30T21:29:49 1 activity 1 1 False
+2026-12-30T21:29:49 1 activity 3 3 False
+2026-12-30T21:29:49 1 activity 3 3 True
+ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.503s
+
+OK
+nginx: the configuration file /tmp/dtr-session/nginx.conf syntax is ok
+nginx: configuration file /tmp/dtr-session/nginx.conf test is successful
+waiting for server to shut down.... done
+server stopped
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+Browser OK: RNA, structure JSON, pagination, mobile, port closed

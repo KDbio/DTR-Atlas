@@ -28,7 +28,6 @@ CREATE TABLE IF NOT EXISTS esm_feature (
  model_key text REFERENCES esm_model,
  token_ids bytea NOT NULL,
  residue_f16 bytea NOT NULL,
- mean_f32 bytea NOT NULL,
  PRIMARY KEY(aa_sha256,model_key)
 );
 ALTER TABLE esm_feature ALTER COLUMN residue_f16 SET STORAGE EXTERNAL;
@@ -38,8 +37,7 @@ DECLARE n int; width int;
 BEGIN
  SELECT length(residues) INTO STRICT n FROM aa_sequence WHERE aa_sha256=NEW.aa_sha256;
  SELECT embedding_dim INTO STRICT width FROM esm_model WHERE model_key=NEW.model_key;
- IF octet_length(NEW.token_ids)<>n OR octet_length(NEW.residue_f16)<>2*n*width
-     OR octet_length(NEW.mean_f32)<>4*width THEN
+ IF octet_length(NEW.token_ids)<>n OR octet_length(NEW.residue_f16)<>2*n*width THEN
    RAISE EXCEPTION 'ESM feature shape mismatch' USING ERRCODE='23514';
  END IF;
  RETURN NEW;

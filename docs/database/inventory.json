@@ -1,9 +1,9 @@
 {
-  "tables": 45,
-  "columns": 249,
-  "constraints": 166,
-  "foreign_keys": 66,
-  "indexes": 74,
-  "views": 9,
+  "tables": 49,
+  "columns": 255,
+  "constraints": 177,
+  "foreign_keys": 69,
+  "indexes": 78,
+  "views": 12,
   "triggers": 8
 }

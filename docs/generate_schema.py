@@ -8,7 +8,11 @@ from bulk_common import db
 from psycopg.rows import dict_row
 OUT=ROOT/'docs'/'database'
 OUT.mkdir(exist_ok=True,parents=True)
-TABLES="""aa_sequence 唯一氨基酸序列
+TABLES="""molecule_model 固定分子投影模型
+fingerprint_dictionary 去重的 Morgan 指纹
+molecule_fingerprint 来源结构到指纹的映射
+molecule_embedding 指纹在指定模型下的分子向量
+aa_sequence 唯一氨基酸序列
 component_sequence 快照内组件到原始序列的映射
 esm_model 编码模型及参数
 esm_feature 每个序列及模型的表示
@@ -54,7 +58,12 @@ candidate_member 集合内一个化合物
 candidate_member_evidence 一条候选支持测定
 audit_log 一次维护操作"""
 names=dict(l.split(' ',1) for l in TABLES.splitlines())
-labels="""aa_sha256 氨基酸序列SHA-256
+labels="""weights PCA均值和投影矩阵FP32小端
+fp_key Morgan指纹字节的SHA-256
+smiles_sha 原始SMILES文本的SHA-256
+fingerprint Morgan指纹2048位
+embedding 64维PCA向量FP32小端
+aa_sha256 氨基酸序列SHA-256
 residues ChEMBL氨基酸单字母序列
 model_key 模型与计算方法版本键
 weights_sha256 模型文件SHA-256
@@ -66,7 +75,6 @@ vocabulary 按token编号排列的词表
 encoding_method 分段与池化规则
 token_ids 每个残基的词表编号uint8
 residue_f16 逐残基向量矩阵FP16小端行主序
-mean_f32 所有残基的均值向量FP32小端
 snapshot_id 本地快照编号
 source_release 目录发布号
 manifest_sha256 数据清单SHA-256
@@ -167,7 +175,6 @@ reference_id 参考文献或外部证据标识
 term_id 生物样本本体编号
 term_name 样本类型名称
 experiment ENCODE实验编号
-assay 实验技术
 genome_annotation 原始基因组注释版本
 md5sum ENCODE文件校验值
 line_no BED文件行号，从1开始
@@ -194,7 +201,7 @@ logged_at 操作记录时间
 old_value 变更前的内容
 new_value 变更后的内容"""
 labels=dict(x.split(' ',1) for x in labels.splitlines())
-groups=[('07','蛋白序列与模型','aa_sequence component_sequence esm_model esm_feature','ChEMBL 37 与本地 ESM-2 推理'),('01','来源、快照与批次','dataset_snapshot source_file batch_manifest import_batch import_reject bulk_checkpoint','本地导入器及发布清单'),
+groups=[('08','化合物指纹与结构向量','molecule_model fingerprint_dictionary molecule_fingerprint molecule_embedding','ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影'),('07','蛋白序列与模型','aa_sequence component_sequence esm_model esm_feature','ChEMBL 37 与本地 ESM-2 推理'),('01','来源、快照与批次','dataset_snapshot source_file batch_manifest import_batch import_reject bulk_checkpoint','本地导入器及发布清单'),
  ('02','靶点及实验依据','taxon taxon_alias target component target_component enrichment_record compound assay document activity mechanism','ChEMBL 37，补充状态由本地维护'),
  ('03','蛋白、转录本及功能注释','gene transcript translation cdna protein protein_symbol isoform protein_transcript_map rna_xref annotation go_term annotation_reference','UniProt、Ensembl 116、教学样例 QuickGO'),
  ('04','起始峰与实验','tss_biosample tss_experiment tss_track tss_peak','ENCODE GRCh38 RAMPAGE V24'),
@@ -245,6 +252,8 @@ def render(code,title,tables,columns,cons):
         b='0..1' if set(pk[t])<=set(f['fields']) else '0..N'
         lines.append(f'"{parent}" -> "{t}" [arrowtail=none,arrowhead=vee,label="{a}   →   {b}"];')
     # Logical associations are not foreign keys. Include them in a separate conceptual diagram.
+    if code in ('00','08'):
+        lines.append('"compound" -> "molecule_fingerprint" [style=dashed,color="#b67432",label="SMILES SHA-256"];')
     if code=='00':
         for a,b,text in [('component','protein','accession'),('transcript','tss_peak','same strand / GRCh38'),('activity','candidate_member_evidence','snapshot + activity'),('compound','candidate_member','snapshot + compound')]:
             lines.append(f'"{a}" -> "{b}" [style=dashed,color="#b67432",arrowtail=none,arrowhead=vee,label="{text}"];')
@@ -255,22 +264,22 @@ def main():
     assert {x['t'] for x in cols}==set(names)==set(source)
     assert not {x['k'] for x in cols}-set(labels),{x['k'] for x in cols}-set(labels)
     primary={x['t']:x['fields'] for x in cons if x['kind']=='p'}
-    assert len(primary)==45
+    assert len(primary)==49
     units=dict(residues='aa',window_aa='aa',embedding_dim='维',start_pos='bp',end_pos='bp',start0='bp',end0='bp',max_nm='nM',published_value='published_units',standard_value='standard_units',n='行',sequence='nt',pub_year='年',bed_score='0–1000')
     nulls=dict(archived_at='仍有效',qualifier='来源未给限定词',target_id='未指定作用对象',document_id='无直接文档，测定可回查实验来源',translation_id='未记录翻译产物',published_units='来源未给单位',standard_units='无标准单位',potential_duplicate='未标注，排除出合格值',old_value='新增操作无旧值',unclassified_name='通常由taxon提供显示名',data_validity_comment='无质量备注')
     rows=[]
     for x in cols:
         t,k=x['t'],x['k']
         kind=('PK ' if k in primary[t] else '')+('FK' if any(f['kind']=='f' and f['t']==t and k in f['fields'] for f in cons) else '')
-        rows.append([t,names[t],k,x['typ'],kind,'必需' if x['required'] else '可空',x['def'] or ('IDENTITY' if x['identity'] else ''),labels[k],units.get(k,'—'),'禁止 NULL' if x['required'] else nulls.get(k,'未提供或不适用，不能当作零'),source[t],'snapshot_id' if 'snapshot_id' in [z['k'] for z in cols if z['t']==t] else '随业务键或父记录'])
+        rows.append([t,names[t],k,x['typ'],kind,'必需' if x['required'] else '可空',x['def'] or ('IDENTITY' if x['identity'] else ''),('投影权重 SHA-256' if k=='model_key' and t.startswith('molecule_') else labels[k]),units.get(k,'—'),'禁止 NULL' if x['required'] else nulls.get(k,'未提供或不适用，不能当作零'),source[t],'snapshot_id' if 'snapshot_id' in [z['k'] for z in cols if z['t']==t] else '冻结权重与指纹规范 v1' if t.startswith('molecule_') or t=='fingerprint_dictionary' else '随业务键或父记录'])
     write('数据字典.csv',['表','一行的含义','列','PostgreSQL 类型','键','必需性','默认值','字段含义','单位或量纲','缺失语义','来源','版本关联'],rows)
     write('约束.csv',['表','名称','类别','定义','已验证','删除语义'],[(x['t'],x['id'],dict(p='主键',u='唯一',f='外键',c='检查')[x['kind']],x['definition'],x['valid'],'NO ACTION' if x['kind']=='f' else '') for x in cons])
     write('索引.csv',['表或物化视图','索引','定义'],[x.values() for x in idx])
     write('触发器.csv',['表','名称','定义'],[x.values() for x in trig])
     write('视图.csv',['名称','类型','查询定义'],[(v['relname'],'普通视图' if v['relkind']=='v' else '物化视图',v['def']) for v in views])
     write('关系模式.csv',['表','含义','主键','附加唯一约束（可能含超键）','父表','非主键字段'],[(t,names[t],', '.join(primary[t]),' / '.join(', '.join(x['fields']) for x in cons if x['t']==t and x['kind']=='u'),', '.join(x['parent'] for x in cons if x['t']==t and x['kind']=='f'),', '.join(x['k'] for x in cols if x['t']==t and x['k'] not in primary[t])) for t in names])
-    render('00','跨域证据路径','compound mechanism target assay activity document target_component component protein annotation go_term isoform protein_transcript_map transcript gene tss_peak candidate_member candidate_set candidate_member_evidence'.split(),cols,cons)
-    for n,title,tables,_ in groups:render(n,title,tables.split()+(['component','source_file'] if n=='07' else []),cols,cons)
+    render('00','跨域证据路径','molecule_model fingerprint_dictionary molecule_fingerprint molecule_embedding compound mechanism target assay activity document target_component component protein annotation go_term isoform protein_transcript_map transcript gene tss_peak candidate_member candidate_set candidate_member_evidence'.split(),cols,cons)
+    for n,title,tables,_ in groups:render(n,title,tables.split()+(['component','source_file'] if n=='07' else ['compound'] if n=='08' else []),cols,cons)
     render('06','完整物理外键图',list(names),cols,cons)
     for name in build_db.SCRIPTS:
         (OUT/'ddl').mkdir(exist_ok=True)

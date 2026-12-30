@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Icon, resources, tone, columns, type, Pager, Table } from './shared'
 import { api, download } from './api'
+import { roots, Related } from './Related'
 
 export function Search({ search, find }) {
   const [kind, choose] = useState(search.kind),
@@ -88,7 +89,9 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
               </div>
               {ready ? (
                 <b>
-                  {k === 'activity' && !stats.activity && jobs.length ? '待导入' : stats[k].toLocaleString()}
+                  {k === 'activity' && !stats.activity && jobs.length
+                    ? '待导入'
+                    : (stats[k === 'proteins' ? 'protein_catalog' : k] ?? 0).toLocaleString()}
                 </b>
               ) : (
                 <span style={{ marginLeft: 'auto' }} />
@@ -120,6 +123,9 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
         <aside>
           <article className="panel exampleCard">
             <h2>从一个问题开始</h2>
+            <button onClick={() => nav('study')}>
+              哪些化合物与这项功能相关？<small>GO:1900087 → P00533 → 化合物指纹与向量</small>
+            </button>
             <button onClick={() => find('drugs', 'GEFITINIB')}>
               吉非替尼作用于哪些靶点？<small>药物与化合物 → GEFITINIB → 作用机制</small>
             </button>
@@ -220,8 +226,20 @@ export function Results({
   notify,
   nav,
   find,
+  directExport,
 }) {
   const [result, setResult] = useState(null)
+  const [chosen, pick] = useState('')
+  const [basket, select] = useState([])
+  const [root, idKey] = roots[page] || []
+  const bottom = React.useRef(null)
+  useEffect(() => {
+    pick('')
+  }, [search, criteria])
+  function focus(r) {
+    pick(r[idKey])
+    requestAnimationFrame(() => bottom.current?.scrollIntoView({ block: 'start' }))
+  }
   const { num, linked, phase, filter } = criteria
   function change(patch) {
     setCriteria({ ...criteria, num: 1, ...patch })
@@ -249,6 +267,13 @@ export function Results({
     }
   }, [page, sid, criteria, search])
   function show(r) {
+    if (page === 'genes') return focus(r)
+    if (page === 'proteins')
+      return r.annotated
+        ? inspect('protein', r.accession)
+        : r.has_sequence
+          ? nav('sequences', r.accession)
+          : focus(r)
     if (page === 'targets') return detail(r)
     if (page === 'rna') return open({ kind: 'resource', record: r })
     if (page === 'go') return inspect('protein', r.accession)
@@ -256,106 +281,194 @@ export function Results({
     inspect('activities', r.activity_id)
   }
   const rows = result?.items || []
+  const active = root && (chosen || (search.q && rows.length === 1 ? rows[0][idKey] : ''))
+  const all = !!rows.length && rows.every((r) => basket.includes(r[idKey]))
+  function toggle(ids, yes) {
+    const next = yes ? [...new Set([...basket, ...ids])] : basket.filter((x) => !ids.includes(x))
+    if (next.length > 50) return notify('每批最多可选 50 个编号。')
+    select(next)
+  }
   return (
-    <article className="panel tablePanel">
-      <div className="controls between">
-        <h2>
-          {resources[page].label} <small>第 {num} 页</small>
-        </h2>
-        <div className="toolbar">
-          {page === 'targets' && data.types.length > 0 && (
-            <select aria-label="靶点类型" value={filter} onChange={(e) => change({ filter: e.target.value })}>
-              <option value="">全部类型</option>
-              {data.types.map((t) => (
-                <option key={t.target_type} value={t.target_type}>
-                  {type(t.target_type)} ({t.n})
-                </option>
-              ))}
-            </select>
-          )}
-          {page === 'drugs' && (
-            <label>
-              <input type="checkbox" checked={phase} onChange={(e) => change({ phase: e.target.checked })} />{' '}
-              仅最高阶段 ≥ 0.5
-            </label>
-          )}
-          {page === 'rna' && (
-            <label>
-              <input
-                type="checkbox"
-                checked={linked}
-                onChange={(e) => change({ linked: e.target.checked })}
-              />{' '}
-              仅关联靶点蛋白
-            </label>
-          )}
-          {['go', 'rna', 'targets'].includes(page) && (
-            <button className="link" onClick={() => nav('exports', { query: search.q })}>
-              按对象下载
+    <>
+      <article className="panel tablePanel">
+        <div className="controls between">
+          <h2>
+            {resources[page].label} <small>第 {num} 页</small>
+          </h2>
+          <div className="toolbar">
+            {root && (
+              <>
+                <button className="link" disabled={!basket.length} onClick={() => select([])}>
+                  清空所选
+                </button>
+                <button className="outline" onClick={() => nav('exports', { batchKind: root, ids: basket })}>
+                  批量下载{basket.length ? ' (' + basket.length + ')' : ''}
+                </button>
+              </>
+            )}
+            {page === 'targets' && data.types.length > 0 && (
+              <select
+                aria-label="靶点类型"
+                value={filter}
+                onChange={(e) => change({ filter: e.target.value })}
+              >
+                <option value="">全部类型</option>
+                {data.types.map((t) => (
+                  <option key={t.target_type} value={t.target_type}>
+                    {type(t.target_type)} ({t.n})
+                  </option>
+                ))}
+              </select>
+            )}
+            {page === 'drugs' && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={phase}
+                  onChange={(e) => change({ phase: e.target.checked })}
+                />{' '}
+                仅最高阶段 ≥ 0.5
+              </label>
+            )}
+            {page === 'rna' && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={linked}
+                  onChange={(e) => change({ linked: e.target.checked })}
+                />{' '}
+                仅关联靶点蛋白
+              </label>
+            )}
+            {['go', 'rna', 'targets'].includes(page) && (
+              <button className="link" onClick={() => nav('exports', { query: search.q })}>
+                按对象下载
+              </button>
+            )}
+            <button className="outline" disabled={!rows.length} onClick={() => download(rows, page, sid)}>
+              <Icon name="download" />
+              导出本页
             </button>
-          )}
-          <button className="outline" disabled={!rows.length} onClick={() => download(rows, page, sid)}>
-            <Icon name="download" />
-            导出本页
-          </button>
+          </div>
         </div>
-      </div>
-      {!result ? (
-        <div className="empty">正在检索…</div>
-      ) : !rows.length ? (
-        <div className="empty">
-          {page === 'activity' && !data.stats.activity && data.jobs.length
-            ? '全量测定等待入库。可用右上方快照选择器切换到教学样例。'
-            : '当前快照没有匹配记录。'}
-          <button className="link" onClick={() => find(page)}>
-            查看全部
-          </button>
-        </div>
-      ) : (
-        <>
-          <Table labels={[...columns[page].map((c) => c[1]), '相关记录']}>
-            {rows.map((r, j) => (
-              <tr key={j}>
-                {columns[page].map(([key], i) => (
-                  <td key={key} className={key === 'name' ? 'wrap' : ''}>
-                    {!i ? (
+        {!result ? (
+          <div className="empty">正在检索…</div>
+        ) : !rows.length ? (
+          <div className="empty">
+            {page === 'activity' && !data.stats.activity && data.jobs.length
+              ? '全量测定等待入库。可用右上方快照选择器切换到教学样例。'
+              : '当前快照没有匹配记录。'}
+            <button className="link" onClick={() => find(page)}>
+              查看全部
+            </button>
+          </div>
+        ) : (
+          <>
+            <Table
+              labels={[
+                ...(root
+                  ? [
+                      <input
+                        aria-label="全选本页"
+                        type="checkbox"
+                        checked={all}
+                        onChange={(e) =>
+                          toggle(
+                            rows.map((r) => r[idKey]),
+                            e.target.checked,
+                          )
+                        }
+                      />,
+                    ]
+                  : []),
+                ...columns[page].map((c) => c[1]),
+                '相关记录',
+              ]}
+            >
+              {rows.map((r, j) => (
+                <tr key={j} className={active && r[idKey] === active ? 'currentRecord' : ''}>
+                  {root && (
+                    <td>
+                      <input
+                        type="checkbox"
+                        aria-label={'选择 ' + r[idKey]}
+                        checked={basket.includes(r[idKey])}
+                        onChange={(e) => toggle([r[idKey]], e.target.checked)}
+                      />
+                    </td>
+                  )}
+                  {columns[page].map(([key], i) => (
+                    <td key={key} className={key === 'name' ? 'wrap' : ''}>
+                      {!i ? (
+                        <button className="link" onClick={() => show(r)}>
+                          {r[key] || r.chembl_id || '详情'}
+                        </button>
+                      ) : page === 'activity' && ['compound_id', 'target_id'].includes(key) ? (
+                        <button
+                          className="link"
+                          onClick={() => inspect(key === 'compound_id' ? 'compound' : 'targets', r[key])}
+                        >
+                          {r[key]}
+                        </button>
+                      ) : page === 'go' && key === 'go_id' ? (
+                        <button
+                          className="link"
+                          onClick={() => nav('study', { go: r.go_id, protein: r.accession })}
+                        >
+                          {r.go_id}
+                        </button>
+                      ) : ['has_sequence', 'annotated'].includes(key) ? (
+                        r[key] ? (
+                          '已收录'
+                        ) : (
+                          '未收录'
+                        )
+                      ) : key === 'target_type' ? (
+                        type(r[key])
+                      ) : (
+                        (r[key] ?? '—')
+                      )}
+                    </td>
+                  ))}
+                  <td>
+                    {root && (
+                      <button className="link relatedJump" onClick={() => focus(r)}>
+                        全部关联
+                      </button>
+                    )}
+                    {page !== 'genes' && (
                       <button className="link" onClick={() => show(r)}>
-                        {r[key] || r.chembl_id || '详情'}
+                        {
+                          {
+                            targets: '靶点详情',
+                            drugs: '作用机制',
+                            proteins: r.annotated ? '蛋白详情' : r.has_sequence ? '蛋白序列' : '组件记录',
+                            go: '蛋白详情',
+                            rna: '转录本详情',
+                            activity: '测定详情',
+                          }[page]
+                        }{' '}
+                        →
                       </button>
-                    ) : page === 'activity' && ['compound_id', 'target_id'].includes(key) ? (
-                      <button
-                        className="link"
-                        onClick={() => inspect(key === 'compound_id' ? 'compound' : 'targets', r[key])}
-                      >
-                        {r[key]}
-                      </button>
-                    ) : key === 'target_type' ? (
-                      type(r[key])
-                    ) : (
-                      (r[key] ?? '—')
                     )}
                   </td>
-                ))}
-                <td>
-                  <button className="link" onClick={() => show(r)}>
-                    {
-                      {
-                        targets: '靶点详情',
-                        drugs: '作用机制',
-                        go: '蛋白详情',
-                        rna: '转录本详情',
-                        activity: '测定详情',
-                      }[page]
-                    }{' '}
-                    →
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </Table>
-          <Pager page={num} go={(num) => change({ num })} more={result.more} />
-        </>
-      )}
-    </article>
+                </tr>
+              ))}
+            </Table>
+            <Pager page={num} go={(num) => change({ num })} more={result.more} />
+          </>
+        )}
+      </article>
+      <div ref={bottom}>
+        {active && (
+          <Related
+            key={root + active}
+            {...{ sid, inspect, nav, find, directExport }}
+            kind={root}
+            id={active}
+          />
+        )}
+      </div>
+    </>
   )
 }

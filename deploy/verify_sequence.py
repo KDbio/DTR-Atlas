@@ -29,11 +29,11 @@ def main():
         print('snapshot, component, unique, encoded',result)
         assert (10,12325,12216,12325) in result and (1,14,14,14) in result
         with c.cursor(name='check_tokens') as cur:
-            cur.execute("""SELECT residues,token_ids,octet_length(residue_f16),octet_length(mean_f32),aa_sha256
-                        FROM esm_feature JOIN aa_sequence USING(aa_sha256) WHERE model_key=%s""",(KEY,))
+            cur.execute("""SELECT residues,token_ids,octet_length(residue_f16),embedding_dim,aa_sha256
+                        FROM esm_feature JOIN esm_model USING(model_key) JOIN aa_sequence USING(aa_sha256) WHERE model_key=%s""",(KEY,))
             total=0
             for n,(seq,ids,size,mean,h) in enumerate(cur,1):
-                assert ''.join(vocab[i] for i in ids)==seq and size==len(seq)*640 and mean==1280
+                assert ''.join(vocab[i] for i in ids)==seq and size==len(seq)*640 and mean==320
                 assert hashlib.sha256(seq.encode()).hexdigest()==h
                 total+=len(seq)
             assert n==12216

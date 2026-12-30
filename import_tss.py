@@ -28,8 +28,8 @@ def load(c,s,entry):
     sample=m['biosample_ontology']
     exp=m['dataset'].split('/')[2]
     c.execute('INSERT INTO tss_biosample VALUES(%s,%s) ON CONFLICT DO NOTHING',(sample['term_id'],sample['term_name']))
-    c.execute('INSERT INTO tss_experiment VALUES(%s,%s,%s) ON CONFLICT DO NOTHING',(exp,sample['term_id'],m['assay_title']))
-    c.execute('INSERT INTO tss_track VALUES(%s,%s,%s,%s,%s,%s)',(s,label,exp,m['assembly'],m['genome_annotation'],m['md5sum']))
+    c.execute('INSERT INTO tss_experiment(experiment,term_id) VALUES(%s,%s) ON CONFLICT DO NOTHING',(exp,sample['term_id']))
+    c.execute('INSERT INTO tss_track(snapshot_id,file_label,experiment,genome_annotation,md5sum) VALUES(%s,%s,%s,%s,%s)',(s,label,exp,m['genome_annotation'],m['md5sum']))
     vals=list(parse(s,label,raw))
     if not vals:raise ValueError('空文件 '+fid)
     with c.cursor().copy('COPY tss_peak(snapshot_id,file_label,line_no,chrom,start0,end0,strand,bed_score) FROM STDIN') as cur:

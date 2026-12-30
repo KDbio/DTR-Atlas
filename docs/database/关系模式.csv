@@ -1,8 +1,12 @@
 ﻿表,含义,主键,附加唯一约束（可能含超键）,父表,非主键字段
+molecule_model,固定分子投影模型,model_key,,,weights
+fingerprint_dictionary,去重的 Morgan 指纹,fp_key,,,fingerprint
+molecule_fingerprint,来源结构到指纹的映射,smiles_sha,,fingerprint_dictionary,fp_key
+molecule_embedding,指纹在指定模型下的分子向量,"fp_key, model_key",,"fingerprint_dictionary, molecule_model",embedding
 aa_sequence,唯一氨基酸序列,aa_sha256,,,residues
 component_sequence,快照内组件到原始序列的映射,"snapshot_id, chembl_component_id",,"aa_sequence, component, source_file","aa_sha256, file_label"
 esm_model,编码模型及参数,model_key,,,"weights_sha256, model_url, model_layer, embedding_dim, window_aa, vocabulary, encoding_method"
-esm_feature,每个序列及模型的表示,"aa_sha256, model_key",,"aa_sequence, esm_model","token_ids, residue_f16, mean_f32"
+esm_feature,每个序列及模型的表示,"aa_sha256, model_key",,"aa_sequence, esm_model","token_ids, residue_f16"
 dataset_snapshot,数据发布快照,snapshot_id,manifest_sha256,,"source_release, manifest_sha256, scope, imported_at"
 source_file,快照的一个源文件,source_file_id,"snapshot_id, file_label / snapshot_id, source_file_id",dataset_snapshot,"snapshot_id, file_label, url, sha256, retrieved_at"
 import_batch,快照与导入批次的关联,"snapshot_id, batch_key",,"batch_manifest, dataset_snapshot",imported_at
@@ -33,8 +37,8 @@ annotation,一条蛋白GO断言,"snapshot_id, annotation_id",,"protein, source_f
 go_term,一个GO术语,"snapshot_id, go_id",,source_file,"name, aspect, is_obsolete, file_label"
 annotation_reference,一条注释的参考编号,"snapshot_id, annotation_id, reference_id",,annotation,
 tss_biosample,样本本体类型,term_id,,,term_name
-tss_experiment,一项RAMPAGE实验,experiment,,tss_biosample,"term_id, assay"
-tss_track,一个已校验峰文件,"snapshot_id, file_label",,"tss_experiment, source_file","experiment, assembly, genome_annotation, md5sum"
+tss_experiment,一项RAMPAGE实验,experiment,,tss_biosample,term_id
+tss_track,一个已校验峰文件,"snapshot_id, file_label",,"tss_experiment, source_file","experiment, genome_annotation, md5sum"
 tss_peak,来源文件中的一行峰区间,"snapshot_id, file_label, line_no",,tss_track,"chrom, start0, end0, strand, bed_score"
 app_user,本地用户及角色,username,,,role_name
 credential,用户登录校验信息,username,,app_user,password_hash

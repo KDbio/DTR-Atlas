@@ -47,7 +47,7 @@ def sample_sequences(c,sid):
         seq=next(r[-1] for r in rows if r[3]==h)
         n=len(seq)
         if ''.join(manifest['vocabulary'][i] for i in raw[:n])!=seq:raise ValueError('sample token mismatch')
-        c.execute("INSERT INTO esm_feature VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",(h,KEY,raw[:n],raw[n:-1280],raw[-1280:]))
+        c.execute("INSERT INTO esm_feature(aa_sha256,model_key,token_ids,residue_f16) VALUES(%s,%s,%s,%s) ON CONFLICT DO NOTHING",(h,KEY,raw[:n],raw[n:-1280]))
 
 def main():
     import numpy as np
@@ -78,14 +78,14 @@ def main():
                 t=z['tokens'];m=z['residues']
                 if t.dtype!='u1' or m.dtype!='<f2' or m.shape!=(len(t),320) or not np.isfinite(m).all():raise ValueError(p)
                 pos=0
-                with c.cursor() as cur,cur.copy("COPY esm_feature(aa_sha256,model_key,token_ids,residue_f16,mean_f32) FROM STDIN (FORMAT BINARY)") as cp:
-                    cp.set_types(['text','text','bytea','bytea','bytea'])
+                with c.cursor() as cur,cur.copy("COPY esm_feature(aa_sha256,model_key,token_ids,residue_f16) FROM STDIN (FORMAT BINARY)") as cp:
+                    cp.set_types(['text','text','bytea','bytea'])
                     for k in keys:
                         seq=seqs[k];n=len(seq)
                         ids=t[pos:pos+n].tobytes();vec=m[pos:pos+n];pos+=n
                         if ''.join(vocab[i] for i in ids)!=seq:raise ValueError(k)
                         mean=vec.mean(axis=0,dtype='<f4').tobytes()
-                        if k not in existing:cp.write_row((k,KEY,ids,vec.tobytes(),mean))
+                        if k not in existing:cp.write_row((k,KEY,ids,vec.tobytes()))
                         if k in pilot:
                             raw=ids+vec.tobytes()+mean
                             (PILOT/(k+'.bin')).write_bytes(raw)

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Icon, Table, Pager } from './shared'
 import { api } from './api'
+import { Molecule } from './GoStudy'
 
 function useRows(path, revision, notify) {
   const [rows, setRows] = useState(null)
@@ -130,7 +131,7 @@ export function Dialog({ dialog, open, setSession, saved, sid, inspect, directEx
         ×
       </button>
       <form onSubmit={submit}>
-        {kind === 'resource' && <Resource {...{ r, directExport, inspect, find, nav }} />}
+        {kind === 'resource' && <Resource {...{ r, sid, directExport, inspect, find, nav }} />}
         {kind === 'login' && (
           <>
             <h2>账号登录</h2>
@@ -205,7 +206,7 @@ export function Dialog({ dialog, open, setSession, saved, sid, inspect, directEx
   )
 }
 
-function Resource({ r, directExport, inspect, find, nav }) {
+function Resource({ r, sid, directExport, inspect, find, nav }) {
   return (
     <>
       <h2>{r.name || r.transcript_id || r.compound_id || r.accession}</h2>
@@ -265,6 +266,7 @@ function Resource({ r, directExport, inspect, find, nav }) {
               </button>
             </>
           )}
+          {r.compound_id && <Molecule key={sid + r.compound_id} sid={sid} cid={r.compound_id} />}
           <h3>关联靶点</h3>
           {!r.links?.length && <p>暂无关联记录</p>}
           {r.links?.map((l, i) => (

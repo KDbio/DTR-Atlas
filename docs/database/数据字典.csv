@@ -116,7 +116,6 @@ esm_feature,每个序列及模型的表示,aa_sha256,text,PK FK,必需,,氨基�
 esm_feature,每个序列及模型的表示,model_key,text,PK FK,必需,,模型与计算方法版本键,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_feature,每个序列及模型的表示,token_ids,bytea,,必需,,每个残基的词表编号uint8,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_feature,每个序列及模型的表示,residue_f16,bytea,,必需,,逐残基向量矩阵FP16小端行主序,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
-esm_feature,每个序列及模型的表示,mean_f32,bytea,,必需,,所有残基的均值向量FP32小端,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_model,编码模型及参数,model_key,text,PK ,必需,,模型与计算方法版本键,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_model,编码模型及参数,weights_sha256,text,,必需,,模型文件SHA-256,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_model,编码模型及参数,model_url,text,,必需,,模型权重来源,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
@@ -125,6 +124,8 @@ esm_model,编码模型及参数,embedding_dim,integer,,必需,,每个残基向�
 esm_model,编码模型及参数,window_aa,integer,,必需,,最大分段长度,aa,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_model,编码模型及参数,vocabulary,jsonb,,必需,,按token编号排列的词表,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
 esm_model,编码模型及参数,encoding_method,text,,必需,,分段与池化规则,—,禁止 NULL,ChEMBL 37 与本地 ESM-2 推理,随业务键或父记录
+fingerprint_dictionary,去重的 Morgan 指纹,fp_key,bytea,PK ,必需,,Morgan指纹字节的SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+fingerprint_dictionary,去重的 Morgan 指纹,fingerprint,bytea,,必需,,Morgan指纹2048位,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
 gene,基因及组装位置,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,Ensembl，版本见批次或GTF标签,snapshot_id
 gene,基因及组装位置,gene_id,text,PK ,必需,,Ensembl基因稳定编号,—,禁止 NULL,Ensembl，版本见批次或GTF标签,snapshot_id
 gene,基因及组装位置,version,integer,,可空,,记录版本号,—,未提供或不适用，不能当作零,Ensembl，版本见批次或GTF标签,snapshot_id
@@ -157,6 +158,13 @@ mechanism,药物作用机制,target_id,text,FK,可空,,ChEMBL靶点编号,—,�
 mechanism,药物作用机制,action_type,text,,可空,,作用类型,—,未提供或不适用，不能当作零,ChEMBL 37，补充状态由本地维护,snapshot_id
 mechanism,药物作用机制,description,text,,可空,,来源描述,—,未提供或不适用，不能当作零,ChEMBL 37，补充状态由本地维护,snapshot_id
 mechanism,药物作用机制,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,ChEMBL 37，补充状态由本地维护,snapshot_id
+molecule_embedding,指纹在指定模型下的分子向量,fp_key,bytea,PK FK,必需,,Morgan指纹字节的SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_embedding,指纹在指定模型下的分子向量,model_key,bytea,PK FK,必需,,投影权重 SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_embedding,指纹在指定模型下的分子向量,embedding,bytea,,必需,,64维PCA向量FP32小端,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_fingerprint,来源结构到指纹的映射,smiles_sha,bytea,PK ,必需,,原始SMILES文本的SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_fingerprint,来源结构到指纹的映射,fp_key,bytea,FK,必需,,Morgan指纹字节的SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_model,固定分子投影模型,model_key,bytea,PK ,必需,,投影权重 SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
+molecule_model,固定分子投影模型,weights,bytea,,必需,,PCA均值和投影矩阵FP32小端,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
 protein,蛋白功能记录,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
 protein,蛋白功能记录,accession,text,PK ,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
 protein,蛋白功能记录,name,text,,可空,,对象显示名称,—,未提供或不适用，不能当作零,UniProt，版本见来源文件和批次,snapshot_id
@@ -230,7 +238,6 @@ tss_biosample,样本本体类型,term_id,text,PK ,必需,,生物样本本体编�
 tss_biosample,样本本体类型,term_name,text,,必需,,样本类型名称,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,随业务键或父记录
 tss_experiment,一项RAMPAGE实验,experiment,text,PK ,必需,,ENCODE实验编号,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,随业务键或父记录
 tss_experiment,一项RAMPAGE实验,term_id,text,FK,必需,,生物样本本体编号,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,随业务键或父记录
-tss_experiment,一项RAMPAGE实验,assay,text,,必需,,实验技术,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,随业务键或父记录
 tss_peak,来源文件中的一行峰区间,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_peak,来源文件中的一行峰区间,file_label,text,PK FK,必需,,快照内源文件标签,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_peak,来源文件中的一行峰区间,line_no,integer,PK ,必需,,BED文件行号，从1开始,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
@@ -242,7 +249,6 @@ tss_peak,来源文件中的一行峰区间,bed_score,integer,,必需,,来源峰�
 tss_track,一个已校验峰文件,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_track,一个已校验峰文件,file_label,text,PK FK,必需,,快照内源文件标签,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_track,一个已校验峰文件,experiment,text,FK,必需,,ENCODE实验编号,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
-tss_track,一个已校验峰文件,assembly,text,,必需,,参考基因组组装,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_track,一个已校验峰文件,genome_annotation,text,,必需,,原始基因组注释版本,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 tss_track,一个已校验峰文件,md5sum,text,,必需,,ENCODE文件校验值,—,禁止 NULL,ENCODE GRCh38 RAMPAGE V24,snapshot_id
 web_session,已签发的会话摘要,token_hash,text,PK ,必需,,会话令牌摘要,—,禁止 NULL,本地账户及维护事务,随业务键或父记录

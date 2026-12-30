@@ -39,8 +39,8 @@ TSS="""SELECT t.snapshot_id,%(kind)s::text AS scope,%(id)s::text AS scope_id,t.g
  hit.url AS source_url,hit.sha256 AS source_sha256
  FROM selected t LEFT JOIN LATERAL (
  SELECT p.*,e.experiment,e.assay,e.term_id,b.term_name,a.genome_annotation,f.url,f.sha256
- FROM tss_peak p JOIN tss_track a USING(snapshot_id,file_label)
- JOIN tss_experiment e USING(experiment) JOIN tss_biosample b USING(term_id)
+ FROM tss_peak p JOIN v_tss_track a USING(snapshot_id,file_label)
+ JOIN v_tss_experiment e USING(experiment) JOIN tss_biosample b USING(term_id)
  JOIN source_file f USING(snapshot_id,file_label)
  WHERE p.snapshot_id=t.snapshot_id AND t.species='homo_sapiens' AND t.assembly=a.assembly
  AND p.chrom='chr'||CASE WHEN t.region='MT' THEN 'M' ELSE t.region END AND p.strand=t.strand

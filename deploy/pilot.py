@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
-def main():
+def main(check=None):
     if os.getuid()==0:raise SystemExit("请以普通 WSL 用户运行")
     if shutil.disk_usage('/dev/shm').free < 256*1024**2:raise SystemExit("教学重建需要 256 MiB 可用共享内存")
     with tempfile.TemporaryDirectory(prefix='dtr-pilot-',dir='/dev/shm') as tmp:
@@ -22,6 +22,8 @@ def main():
             raise KeyboardInterrupt
         for sig in (signal.SIGTERM,signal.SIGHUP):signal.signal(sig,interrupt)
         try:
+            if check:
+                return check()
             from server import setup
             setup()
             with connect(**db.connection_options()) as c:

@@ -48,6 +48,16 @@ v_member_evidence,普通视图," SELECT s.snapshot_id,
    FROM candidate_member_evidence e
      JOIN candidate_set s USING (owner_name, request_key)
      JOIN activity a USING (snapshot_id, activity_id);"
+v_molecule_feature,普通视图," SELECT c.snapshot_id,
+    c.compound_id,
+    encode(s.smiles_sha, 'hex'::text) AS smiles_sha,
+    encode(e.model_key, 'hex'::text) AS model_key,
+    d.fingerprint,
+    e.embedding
+   FROM compound c
+     JOIN molecule_fingerprint s ON s.smiles_sha = sha256(convert_to(c.canonical_smiles, 'UTF8'::name))
+     JOIN fingerprint_dictionary d USING (fp_key)
+     JOIN molecule_embedding e USING (fp_key);"
 v_rejection_counts,普通视图," SELECT import_reject.snapshot_id,
     split_part(import_reject.record_key, ':'::text, 1) AS origin,
     count(*) AS rejected
@@ -129,3 +139,14 @@ v_transcript_start,普通视图," SELECT t.snapshot_id,
     t.file_label
    FROM transcript t
      JOIN gene g USING (snapshot_id, gene_id);"
+v_tss_experiment,普通视图," SELECT tss_experiment.experiment,
+    tss_experiment.term_id,
+    'RAMPAGE'::text AS assay
+   FROM tss_experiment;"
+v_tss_track,普通视图," SELECT tss_track.snapshot_id,
+    tss_track.file_label,
+    tss_track.experiment,
+    'GRCh38'::text AS assembly,
+    tss_track.genome_annotation,
+    tss_track.md5sum
+   FROM tss_track;"

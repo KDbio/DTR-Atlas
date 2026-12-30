@@ -78,6 +78,9 @@ esm_model,esm_model_pkey,主键,PRIMARY KEY (model_key),True,
 esm_model,esm_model_vocabulary_check,检查,CHECK ((jsonb_typeof(vocabulary) = 'array'::text)),True,
 esm_model,esm_model_weights_sha256_check,检查,CHECK ((weights_sha256 ~ '^[a-f0-9]{64}$'::text)),True,
 esm_model,esm_model_window_aa_check,检查,CHECK ((window_aa > 0)),True,
+fingerprint_dictionary,fingerprint_dictionary_check,检查,CHECK ((fp_key = sha256(fingerprint))),True,
+fingerprint_dictionary,fingerprint_dictionary_fingerprint_check,检查,CHECK ((octet_length(fingerprint) = 256)),True,
+fingerprint_dictionary,fingerprint_dictionary_pkey,主键,PRIMARY KEY (fp_key),True,
 gene,gene_pkey,主键,"PRIMARY KEY (snapshot_id, gene_id)",True,
 gene,gene_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
 gene,gene_version_check,检查,CHECK ((version > 0)),True,
@@ -97,6 +100,16 @@ mechanism,mechanism_pkey,主键,"PRIMARY KEY (snapshot_id, mechanism_id)",True,
 mechanism,mechanism_snapshot_id_compound_id_fkey,外键,"FOREIGN KEY (snapshot_id, compound_id) REFERENCES compound(snapshot_id, compound_id)",True,NO ACTION
 mechanism,mechanism_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
 mechanism,mechanism_snapshot_id_target_id_fkey,外键,"FOREIGN KEY (snapshot_id, target_id) REFERENCES target(snapshot_id, chembl_id)",True,NO ACTION
+molecule_embedding,molecule_embedding_embedding_check,检查,CHECK ((octet_length(embedding) = (64 * 4))),True,
+molecule_embedding,molecule_embedding_fp_key_fkey,外键,FOREIGN KEY (fp_key) REFERENCES fingerprint_dictionary(fp_key),True,NO ACTION
+molecule_embedding,molecule_embedding_model_key_fkey,外键,FOREIGN KEY (model_key) REFERENCES molecule_model(model_key),True,NO ACTION
+molecule_embedding,molecule_embedding_pkey,主键,"PRIMARY KEY (fp_key, model_key)",True,
+molecule_fingerprint,molecule_fingerprint_fp_key_fkey,外键,FOREIGN KEY (fp_key) REFERENCES fingerprint_dictionary(fp_key),True,NO ACTION
+molecule_fingerprint,molecule_fingerprint_pkey,主键,PRIMARY KEY (smiles_sha),True,
+molecule_fingerprint,molecule_fingerprint_smiles_sha_check,检查,CHECK ((octet_length(smiles_sha) = 32)),True,
+molecule_model,molecule_model_check,检查,CHECK ((model_key = sha256(weights))),True,
+molecule_model,molecule_model_pkey,主键,PRIMARY KEY (model_key),True,
+molecule_model,molecule_model_weights_check,检查,CHECK ((octet_length(weights) = ((65 * 2048) * 4))),True,
 protein,protein_pkey,主键,"PRIMARY KEY (snapshot_id, accession)",True,
 protein,protein_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
 protein,protein_taxon_id_check,检查,CHECK ((taxon_id > 0)),True,
@@ -147,7 +160,6 @@ translation,translation_pkey,主键,"PRIMARY KEY (snapshot_id, translation_id)",
 translation,translation_snapshot_id_fkey,外键,FOREIGN KEY (snapshot_id) REFERENCES dataset_snapshot(snapshot_id),True,NO ACTION
 translation,translation_version_check,检查,CHECK ((version > 0)),True,
 tss_biosample,tss_biosample_pkey,主键,PRIMARY KEY (term_id),True,
-tss_experiment,tss_experiment_assay_check,检查,CHECK ((assay = 'RAMPAGE'::text)),True,
 tss_experiment,tss_experiment_experiment_check,检查,CHECK ((experiment ~ '^ENCSR[0-9]{3}[A-Z]{3}$'::text)),True,
 tss_experiment,tss_experiment_pkey,主键,PRIMARY KEY (experiment),True,
 tss_experiment,tss_experiment_term_id_fkey,外键,FOREIGN KEY (term_id) REFERENCES tss_biosample(term_id),True,NO ACTION
@@ -158,7 +170,6 @@ tss_peak,tss_peak_pkey,主键,"PRIMARY KEY (snapshot_id, file_label, line_no)",T
 tss_peak,tss_peak_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES tss_track(snapshot_id, file_label)",True,NO ACTION
 tss_peak,tss_peak_start0_check,检查,CHECK ((start0 >= 0)),True,
 tss_peak,tss_peak_strand_check,检查,"CHECK ((strand = ANY (ARRAY['-1'::integer, 1])))",True,
-tss_track,tss_track_assembly_check,检查,CHECK ((assembly = 'GRCh38'::text)),True,
 tss_track,tss_track_experiment_fkey,外键,FOREIGN KEY (experiment) REFERENCES tss_experiment(experiment),True,NO ACTION
 tss_track,tss_track_md5sum_check,检查,CHECK ((md5sum ~ '^[a-f0-9]{32}$'::text)),True,
 tss_track,tss_track_pkey,主键,"PRIMARY KEY (snapshot_id, file_label)",True,

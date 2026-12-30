@@ -1,8 +1,8 @@
 # DTR Atlas 接口手册
 
-[OpenAPI 3.1 JSON](openapi.json) · [22 组示例](api-examples.json) · [集成测试](../deploy/verify.py) · [验收日志](结项回归.txt)
+[OpenAPI 3.1 JSON](openapi.json) · [26 组示例](api-examples.json) · [集成测试](../deploy/verify.py) · [验收日志](结项回归.txt)
 
-在当前 WSL 项目执行 `bash start.sh`。同一个网站的 `/openapi.json` 提供接口定义。相对服务地址为 `/api/v1`。v1 表示接口版本，sid 表示数据快照。当前本机教学数据为 1，目录数据为 10。其他实例先查询 snapshots，避免把快照号写死。业务 API 使用 JSON，显式请求 CSV、FASTA 或 NPZ 时返回下载文件。
+在当前 WSL 项目执行 `bash start.sh`。同一个网站的 `/openapi.json` 提供接口定义。相对服务地址为 `/api/v1`。v1 表示接口版本，sid 表示数据快照。当前本机教学数据为 1，目录数据为 10。其他实例先查询 snapshots，避免把快照号写死。业务 API 使用 JSON，显式请求 CSV、FASTA、NPZ 或 ZIP 时返回下载文件。
 
 ## 一分钟验收
 
@@ -12,6 +12,8 @@
 read -rp '本次网站地址 ' URL
 API="${URL%/}/api/v1"
 curl -fsS "$API/health"
+curl -fsS "$API/10/go-context?go=GO:1900087&protein=P00533&branch=compounds"
+curl -fsS "$API/10/molecule-features/CHEMBL939"
 curl -fsS "$API/snapshots"
 curl -fsS "$API/10/find/targets?q=CHEMBL203&page=1"
 curl -fsS "$API/10/export-objects?q=EGFR"
@@ -25,6 +27,10 @@ curl -fsS "$API/10/exports/gene/ENSG00000141510/tss?hits=1&format=csv" | python3
 
 |方法与路径|用途与关键参数|
 |---|---|
+|GET /{sid}/go-context|go 填 GO 编号，protein 可选，branch 为 rna 或 compounds，page 从 1 开始。每页 20 条，未指定蛋白时取首个正向蛋白。|
+|GET /{sid}/related/{kind}/{oid}|从稳定编号查询十组关联。group 选单组或 core、evidence，page 从 1 起。|
+|POST /{sid}/batch|按同类编号列表导出 ZIP，可选 part 下载指定部分。|
+|GET /{sid}/molecule-features/{cid}|按快照与分子编号取 SMILES、指纹置位列表和 64 维 PCA 向量。未编码时 features 为空，未知编号返回 404。|
 |GET /{sid}/sequences|蛋白质序列目录，q 为 accession、符号或描述，mode 可为 all、long、shared，page 从 1 开始，每页 20 条|
 |GET /{sid}/sequences/{accession}|默认 JSON，format=fasta 下载原始序列，format=npz 下载模型数据。示例 /api/v1/10/sequences/P00533?format=fasta|
 |GET /health|检查应用及数据库连接|
@@ -63,3 +69,7 @@ GO 用 aspect 区分 biological_process、molecular_function 和 cellular_compon
 从项目根目录运行 `.venv/bin/python backend/make_openapi.py`。生成器在本机读取已导入的快照 1 和 10，将方法与 Flask 注册路由逐项比对，校验规范及样例后更新 JSON。运行 `.venv/bin/python deploy/verify.py` 复查实际 Nginx 入口、权限、响应结构及浏览器下载。单独的教学库只用于学习和小规模重建，不包含快照 10。
 
 作用机制按分子、靶点、作用类型和描述合并展示，source_ids 保存各来源编号。详见[序列与去重](蛋白序列与去重.md)。
+
+## 关联检索与下载
+
+使用 find/genes 或 find/proteins 按关键词检索基因和蛋白。相关对象使用 compound、target、gene、protein、rna 五种 kind。related 每组每页 10 条，按组读取 more。POST batch 需同源 JSON 及 X-DTR 请求头，值为 1。参数 kind、ids、groups 必填。单编号且单分组时可加整数 part，从 1 开始，每份最多 1,000 条。响应头 X-Row-Count 给出条数，X-Missing-Ids 给出未匹配编号，分份时 X-Has-More 指示是否还有数据。[下载示例和分组含义](关联检索与批量下载.md)。

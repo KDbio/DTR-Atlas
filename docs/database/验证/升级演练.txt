@@ -1,0 +1,26 @@
+waiting for server to start.... done
+server started
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+样例快照 1 / ChEMBL_37 / 导入完成
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+快照 1：12 个靶点，14 个组件，14 条关联。
+fingerprint_dictionary 25
+molecule_fingerprint 25
+molecule_embedding 25
+样例快照 1 / ChEMBL_37 / 导入完成
+Backed up and matched 14 means
+tss_experiment 1 rows matched
+tss_track 1 rows matched
+v12 checks passed
+v11 columns restored.
+Backed up and matched 14 means
+waiting for server to shut down.... done
+server stopped
+tss_experiment 1 rows matched
+tss_track 1 rows matched
+v12 checks passed
+Upgrade, rollback, corrupt cache rejection and second migration passed

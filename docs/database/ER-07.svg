@@ -58,27 +58,24 @@
 <!-- esm_feature -->
 <g id="node4" class="node">
 <title>esm_feature</title>
-<polygon fill="white" stroke="none" points="420.77,-180.2 420.77,-411.8 609.97,-411.8 609.97,-180.2 420.77,-180.2"/>
-<polygon fill="none" stroke="#bad2de" points="420.77,-180.2 420.77,-411.8 609.97,-411.8 609.97,-180.2 420.77,-180.2"/>
-<polygon fill="#153c5b" stroke="none" points="421.77,-378 421.77,-410.8 608.97,-410.8 608.97,-378 421.77,-378"/>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-391.2" font-family="sans-serif" font-weight="bold" font-size="14.00" fill="white">esm_feature</text>
-<polygon fill="#e0efef" stroke="none" points="421.77,-345.2 421.77,-378 608.97,-378 608.97,-345.2 421.77,-345.2"/>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-356" font-family="sans-serif" font-size="14.00">每个序列及模型的表示</text>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-323.2" font-family="sans-serif" font-size="14.00" fill="#087666">PK FK</text>
-<text xml:space="preserve" text-anchor="start" x="485.06" y="-323.2" font-family="sans-serif" font-size="14.00">aa_sha256</text>
-<text xml:space="preserve" text-anchor="start" x="567.15" y="-323.2" font-family="sans-serif" font-size="14.00" fill="#577189">text </text>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-290.4" font-family="sans-serif" font-size="14.00" fill="#087666">PK FK</text>
-<text xml:space="preserve" text-anchor="start" x="485.06" y="-290.4" font-family="sans-serif" font-size="14.00">model_key</text>
-<text xml:space="preserve" text-anchor="start" x="567.15" y="-290.4" font-family="sans-serif" font-size="14.00" fill="#577189">text </text>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-257.6" font-family="sans-serif" font-size="14.00" fill="#087666"> </text>
-<text xml:space="preserve" text-anchor="start" x="485.06" y="-257.6" font-family="sans-serif" font-size="14.00">token_ids</text>
-<text xml:space="preserve" text-anchor="start" x="567.15" y="-257.6" font-family="sans-serif" font-size="14.00" fill="#577189">bytea </text>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-224.8" font-family="sans-serif" font-size="14.00" fill="#087666"> </text>
-<text xml:space="preserve" text-anchor="start" x="485.06" y="-224.8" font-family="sans-serif" font-size="14.00">residue_f16</text>
-<text xml:space="preserve" text-anchor="start" x="567.15" y="-224.8" font-family="sans-serif" font-size="14.00" fill="#577189">bytea </text>
-<text xml:space="preserve" text-anchor="start" x="429.77" y="-192" font-family="sans-serif" font-size="14.00" fill="#087666"> </text>
-<text xml:space="preserve" text-anchor="start" x="485.06" y="-192" font-family="sans-serif" font-size="14.00">mean_f32</text>
-<text xml:space="preserve" text-anchor="start" x="567.15" y="-192" font-family="sans-serif" font-size="14.00" fill="#577189">bytea </text>
+<polygon fill="white" stroke="none" points="420.77,-196.6 420.77,-395.4 609.97,-395.4 609.97,-196.6 420.77,-196.6"/>
+<polygon fill="none" stroke="#bad2de" points="420.77,-196.6 420.77,-395.4 609.97,-395.4 609.97,-196.6 420.77,-196.6"/>
+<polygon fill="#153c5b" stroke="none" points="421.77,-361.6 421.77,-394.4 608.97,-394.4 608.97,-361.6 421.77,-361.6"/>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-374.8" font-family="sans-serif" font-weight="bold" font-size="14.00" fill="white">esm_feature</text>
+<polygon fill="#e0efef" stroke="none" points="421.77,-328.8 421.77,-361.6 608.97,-361.6 608.97,-328.8 421.77,-328.8"/>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-339.6" font-family="sans-serif" font-size="14.00">每个序列及模型的表示</text>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-306.8" font-family="sans-serif" font-size="14.00" fill="#087666">PK FK</text>
+<text xml:space="preserve" text-anchor="start" x="485.06" y="-306.8" font-family="sans-serif" font-size="14.00">aa_sha256</text>
+<text xml:space="preserve" text-anchor="start" x="567.15" y="-306.8" font-family="sans-serif" font-size="14.00" fill="#577189">text </text>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-274" font-family="sans-serif" font-size="14.00" fill="#087666">PK FK</text>
+<text xml:space="preserve" text-anchor="start" x="485.06" y="-274" font-family="sans-serif" font-size="14.00">model_key</text>
+<text xml:space="preserve" text-anchor="start" x="567.15" y="-274" font-family="sans-serif" font-size="14.00" fill="#577189">text </text>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-241.2" font-family="sans-serif" font-size="14.00" fill="#087666"> </text>
+<text xml:space="preserve" text-anchor="start" x="485.06" y="-241.2" font-family="sans-serif" font-size="14.00">token_ids</text>
+<text xml:space="preserve" text-anchor="start" x="567.15" y="-241.2" font-family="sans-serif" font-size="14.00" fill="#577189">bytea </text>
+<text xml:space="preserve" text-anchor="start" x="429.77" y="-208.4" font-family="sans-serif" font-size="14.00" fill="#087666"> </text>
+<text xml:space="preserve" text-anchor="start" x="485.06" y="-208.4" font-family="sans-serif" font-size="14.00">residue_f16</text>
+<text xml:space="preserve" text-anchor="start" x="567.15" y="-208.4" font-family="sans-serif" font-size="14.00" fill="#577189">bytea </text>
 </g>
 <!-- aa_sequence&#45;&gt;esm_feature -->
 <g id="edge4" class="edge">

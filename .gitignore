@@ -1,7 +1,7 @@
 .local/
-.venv/
+.venv
 __pycache__/
 *.pyc
-node_modules/
+node_modules
 frontend/dist/
 frontend/.old-src-link

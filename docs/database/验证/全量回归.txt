@@ -1,0 +1,28 @@
+test_activity_paths (test_full.FullCatalog) ... ok
+test_catalog (test_full.FullCatalog) ... ok
+test_distribution (test_full.FullCatalog) ... ok
+test_filter (test_full.FullCatalog) ... ok
+test_filtered_bins (test_full.FullCatalog) ... ok
+test_pair (test_full.FullCatalog) ... ok
+test_rna (test_full.FullCatalog) ... ok
+test_all_rows (test_exports.Downloads) ... ok
+test_errors (test_exports.Downloads) ... ok
+test_filter (test_exports.Downloads) ... ok
+test_species (test_exports.Downloads) ... ok
+test_tss (test_exports.Downloads) ... ok
+test_gene_species (test_related.Links) ... ok
+test_input_limits (test_related.Links) ... ok
+test_pages_and_files (test_related.Links) ... ok
+test_parts (test_related.Links) ... ok
+test_traversal (test_related.Links) ... ok
+test_tss (test_related.Links) ... ok
+test_unmapped (test_related.Links) ... ok
+test_zip_missing_and_dedup (test_related.Links) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.235s
+
+OK
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
+PostgreSQL 已就绪 · 私有套接字 · drugtargetrna
