@@ -1,7 +1,8 @@
 """Snapshot-local traversal shared by linked search and batch exports."""
 import csv,io,json,re,struct,textwrap,zipfile
 from flask import request,jsonify,abort,send_file,g
-from export_api import safe, TSS,GO
+from query_rules import stable_id
+from export_api import safe, TSS,GO,OBJECTS
 from import_molecules import KEY as PCAMODEL
 from import_sequence import KEY as ESM
 from psycopg.rows import dict_row
@@ -12,9 +13,7 @@ FILES=GROUPS+('structures','fasta','esm')
 SOURCES={
  'compound':'SELECT compound_id AS id,name FROM compound WHERE snapshot_id=%(s)s AND compound_id=%(id)s',
  'target':'SELECT chembl_id AS id,name FROM target WHERE snapshot_id=%(s)s AND chembl_id=%(id)s',
- 'protein':"""SELECT accession AS id,name FROM protein WHERE snapshot_id=%(s)s AND accession=%(id)s
-              UNION ALL SELECT accession,description FROM component WHERE snapshot_id=%(s)s
-              AND component_type='PROTEIN' AND accession=%(id)s LIMIT 1""",
+ 'protein':"SELECT id,name FROM ("+OBJECTS['protein'][0]+") AS catalog",
  'gene':'SELECT gene_id AS id,symbol AS name FROM gene WHERE snapshot_id=%(s)s AND gene_id=%(id)s',
  'rna':'SELECT transcript_id AS id,biotype AS name FROM transcript WHERE snapshot_id=%(s)s AND transcript_id=%(id)s'
 }
@@ -22,13 +21,11 @@ SOURCES={
 def normalize(kind,oid):
     if kind not in KINDS or not isinstance(oid,str) or not re.fullmatch(r'[a-zA-Z0-9_.-]{1,80}',oid):
         abort(400)
-    ident=oid.upper()
-    if kind in ('rna','gene') and re.fullmatch(r'ENS[A-Z]*[TG][0-9]+\.[0-9]+',ident):
-        ident=ident.split('.')[0]
-    return ident
+    return oid.upper()
 
 def scope(sid,kind,oid,rows,single,only=None):
-    ident=normalize(kind,oid)
+    ident=stable_id(sid,kind,normalize(kind,oid),single)
+    if not ident:return None
     p=dict(s=sid,id=ident,kind=kind,aspect='',hits=False,model=PCAMODEL.hex(),esm=ESM)
     root=single(SOURCES[kind],p)
     if not root:return None
@@ -87,7 +84,8 @@ TARGETS="""SELECT t.chembl_id AS target_id,t.name,t.target_type,t.organism,
     FROM v_target t WHERE snapshot_id=%(s)s AND t.chembl_id=ANY(%(targets)s)
     ORDER BY mechanism_link DESC,(t.target_type='SINGLE PROTEIN') DESC,t.chembl_id"""
 MAPPINGS="""SELECT accession,isoform_id,transcript_id,transcript_version,ref_transcript_version,gene_id,
-    gene_version,ref_gene_version,translation_id,mapping_status,file_label FROM v_mapping
+    gene_version,ref_gene_version,translation_id,translation_version,ref_translation_version,mapping_status,
+    sequence_check,old_cdna_sha256,new_cdna_sha256,old_peptide_sha256,new_peptide_sha256,file_label FROM v_checked_mapping
     WHERE snapshot_id=%(s)s AND accession=ANY(%(proteins)s) AND transcript_id=ANY(%(rna)s)
     AND ref_gene_id=gene_id ORDER BY mapping_status DESC,accession,transcript_id,isoform_id"""
 GO_DATA="""WITH proteins AS MATERIALIZED (SELECT %(s)s::bigint AS snapshot_id,
@@ -157,9 +155,9 @@ def query(group,kind):
                  x.potential_duplicate,x.data_validity_comment,x.file_label
              FROM assay b CROSS JOIN LATERAL (
                  SELECT * FROM activity WHERE snapshot_id=b.snapshot_id AND assay_id=b.assay_id
-                 ORDER BY activity_id LIMIT (%(off)s+%(lim)s)) x
+                 ORDER BY activity_id LIMIT (%(off)s::bigint+%(lim)s)) x
              WHERE b.snapshot_id=%(s)s AND b.target_id=t.tid ORDER BY b.assay_id,x.activity_id
-             LIMIT (%(off)s+%(lim)s)) y
+             LIMIT (%(off)s::bigint+%(lim)s)) y
            ORDER BY t.tid,y.assay_id,y.activity_id LIMIT %(lim)s OFFSET %(off)s"""
     if group=='mechanisms':sql=MECH+m+' ORDER BY mechanism_id'
     elif group=='activity':sql=ACT+a+' ORDER BY b.target_id,b.assay_id,a.activity_id'
@@ -189,6 +187,10 @@ def records(p,group,limit,offset=0):
         yield from cur
 
 PART_SIZE=1000
+TIME_BUDGET=38  # less than the local 45s worker / 50s proxy timeouts
+BITS=tuple(tuple(i for i in range(8) if byte & (1<<i)) for byte in range(256))
+def unpack_bits(fp):
+    return [8*j+i for j,byte in enumerate(fp) for i in BITS[byte]]
 MAX_ROWS=50000
 MAX_BYTES=64*1024*1024
 def valid_sid(sid):
@@ -230,12 +232,17 @@ def register(app,rows,single):
             or any(not isinstance(x,str) or not re.fullmatch('[a-zA-Z0-9_.-]{1,80}',x) for x in ids)):
             abort(400)
         if not single('SELECT 1 FROM dataset_snapshot WHERE snapshot_id=%s',(sid,)):abort(404)
-        ids=list(dict.fromkeys(normalize(kind,x) for x in ids))
+        # A wrong version remains on the missing list even when a valid alias is present.
+        ids=list(dict.fromkeys(stable_id(sid,kind,x,single) or x
+                               for x in (normalize(kind,item) for item in ids)))
         return archive(sid,kind,ids,groups,rows,single,part)
 
 def archive(sid,kind,ids,groups,rows,single,part):
     from time import monotonic
     start=monotonic()
+    def check_time():
+        if monotonic()-start>TIME_BUDGET:
+            abort(503,description='本次打包耗时过长，未发送不完整的文件。请按份下载或减少数据组后重试。')
     manifest=dict(snapshot_id=sid,kind=kind,requested=ids,missing=[],objects={},groups=groups,
         format='CSV UTF-8 BOM; JSON Lines; FASTA',morgan='radius 2, chirality, 2048 bits, zero-based on_bits',
         embedding='centered PCA 64',esm='ESM-2 tokens and FP32 mean; single-protein NPZ includes all residues')
@@ -255,7 +262,7 @@ def archive(sid,kind,ids,groups,rows,single,part):
         csv.writer(f).writerow(safe(v) for v in values)
         return f.getvalue()
     for oid in ids:
-        if monotonic()-start>25:abort(413)
+        check_time()
         p=scope(sid,kind,oid,rows,single,groups[0] if len(groups)==1 else None)
         if not p:
             manifest['missing'].append(oid)
@@ -263,7 +270,7 @@ def archive(sid,kind,ids,groups,rows,single,part):
         context=dict(snapshot_id=sid,root_kind=kind,root_id=oid)
         counts=manifest['objects'][oid]={}
         for group in groups:
-            if monotonic()-start>25:abort(413)
+            check_time()
             n=0
             limit,offset=(PART_SIZE+1,(part-1)*PART_SIZE) if part else (MAX_ROWS-total+1,0)
             for r in records(p,group,limit,offset):
@@ -272,7 +279,8 @@ def archive(sid,kind,ids,groups,rows,single,part):
                     break
                 n+=1
                 total+=1
-                if total>MAX_ROWS or (n%100==0 and monotonic()-start>25):abort(413)
+                if total>MAX_ROWS:abort(413)
+                if n%100==0:check_time()
                 if group=='fasta':
                     append('proteins.fasta',f">{r['accession']} snapshot={sid} {kind}={oid} component={r['chembl_component_id']} sha256={r['aa_sha256']}\n"+textwrap.fill(r['residues'],60)+'\n')
                 elif group=='esm':
@@ -283,7 +291,7 @@ def archive(sid,kind,ids,groups,rows,single,part):
                 elif group=='structures':
                     fp=r.pop('fingerprint')
                     v=r.pop('embedding')
-                    r.update(on_bits=[i for i in range(2048) if fp[i//8] & 1<<(i%8)] if fp else None,
+                    r.update(on_bits=unpack_bits(fp) if fp else None,
                              embedding=list(struct.unpack('<64f',v)) if v else None)
                     append('structures.jsonl',json.dumps({**context,**r},ensure_ascii=False)+'\n')
                 else:
@@ -296,13 +304,18 @@ def archive(sid,kind,ids,groups,rows,single,part):
     if part and not total:
         return jsonify(error='这一份没有数据，请检查分组和份号。'),404
     manifest['rows']=total
+    manifest['empty']=[oid for oid,counts in manifest['objects'].items() if not any(counts.values())]
+    metadata=json.dumps(manifest,indent=2,ensure_ascii=False)
+    if size+len(metadata.encode())>MAX_BYTES:abort(413)
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
-        z.writestr('manifest.json',json.dumps(manifest,indent=2,ensure_ascii=False))
+        z.writestr('manifest.json',metadata)
         for name,stream in files.items():z.writestr(name,stream.getvalue())
+    check_time()
     out.seek(0)
     suffix=f'-{groups[0]}-part{part}' if part else ''
     result=send_file(out,mimetype='application/zip',download_name=f'DTR-{sid}-{kind}-batch{suffix}.zip',as_attachment=True)
     if part:result.headers['X-Has-More']='1' if manifest['more'] else '0'
     result.headers['X-Row-Count']=str(total)
+    result.headers['X-Empty-Ids']=','.join(manifest['empty'])
     result.headers['X-Missing-Ids']=','.join(manifest['missing'])
     return result

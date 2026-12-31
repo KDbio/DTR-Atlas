@@ -1,5 +1,6 @@
 """One-object exports: one GO assertion per row, one transcript/peak overlap per row."""
 import csv,io,re
+from query_rules import stable_id,integer
 from flask import request,jsonify,Response,abort
 LIMIT=20000
 ASPECTS={'biological_process','molecular_function','cellular_component'}
@@ -16,15 +17,19 @@ PROTEIN="""SELECT snapshot_id,accession FROM protein WHERE snapshot_id=%(s)s AND
 OBJECTS={
  'gene':("SELECT gene_id AS id,symbol AS name,species AS context FROM gene WHERE snapshot_id=%(s)s AND gene_id=%(id)s",GENE),
  'target':("SELECT chembl_id AS id,name,organism AS context FROM v_target WHERE snapshot_id=%(s)s AND chembl_id=%(id)s",TARGET),
- 'protein':("SELECT accession AS id,name,taxon_id::text AS context FROM protein WHERE snapshot_id=%(s)s AND accession=%(id)s",PROTEIN)
+ 'protein':("""SELECT coalesce(p.accession,c.accession) AS id,coalesce(p.name,c.name) AS name,p.taxon_id::text AS context
+            FROM (SELECT accession,name,taxon_id FROM protein WHERE snapshot_id=%(s)s AND accession=%(id)s) p
+            FULL JOIN (SELECT accession,min(description) AS name FROM component
+              WHERE snapshot_id=%(s)s AND accession=%(id)s AND component_type='PROTEIN' GROUP BY accession) c USING(accession)""",PROTEIN)
 }
 GO="""SELECT a.snapshot_id,%(kind)s::text AS scope,%(id)s::text AS scope_id,
  a.accession,p.symbol AS protein_symbol,pr.taxon_id,a.annotation_id,a.go_id,g.name AS term,g.aspect,
- a.qualifier,a.evidence,a.eco,a.assigned_by,a.annotated_on,
+ a.gene_product_id,a.evidence_source,a.source_line,a.with_from,a.extension,
+ a.qualifier,a.evidence,a.eco,a.assigned_by,a.annotated_on::text AS annotated_on,
  (SELECT string_agg(reference_id,'|' ORDER BY reference_id) FROM annotation_reference r
   WHERE (r.snapshot_id,r.annotation_id)=(a.snapshot_id,a.annotation_id)) AS refs,
  a.file_label AS source_file,f.url AS source_url,f.sha256 AS source_sha256
- FROM proteins u JOIN annotation a USING(snapshot_id,accession)
+ FROM proteins u JOIN v_annotation a USING(snapshot_id,accession)
  JOIN protein pr USING(snapshot_id,accession)
  LEFT JOIN protein_symbol p USING(snapshot_id,accession)
  JOIN go_term g USING(snapshot_id,go_id)
@@ -57,11 +62,11 @@ def dataset(kind,mode):
           WHERE snapshot_id=%(s)s AND gene_id=%(id)s) """+TSS
     return common+""", selected AS MATERIALIZED (SELECT t.* FROM v_transcript_start t
       JOIN (SELECT DISTINCT m.snapshot_id,m.transcript_id FROM proteins
-       JOIN isoform USING(snapshot_id,accession) JOIN protein_transcript_map m USING(snapshot_id,isoform_id))
+       JOIN v_mapping m USING(snapshot_id,accession) WHERE m.ref_gene_id=m.gene_id)
        matched USING(snapshot_id,transcript_id)) """+TSS
 
 def safe(v):
-    if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')):return "'"+v
+    if isinstance(v,str) and v not in ('=','+','-') and v.lstrip().startswith(('=','+','-','@')):return "'"+v
     return v
 
 def register(app,rows,single):
@@ -69,8 +74,8 @@ def register(app,rows,single):
     def export_objects(sid):
         q=request.args.get('q','').strip().upper()
         if not q or len(q)>90 or '\x00' in q:abort(400)
-        params=dict(s=sid,id=q)
-        if re.fullmatch(r'ENS[A-Z]*G\d+\.\d+',q):params['id']=q.split('.')[0]
+        params=dict(s=sid,id=stable_id(sid,'gene',q,single))
+        if not params['id']:return jsonify(items=[],more=False)
         genes=rows(OBJECTS['gene'][0]+" OR (snapshot_id=%(s)s AND upper(symbol)=%(id)s) ORDER BY context,id LIMIT 51",params)
         results=[dict(r,kind='gene') for r in genes]
         for kind in ['target','protein']:
@@ -87,22 +92,27 @@ def register(app,rows,single):
         fmt=request.args.get('format','json')
         if (fmt not in ('csv','json') or hits not in ('0','1') or (aspect and aspect not in ASPECTS)
             or (mode=='go' and hits!='0') or (mode=='tss' and aspect)):abort(400)
-        args=dict(s=sid,kind=kind,id=oid,aspect=aspect,hits=hits=='1')
+        oid=stable_id(sid,kind,oid,single)
+        if not oid:abort(404)
+        args=dict(s=sid,kind=kind,id=oid,aspect=aspect,hits=hits=='1',cap=LIMIT+1)
+        page=integer('page',1,max(1,(LIMIT+19)//20))
         obj=single(OBJECTS[kind][0],args)
         if not obj:abort(404)
         query=dataset(kind,mode)
         # Bound both the preview and the download. No silent truncation.
         if fmt=='json':
-            try:page=int(request.args.get('page','1'))
-            except ValueError:abort(400)
-            if not 1<=page<=LIMIT//20:abort(400)
             args['off']=(page-1)*20
             order="accession,aspect,go_id,annotation_id" if mode=='go' else "is_canonical DESC,transcript_id,biosample,encode_file,bed_line"
-            records=rows("WITH result AS MATERIALIZED ("+query+" LIMIT 20001) SELECT *,count(*) OVER() AS _n FROM result ORDER BY "+order+" LIMIT 20 OFFSET %(off)s",args)
-            total=records[0]['_n'] if records else 0
+            # Count the bounded set independently of the page, including beyond its end.
+            records=rows("WITH result AS MATERIALIZED ("+query+""" LIMIT %(cap)s)
+                SELECT page.*,n.total AS _n FROM (SELECT count(*) AS total FROM result) n
+                LEFT JOIN LATERAL (SELECT * FROM result ORDER BY """+order+"""
+                  LIMIT 20 OFFSET %(off)s) page ON true ORDER BY """+order,args)
+            total=records[0]['_n']
+            if records[0]['snapshot_id'] is None:records=[]
             for row in records:row.pop('_n')
             return jsonify(object=obj,items=records,total=total,limit=LIMIT,overflow=total>LIMIT)
-        records=rows(query+" LIMIT 20001",args)
+        records=rows(query+" LIMIT %(cap)s",args)
         if len(records)>LIMIT:return jsonify(error='超过 20,000 行，请缩小筛选范围。'),413
         if not records:return jsonify(error='未找到符合条件的记录'),404
         stream=io.StringIO(newline='')

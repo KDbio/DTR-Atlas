@@ -65,7 +65,14 @@ export default function Downloads({ sid, start }) {
         <div className="finder">
           <input
             value={query}
-            onChange={(e) => change(e.target.value)}
+            onChange={(e) => {
+              lookup.current++
+              loading(false)
+              setChoices([])
+              setObject(null)
+              report('')
+              change(e.target.value)
+            }}
             maxLength={90}
             required
             aria-label="下载对象"
@@ -164,6 +171,8 @@ function Preview({ object, sid }) {
     try {
       const r = await fetch('/api/v1' + path + '&format=csv')
       if (!r.ok) throw Error((await r.json()).error || '导出失败')
+      if (Number(r.headers.get('X-Row-Count')) !== preview.total)
+        throw Error('预览与下载条数已变化，请重新查找后下载。')
       const blob = await r.blob()
       if (seq.current !== id) return
       if (!blob.type.startsWith('text/csv')) throw Error('下载内容异常，请重新检索')
@@ -232,8 +241,7 @@ function Preview({ object, sid }) {
                 ))}
               </select>
               <p>
-                每行一条蛋白 GO 注释，多条参考编号用 |
-                分隔。基因按同一基因编号的显式蛋白映射汇总，保留转录本版本差异。
+                每行一条来源证据，参考编号用 | 分隔。NOT 表示否定注释。UniProt DR 为缺少 GOA 明细的摘要，未提供的字段留空。
               </p>
             </div>
           ) : (
@@ -271,16 +279,18 @@ function Preview({ object, sid }) {
         ) : (
           <>
             {mode === 'go' ? (
-              <Table labels={['蛋白', 'GO 编号', '术语', '分类', '限定词', '证据', '来源']}>
+              <Table labels={['注释对象', 'GO 编号', '术语', '分类', '限定词', '证据与 ECO', '参考编号', '注释日期', '来源']}>
                 {preview.items.map((r, i) => (
                   <tr key={i}>
-                    <td>{r.accession}</td>
+                    <td>{r.gene_product_id || r.accession}</td>
                     <td>{r.go_id}</td>
-                    <td className="wrap">{r.term}</td>
-                    <td>{labels[r.aspect] || r.aspect}</td>
+                    <td className="wrap">{r.term || '本快照未提供术语名称'}</td>
+                    <td>{labels[r.aspect] || r.aspect || '—'}</td>
                     <td>{r.qualifier || '—'}</td>
-                    <td>{r.evidence || '—'}</td>
-                    <td>{r.assigned_by || '—'}</td>
+                    <td>{r.evidence || '—'}<small className="sub">{r.eco}</small></td>
+                    <td className="wrap">{r.refs || '—'}</td>
+                    <td>{r.annotated_on || '—'}</td>
+                    <td>{r.assigned_by || '—'}<small className="sub">{r.evidence_source}</small></td>
                   </tr>
                 ))}
               </Table>

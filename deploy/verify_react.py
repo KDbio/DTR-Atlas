@@ -85,10 +85,10 @@ def run():
         sub("功能与 GO")
         click('下载全部 GO')
         page.get_by_label('GO 分类').select_option('molecular_function')
-        waittext("18 行 · 每页预览")
+        waittext("659 行 · 每页预览")
         with page.expect_download() as dl:click("下载全部匹配行 CSV")
-        with dl.value.path().open(encoding='utf-8-sig') as f:assert len(list(csv.DictReader(f)))==18
-        print('PASS React target, IC50, evidence, RNA mappings, GO CSV 18 rows')
+        with dl.value.path().open(encoding='utf-8-sig') as f:assert len(list(csv.DictReader(f)))==659
+        print('PASS React target, IC50, evidence, RNA mappings, GO CSV 659 rows')
         tab('药物与化合物')
         search('drugs','CHEMBL939')
         rows().first.locator('button').first.click()

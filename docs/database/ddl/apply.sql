@@ -14,4 +14,5 @@ SET LOCAL search_path TO drugtarget, public;
 \ir 010_protein_sequence.sql
 \ir 011_molecular_features.sql
 \ir 012_normalize_features.sql
+\ir 013_goa_rna.sql
 COMMIT;

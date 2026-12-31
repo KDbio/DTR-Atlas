@@ -1,0 +1,913 @@
+{
+  "snapshot": 10,
+  "GO": {
+    "catalog": 12325,
+    "goa_accessions": 12106,
+    "no_matching_goa": 219,
+    "goa_from_extra": 27,
+    "raw_rows": 649451,
+    "goa_assertions": 649278,
+    "duplicates": 173,
+    "source_rows_dr": 233376,
+    "visible_by_source": {
+      "QuickGO": 649278,
+      "UniProt DR": 1634
+    },
+    "visible": 650912,
+    "distinct_pairs": 273292,
+    "distinct_terms": 17025,
+    "negated": 893,
+    "goa_no_short_code": 5,
+    "forms": 1032,
+    "goa_refs": 649278,
+    "goa_terms": 16968,
+    "uncovered_by_dr": 157155
+  },
+  "RNA": {
+    "status": {
+      "verified": 13645,
+      "version_mismatch": 24467
+    },
+    "results": {
+      "rna_changed_same_protein": 24467
+    },
+    "species": {
+      "homo_sapiens": 22872,
+      "mus_musculus": 1595
+    },
+    "digests": 97868,
+    "files": [
+      {
+        "file": "Homo_sapiens.GRCh38.115.cdna.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-115/fasta/homo_sapiens/cdna/Homo_sapiens.GRCh38.cdna.all.fa.gz",
+        "sha256": "93af088ed22a46daa9645fc6292fb120c1e4ffe791d24abbcbd35062666c03f1"
+      },
+      {
+        "file": "Homo_sapiens.GRCh38.115.pep.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-115/fasta/homo_sapiens/pep/Homo_sapiens.GRCh38.pep.all.fa.gz",
+        "sha256": "7991ab37d09986eefdb5c77032b15370ab0e99918b78f235f3230c0302851c96"
+      },
+      {
+        "file": "Homo_sapiens.GRCh38.116.cdna.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/cdna/Homo_sapiens.GRCh38.cdna.all.fa.gz",
+        "sha256": "683eb19310c40bf1396e4718f45afa2ce86755717c0990f47a171f535d248ea1"
+      },
+      {
+        "file": "Homo_sapiens.GRCh38.116.pep.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/pep/Homo_sapiens.GRCh38.pep.all.fa.gz",
+        "sha256": "9b43da92651b35814597af6a8b18f500b768679a49fa4678224f384917ce7668"
+      },
+      {
+        "file": "Mus_musculus.GRCm39.115.cdna.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-115/fasta/mus_musculus/cdna/Mus_musculus.GRCm39.cdna.all.fa.gz",
+        "sha256": "6f394d606bda651bcc37211a02fd9b3c8ef8e82b061a57b863195d4bfa2237ed"
+      },
+      {
+        "file": "Mus_musculus.GRCm39.115.pep.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-115/fasta/mus_musculus/pep/Mus_musculus.GRCm39.pep.all.fa.gz",
+        "sha256": "560dddca2516fbc6649df6bc95c28a8d1f9e5019d5ae0cf6071a0360f482aeb0"
+      },
+      {
+        "file": "Mus_musculus.GRCm39.116.cdna.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-116/fasta/mus_musculus/cdna/Mus_musculus.GRCm39.cdna.all.fa.gz",
+        "sha256": "6084ad63885ae147c8670c5f85ec540dfe34b8bb34035a6ca427e737d01fc20e"
+      },
+      {
+        "file": "Mus_musculus.GRCm39.116.pep.all.fa.gz",
+        "url": "https://ftp.ensembl.org/pub/release-116/fasta/mus_musculus/pep/Mus_musculus.GRCm39.pep.all.fa.gz",
+        "sha256": "480d4a6eb540b1cc26bb4a80ad8f8a50aba514791c576ed41362127f56809a37"
+      }
+    ]
+  },
+  "quickgo": {
+    "annotation": {
+      "timestamp": "2026-07-28 10:08"
+    }
+  },
+  "ontology": {
+    "url": "https://current.geneontology.org/ontology/go-basic.obo",
+    "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
+    "release": "data-version: releases/2026-07-26"
+  },
+  "batches": [
+    {
+      "file": "goa-3d722d6439ff5f3e.tsv",
+      "rows": 2070,
+      "sha256": "bdffc9a2344825f4e529f156d6a9890078dbf59aa9ab655f9b390bcd5f63a6cf",
+      "count_sha256": "a63e06f7c991beccc7c342d9a4c5bf1ac0008cd16d59115a1a834cbb5f940b59",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4e3e79143547904b.tsv",
+      "rows": 2019,
+      "sha256": "daf53c39a01d9a10307763c895edf834caf4b55eb6a05d6f907cc724b194795c",
+      "count_sha256": "72bb641103cdae62ac025a76976c870f606ab5ef16fa09bc850a5108ed11adf9",
+      "accessions": 110
+    },
+    {
+      "file": "goa-45607758158ce00c.tsv",
+      "rows": 1542,
+      "sha256": "6db24d3f957a8571566c162b7f1193af30c388b23304257761cb0eead80a2a80",
+      "count_sha256": "aa1c794ad7f766dcae81cc7fdece309d2625cee9f7cf074ed465de862e71a2fe",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d4c9d22bcb5fb6b4.tsv",
+      "rows": 2542,
+      "sha256": "35052e66ca9472f604987e16740f522315b151610b3d298d953b058baebf4439",
+      "count_sha256": "afe8a9fd6c004cc545dde2c8293f9e324e042f4c7faabcc8b53d20f6ebad6c52",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d495185d288a4a53.tsv",
+      "rows": 2549,
+      "sha256": "50240b42a4d19b85df6b520eb660d616799f538a550a9bbc26aa003928caf0bf",
+      "count_sha256": "170c1321f7744be5fd5d17744d0f6c2d08ce321173c94597ac9319151b279fbf",
+      "accessions": 110
+    },
+    {
+      "file": "goa-3e80988934dae3f1.tsv",
+      "rows": 6289,
+      "sha256": "9637eebca89f73f1dc4f7a6ba17d4037c00d9e93bbde51caf84fc66ebb7d967e",
+      "count_sha256": "518da2a810bedbfecfc68d2703a37d52d4e6a6806017c0644f06d0f8774da20e",
+      "accessions": 110
+    },
+    {
+      "file": "goa-9089c12ce1007674.tsv",
+      "rows": 7433,
+      "sha256": "212d85ae9ce4f534baeb6f900e9f400889c9b083f0ced784f3707a6b39581f1a",
+      "count_sha256": "5aee3628fddf0f67bd0028ea241861359dde456ff4bd266cdc27edb07ae9455f",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a12e8f17b4ac89c7.tsv",
+      "rows": 6099,
+      "sha256": "40193312a0c86b7444683651d51f72cfb382ecc4fe992b6fc99c6bd62561bab5",
+      "count_sha256": "64c1760e615ca49c638e1203680ff90d088cb57f5a6806c4cac260e9f5cc7c3d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-dc2123f6bb69566b.tsv",
+      "rows": 5165,
+      "sha256": "0becadcc5ca83defc45d5c0720b5394865173d2d1d9901fc7b37e0cecc1907e5",
+      "count_sha256": "e5542681afa09998ce862ab8ddd96caaa1a4d23020d06ea3191b9cf5453423b4",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a52fd126f3e3fc3d.tsv",
+      "rows": 5550,
+      "sha256": "2f50048a5bfb7cba971d8841fab678815987600c57a96c2f4894cc1758d08fee",
+      "count_sha256": "e844cc0ca23e66c1b6b4b7b0f01bf86017e3c7911b494a370407f1a33c0fa260",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4a24e318fec7e067.tsv",
+      "rows": 7017,
+      "sha256": "ed7b61a656da5647143c35eea373c7fbd43d6f8c4107ef1180b46bfdb24ad60a",
+      "count_sha256": "d053f404f87920bccb09fe5c95f88be3ef5cd6ce1d9578b4310fb94d8a2986e0",
+      "accessions": 110
+    },
+    {
+      "file": "goa-6beb903cdefcd832.tsv",
+      "rows": 5316,
+      "sha256": "f549e8e9d67d06037f81d16335f398884cab2e42db1e4ce80f61a1146a754a27",
+      "count_sha256": "ea3c1fdd91c86602ef1db647776649175659aac15b8b878238038dcdb6516d86",
+      "accessions": 110
+    },
+    {
+      "file": "goa-076794517990718f.tsv",
+      "rows": 6291,
+      "sha256": "9b2ece31b53dc94201a8f9354f27edff07aa38a30f66bc2ae855b9f92ecc79de",
+      "count_sha256": "c725cb5cd71797bb84bd8d3ac2c3d18aef00b71807db6409be8fce1f14848760",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ac58bbdce5506fa6.tsv",
+      "rows": 6079,
+      "sha256": "04be81d23d54bc34bc066b6c2fed8c23bad958e66115d568bf39dda8c4e3ca4a",
+      "count_sha256": "a5db0d76d307733bf8e439bd61b101be0b4ba143d49e66d4e1ae97697835ef8e",
+      "accessions": 110
+    },
+    {
+      "file": "goa-35d7b33d44cef57e.tsv",
+      "rows": 5130,
+      "sha256": "bd19c058a748cf63daadbaa04fd605ef3b975619334131a44d7f2822fec57e0f",
+      "count_sha256": "92b5c780839d2bd1409fe6bb2604978bdddc367eda87d7f6a8034910fa468995",
+      "accessions": 110
+    },
+    {
+      "file": "goa-8afb145dbeadacf3.tsv",
+      "rows": 5354,
+      "sha256": "9f93c313c1840a5fc5ad55450b326eab841d6b27f648588b3ee9c3ce5f4e6329",
+      "count_sha256": "c068eebd7dea31a7d12b7ce565060f3077b3067d73d2e96cf37980dfec04604f",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d9a8bd89da091073.tsv",
+      "rows": 8509,
+      "sha256": "7319b0f6d240c0c6060e43edd174d4e28a63dbd70dccb589d05f1c7618db8d8e",
+      "count_sha256": "8f854cc356807f50d0635fa7218b9768ae3321b1363437c089da96acbb9dfec0",
+      "accessions": 110
+    },
+    {
+      "file": "goa-8cfa5b47a9a8abd8.tsv",
+      "rows": 5346,
+      "sha256": "fda725ac7aade202cd45f076056cc4c87963ddd8963a8560aeb82817fa1b1ea3",
+      "count_sha256": "9291c7dc4787c0fc26d7650eb87e57ef323dc916fc0bf73becf1302b3cb32ef7",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a7fb0c1f905d96a9.tsv",
+      "rows": 8426,
+      "sha256": "e804abbe174dcc79524e8e3d1018cdf6a89b99ff6779fa832f4b7cfa1f13f989",
+      "count_sha256": "68a3a1461dc66a87891a22b741deeaac44652b1ce335eb215417ae5cd0cb39ff",
+      "accessions": 110
+    },
+    {
+      "file": "goa-cc82e68fc0d5b65b.tsv",
+      "rows": 8728,
+      "sha256": "72619299e69aefe8990592348824d00b6257cb82b9a73ccbb8cc8c87d5734352",
+      "count_sha256": "c313845ea9a6d5a7854cad64dd0cc5f81034d2003b6d3ae3c9c13cc2ccce9a8b",
+      "accessions": 110
+    },
+    {
+      "file": "goa-deb0baba1c1cfe1e.tsv",
+      "rows": 8046,
+      "sha256": "729e083528e410da796df1d3f87ceb93a7bee31f61c3040c828a81d45199ccbd",
+      "count_sha256": "1319f306905adf8aa718834daf45e1bbf0f74942d54edd22dc1c1a5d1e4fb016",
+      "accessions": 110
+    },
+    {
+      "file": "goa-46fc42628e7c4183.tsv",
+      "rows": 7108,
+      "sha256": "344b5a60c9f4404d870e39f569012f8a3d3645e109880fd5292002f1e21dd6af",
+      "count_sha256": "0d9f588fc27399bc50261f252e960722696ae78c5692036078b9e841810c9522",
+      "accessions": 110
+    },
+    {
+      "file": "goa-8d9804179e267137.tsv",
+      "rows": 7832,
+      "sha256": "1f7f69114abdc3f028b3320ecc6e3b107484c3e06795bdef58965f53f2e52637",
+      "count_sha256": "4340a016468150efc166c8822aa420b72a6e9da69e4d73c574215410d648d84c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-61e796c368755390.tsv",
+      "rows": 5265,
+      "sha256": "58c9d3dd81bc7591233652127f0938c6d23dbaf0498eb9ffa1b1202f3e67b782",
+      "count_sha256": "2f221cd7474e56838152f553b3501a950ad36e1c392cc517c39591abd5e8b68f",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e0693dbc603c317d.tsv",
+      "rows": 2410,
+      "sha256": "09f8a49cc439521acfdcb69f752e74f8fb2ecc8c6bd9ba6cacfd912af7e00230",
+      "count_sha256": "1b3ecdb15b8a92fd08fe7eb811e6ae2d13425fde01546555191f09febf50aece",
+      "accessions": 110
+    },
+    {
+      "file": "goa-201636c367059fec.tsv",
+      "rows": 5638,
+      "sha256": "48f8ddc56733a8450936ac2c285e484e9c3bad07bc8194011fd7562b8217be14",
+      "count_sha256": "a5fe77a650f0c0fcf8d4121911bc9230ff50bd1e174706306f9ce9ff2d63411f",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d0c95803f80e21ae.tsv",
+      "rows": 7783,
+      "sha256": "5f78373f6b67e2231b3432ce0d638d3e2c6cea7cdaeae66a505345f0fb1edfcc",
+      "count_sha256": "b5f23f67e1f3223557e3dfd11c25be8f4c3da1a6fbc1c492728b1df071bd4e4d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-9c865a9d53464634.tsv",
+      "rows": 7998,
+      "sha256": "551628d4e8c24f82fa69666cf686812500ef6b5f3ed21621064d78bc42f09d74",
+      "count_sha256": "9781bc977f9a42d9fac9192dc252fbb27c70239b63d990f18fa0bafc9fdb5c47",
+      "accessions": 110
+    },
+    {
+      "file": "goa-9053d404eed1ee37.tsv",
+      "rows": 6514,
+      "sha256": "85d7c959ed6b9acdf71505c4e838d25bdecb5efe5550917a5e8feb177fdf1eec",
+      "count_sha256": "4be8c529cff8ca0080684f8b81cfdd6c322f032e30f0c00ff281fffb09f32b7d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-34364a45ac23dbef.tsv",
+      "rows": 7565,
+      "sha256": "12b0a9552099949883c38670e29959760ff752a00a8e063d15f52b0cbc317be3",
+      "count_sha256": "44ff3700dcdae43f1e544111eb208a73bd63b56403ce69aa5a7ea7b8c1edab46",
+      "accessions": 110
+    },
+    {
+      "file": "goa-7c29b895e74262bc.tsv",
+      "rows": 7138,
+      "sha256": "37539ed1d4696192a0fb74f1402edd11b79afe5cb50e4344ad7e8a741179dca4",
+      "count_sha256": "1c1e91aac90bf2a8040cd02bf4e63cea6c5c1eb90d3a2e65cf01d0603125f5c9",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ead480509bc23575.tsv",
+      "rows": 7472,
+      "sha256": "f7e9c81a2ab5d4c9a391e87ae6c6dd31480af36e65f1bd26d3d7e29374368df0",
+      "count_sha256": "ac96c06ff7983ae2751c25a40089119ff0fdd7144c16ab8a9a6a30cd0d95f478",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c26bf784520d1894.tsv",
+      "rows": 7862,
+      "sha256": "ce03a449703ae391643837a3b71889e1dba70a6d327e201f1c94496183588561",
+      "count_sha256": "453643c5aeb503706b76afdeeb0ce54d4f38eb0bf5b61b7b240505a78f79035a",
+      "accessions": 110
+    },
+    {
+      "file": "goa-27866bd65416c592.tsv",
+      "rows": 7023,
+      "sha256": "f14e2c816d2f04a0287bc2e65c85c46cb816017c738fe298d802d3b9bea44412",
+      "count_sha256": "3eb609cf060457109e14019de4ae171bc69ed4ce23fb560af5496158a13dcd5b",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d5d2b594d4fa8666.tsv",
+      "rows": 7776,
+      "sha256": "21176d1009ef85024b61f869253312ab703861fc5d75df7ee7783cac263f9bd6",
+      "count_sha256": "bb95c4d8375f1c3596c4ac820eeebd9c1d55fc2017dacdf5c749f43eed34c10c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-fcbc08ffed930424.tsv",
+      "rows": 7078,
+      "sha256": "98a0da6b93fe60c543028a6d57189da49e8ddf05aecc33319a6b83c49b130669",
+      "count_sha256": "5b282ff90aec6786d9217ab8960e3fc005ded7f94597d4262384e2fc738ec553",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e4f9ecda61370d6f.tsv",
+      "rows": 8151,
+      "sha256": "0e0e60d71e4feee843b10ac86c2b235a36b95d801f0959e429c946e1dd0b412b",
+      "count_sha256": "7ff1994e7856ada0099bb541bed06ff82fe9fe47b66076e9c54e1b1834fd5b7d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a0a1dcc885cc48ec.tsv",
+      "rows": 7420,
+      "sha256": "585123fce8d684ac44452b7bdac820658ba3d14855a981bca5ddcd7ee28dd628",
+      "count_sha256": "2f84d6a68ca474bbcc3940805ee239f51238092e079c889063fb9d1004b7bfd6",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ee4193dbc5e06b11.tsv",
+      "rows": 6967,
+      "sha256": "9f7aaf6dbeebfb52a991b2e2a72faf1406d6e19481b9b91821cf755f411e7559",
+      "count_sha256": "c417ee7b18dffa5f8aed0b43a82031f84f55fafcccb46cdf900f437428a60574",
+      "accessions": 110
+    },
+    {
+      "file": "goa-548488938d4d69ce.tsv",
+      "rows": 6616,
+      "sha256": "47cb3d9b17a7705e407ddc7f7d06cd55d4c075793abcd917de717647b56f84c4",
+      "count_sha256": "82e00e341677656a6d0da9be3692382c965328a3f9710571b455718fc0d1484c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e352b24359b32e45.tsv",
+      "rows": 6510,
+      "sha256": "6e92d7379a9852ec7be4bdc5cd560a94f16ca00f77566e3dff13af38ba51ecca",
+      "count_sha256": "6c8b51ceb4e5cdbf222d92de84aec64343899bd43fd1b06a7ee706cb6045f191",
+      "accessions": 110
+    },
+    {
+      "file": "goa-9156f0a7efa66ef0.tsv",
+      "rows": 8517,
+      "sha256": "4fb94d22c7cc1269b9b92d554e35e0461cb40c698688c7cef3048decf0dc64fd",
+      "count_sha256": "b1be66c8ff8d4792a1fa8cb404297e68747c2082d969ef31667d898a71e4dfea",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c98bf818476eacf0.tsv",
+      "rows": 8896,
+      "sha256": "55586f5c598958c3e083615d84cd17102a38c0536b665fd7cb7a7c01929fb517",
+      "count_sha256": "7406504aaecdda90b83509fad47fb3ccdee22d372cfea9493ab2e6180ddc892d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-42b94abfb0b16bab.tsv",
+      "rows": 7776,
+      "sha256": "4227c711550ce45cd757833c6a93b5e3174eaf5388d552232832febe6bfaaa86",
+      "count_sha256": "c7f890ed6b0f40a126ff4c307473246408aaf37642d1086f1d71a1f6a0849e99",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4300fedc886cd756.tsv",
+      "rows": 9335,
+      "sha256": "41b37673fdf3e0a0ec3a91e77fb1a834c90dae2d254594dba582f2279cad0818",
+      "count_sha256": "5740417f8612ca1bd15ba878bfec9ed180953e5abd6f63bae4c14a4635d8a510",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e63fb7763cd40c1d.tsv",
+      "rows": 6877,
+      "sha256": "9111ec6319b286a50b60ef8f6d8ed45389e797987fb530ebc457eb6c67ae8c76",
+      "count_sha256": "bd3cb04f7d1db80c0936b7150c6aee41206dbea2fe9264aa09d5f25622fa9625",
+      "accessions": 110
+    },
+    {
+      "file": "goa-17695ce7c32e09b1.tsv",
+      "rows": 6259,
+      "sha256": "5b181c4d85b4a98e1adc0899ad996312fae11e58e475fed44e6f2f4273eabc12",
+      "count_sha256": "022ae28d24d077bf9cb9b3a518228aeac7b2ba6ba788571f03563864c367a18c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4d72d4800bc45d63.tsv",
+      "rows": 7160,
+      "sha256": "cf7c7e92b5bc6a36df02354e1e1df7e3f41182a9b907b23140b26cab6a520156",
+      "count_sha256": "7e1e9a968cc511cc90c890abcc7c9e66ae1be8f9213fb876c266de7731fe7c41",
+      "accessions": 110
+    },
+    {
+      "file": "goa-338214701d03194e.tsv",
+      "rows": 6642,
+      "sha256": "d9f540568343e4893eaeca5a1416b09f0906f44083ebf20cc2a1b52aaf453934",
+      "count_sha256": "8f28d6cf8ba25d1d068a24c7a1777d581c6a6f15b47069576f2601b37509a997",
+      "accessions": 110
+    },
+    {
+      "file": "goa-cae4158356020645.tsv",
+      "rows": 7125,
+      "sha256": "71ce1a7393f6b1cf47c6f6214397e32b978ec7f81ef67c8ea5e08697b7ffe535",
+      "count_sha256": "362f19bc919475ae8b3b791ef76949fc15ef2bb86d824f0cfcf52846dc632fe1",
+      "accessions": 110
+    },
+    {
+      "file": "goa-dca540b92e99b3b7.tsv",
+      "rows": 6504,
+      "sha256": "baec8bbc5164a7b0114ad353f37b9af85436efc0c8f9c6351fdae881169d92c6",
+      "count_sha256": "17125de69a9b0094609c09967d6041731112d9749e3bf9a1149dd6acdbd1b79a",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c81815b34aceffb1.tsv",
+      "rows": 7087,
+      "sha256": "643f0517daf539ae5b932ff88ba020603451e20b5f90027949e6c65c2f96cd84",
+      "count_sha256": "ab03cb637ac03869f599403cc6c7a344f1f2d575663a8bbb4e1761415ad7ab70",
+      "accessions": 110
+    },
+    {
+      "file": "goa-3c1a73b359aa373f.tsv",
+      "rows": 6535,
+      "sha256": "be2c9f7854e6093f46f1deadd78f72b5d82a18a489c2b62f7d6b30e8603b9ae0",
+      "count_sha256": "b5d1007e7bda20c2e9779934903e4511d86bd1734cc124467b039506ac183f96",
+      "accessions": 110
+    },
+    {
+      "file": "goa-39f6b0412403ca9f.tsv",
+      "rows": 5457,
+      "sha256": "8a3c89c4597cf854a501a9cba0f783d92d46eb5cf2a57bc1bb8389ecff205191",
+      "count_sha256": "f7656d7ef53988ce0dd85c3bab0c5c350e0b4e6afe8dfdabcee8440e2e56c21f",
+      "accessions": 55
+    },
+    {
+      "file": "goa-ff29f743f0e22925.tsv",
+      "rows": 5771,
+      "sha256": "476ea7038734e5094408a277724e3885695aaee5e2fea884130f2d6d72dd5ec8",
+      "count_sha256": "83093c7d948557a42141f04eac766eb18a07599c28acbf840c6f82c80672c72d",
+      "accessions": 55
+    },
+    {
+      "file": "goa-a2ecb518458a4122.tsv",
+      "rows": 5202,
+      "sha256": "8ccae72999fe413963ccc6263dd1dae82201ebe656bc7e4d8643b5c39572c9a4",
+      "count_sha256": "d653d1043c840540ea640d76b19a345855a88083733912e13a167976657e50d3",
+      "accessions": 27
+    },
+    {
+      "file": "goa-30174238dafd41b1.tsv",
+      "rows": 4656,
+      "sha256": "58268c2e07a0322906aeabab9ce1a1da2d1750aa34de0f19e908a133f1bbfa0f",
+      "count_sha256": "66627fa8a34bfc654c3ee6dc4218973a44e7592c51a54959726bea7e06888300",
+      "accessions": 28
+    },
+    {
+      "file": "goa-7730d12472700bdd.tsv",
+      "rows": 898,
+      "sha256": "74c4620cb0a41fbdd770af92ce20391f44a6d4fe960d942ffbe667abaeacae77",
+      "count_sha256": "cf89175c75f1603baecf209c5f590e53dcf63f8554ef284cb9e09015c463a6ee",
+      "accessions": 55
+    },
+    {
+      "file": "goa-c9a49de5fa208095.tsv",
+      "rows": 5774,
+      "sha256": "8df57c500ede119798709aedab7554446ef4a2b43c18c08ebe3f0a67345ee3df",
+      "count_sha256": "3725c3afa93059f9b35954a3e2910fc1233a9b5337ccd2ca734deebec6f0d1af",
+      "accessions": 110
+    },
+    {
+      "file": "goa-6e25329a8f8d7e53.tsv",
+      "rows": 5610,
+      "sha256": "268b05e54cb7cbdd6219e1e719406ad7c311d0029a9ec65a82616205c81d0ef4",
+      "count_sha256": "2d5c95638e4f22dde433142d2291ae0f9d127831079c6de55b3ad3c032b9795c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-590fa60797e8cb00.tsv",
+      "rows": 5197,
+      "sha256": "ef026e797db3a017cb8c5823f98dce9944eb9bef4d033ca8d63b581882fc7283",
+      "count_sha256": "397f02714651357034975bff4a7c8805a4ea83fd3eb186b9f0e19bd5a798a49c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c61561caca39527f.tsv",
+      "rows": 1389,
+      "sha256": "6980d44cbb518674014cfb827b110cdfc33ad5cad54306fc500bbc2d74901168",
+      "count_sha256": "c0e73d1a4f89d34f5b39f31cfd88a2d5c3a80985009e5d8b908042cc6ac9266d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c693dcd89f5e0976.tsv",
+      "rows": 5476,
+      "sha256": "9577369fe87f8917c74ad46223f196e9a20bc665e9520c1dae84f58d08fba4a1",
+      "count_sha256": "13df6e28ee4cf7345643cb296499f38e76c8f971654d19cc970495eae5d174e9",
+      "accessions": 110
+    },
+    {
+      "file": "goa-17883e3b5982b3a6.tsv",
+      "rows": 8095,
+      "sha256": "e3e51cbad24fdf7683b1bfd4890407463a34a94249cda69469ef930804b76bb8",
+      "count_sha256": "32c0fbabc0145e221a59f3b46a6a702ac1bd4792dd8475f3167c34033d95b964",
+      "accessions": 110
+    },
+    {
+      "file": "goa-88f7306aae11d757.tsv",
+      "rows": 9130,
+      "sha256": "1fbd7c1143abe75a1709d344e8c3406da8eb0e109673261424842d82205a12e6",
+      "count_sha256": "df8521dc8e3fcf7fea8f9161ce4b4d31108d6fb0d6625b1002293028edeec589",
+      "accessions": 110
+    },
+    {
+      "file": "goa-5248506c3bc15fce.tsv",
+      "rows": 9394,
+      "sha256": "6d492b670f453e1aecdbe5f73cbeae163cf7e10a6a8bd54b204e183a8ce01e87",
+      "count_sha256": "c40ec1227ec03076c41a0a69f54fe55321ad60ee9b91cbde7dc35fa034ffe9fd",
+      "accessions": 110
+    },
+    {
+      "file": "goa-1b6529767c02de81.tsv",
+      "rows": 6847,
+      "sha256": "5f2241c8518840a1e8d974e4f8cdf4ed8ac98e674cefebf293c4ef8dbee5b2d1",
+      "count_sha256": "f96fe7770ef38f84261f0d7316d9ff06ca5bcb8bd1aedddf69d14b7b8b7019e8",
+      "accessions": 110
+    },
+    {
+      "file": "goa-95000c7a84eab0d9.tsv",
+      "rows": 4716,
+      "sha256": "099802d1dd942564bf859fd521559018dfa15d34db9887ef6114a6f5bda55582",
+      "count_sha256": "8bf8da0146d1db92eaf26594a5255672e1fde99a75b6e6720b1f5d58242006dd",
+      "accessions": 55
+    },
+    {
+      "file": "goa-799375b0d65a68ac.tsv",
+      "rows": 6118,
+      "sha256": "53583e739f3139d055640826869bcd48a89e1632a6af7ff381cdb7efee9e05d7",
+      "count_sha256": "34b6933827e1f71ec9a787e92d379efa33473f4e60fcc4c66a061c8f6e413e6b",
+      "accessions": 55
+    },
+    {
+      "file": "goa-e3dc61499426dbc9.tsv",
+      "rows": 8052,
+      "sha256": "0160773eaa9d3d53df0e12dd5b4c69128b45889542cb0927ed1a3612addc33dc",
+      "count_sha256": "5c5a2e03c81b0a0c00da334486f20d2557b63d60d55fb156ae6a16b1bf537243",
+      "accessions": 110
+    },
+    {
+      "file": "goa-eeafefbcedba9dba.tsv",
+      "rows": 7208,
+      "sha256": "9a61a354d61c1ffeaa6b9a7822d8b7945f76068ff8883d8f4baf4d401c74c700",
+      "count_sha256": "843f6f460cf704093597fcf756dfd75470c6e4b40266b324f9998865be73c279",
+      "accessions": 110
+    },
+    {
+      "file": "goa-f3b46eee2576881e.tsv",
+      "rows": 8583,
+      "sha256": "4894e783aef3532816ba3bcbcc6673317d42bff2990d12c8be932dd8840b9c96",
+      "count_sha256": "c9472a64c1b837c94cfa1ab751eceffe63c27abe59bf6967d03bdc3e9117fe96",
+      "accessions": 110
+    },
+    {
+      "file": "goa-96fff1d7fbcd8c2b.tsv",
+      "rows": 4101,
+      "sha256": "cf1cf90a2792a2218e599a77ad5297598e02f8718305e2d84cbce8d838cf8f3a",
+      "count_sha256": "33a4e574bc7ce640a7e69c0141a93e6256d3b408487e3ca74b8552ac331df1cf",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ef3295a1441bb32c.tsv",
+      "rows": 1503,
+      "sha256": "3f7be32fb1bcf54c169e6359eff192db63256b6f384249d38612e176958cbccc",
+      "count_sha256": "e0d5ffaf236d929438e46eea0bb49270458c7c616c9c43b7264306a8f3be8bb2",
+      "accessions": 110
+    },
+    {
+      "file": "goa-bf0718a50375bb40.tsv",
+      "rows": 2877,
+      "sha256": "51077c18d0334839b299acdf784596dc073b7d1188d2e9690269f10ee1348c9d",
+      "count_sha256": "0254d533437749c7817845b83c7ddfa4b62e45f0b69f355e76bedc0b159cf4c5",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a8506af52037d154.tsv",
+      "rows": 2757,
+      "sha256": "130be0719bfad8418229296256de91ea1a0dd16b96993739c1a7dee8d6e07e3d",
+      "count_sha256": "6d0691fb003b803a39e3ea1e4f3ddb18c9400249469fd6d98f1de9e75012d974",
+      "accessions": 110
+    },
+    {
+      "file": "goa-8a2103c6a43caec4.tsv",
+      "rows": 2243,
+      "sha256": "9b1fb1abd110706305bb2e290f99f77de0a5813dd0090922a05e5612412b7caf",
+      "count_sha256": "c2a30f0bd5b97f22ab9af75476fbecb098a21f489d388a4f72b7fff1f50f0ebf",
+      "accessions": 110
+    },
+    {
+      "file": "goa-761ccb61c02c337e.tsv",
+      "rows": 3717,
+      "sha256": "2d87da5c6f5a41908fb29e39395718dbdbdc28429c9c05230e872f2662dff75f",
+      "count_sha256": "391bca188bf109d45443b4c365eff0905571497c190ba1136d876b720331ec97",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e891a7d35ff6c8a6.tsv",
+      "rows": 7077,
+      "sha256": "76c3a17a0abd4ab3cbf524c680e71067c40a042cfe5d372c65aa23ab68161a2b",
+      "count_sha256": "5c1180b9f158ae2e43ef138f18a7f92ef4bec256053a9ff6851aea4aee216ee1",
+      "accessions": 110
+    },
+    {
+      "file": "goa-988de14c3c28e7d9.tsv",
+      "rows": 9481,
+      "sha256": "5aa374f9ca23f26125cc7cdfb9b048c86ac0a2966036f8c3ef7896adcce9ee3e",
+      "count_sha256": "02dae8bf542ccc1a88146b8bccc3533f0eabcb5c7c5ebb7e5e3bfb91a38bf9af",
+      "accessions": 110
+    },
+    {
+      "file": "goa-8dd510873d7da855.tsv",
+      "rows": 4578,
+      "sha256": "c7cee03a64e338703855ac081c9ea89fa6781d94edfecaef11a66cc3186634d4",
+      "count_sha256": "f1034534d87306d47a5e562498f226b63ca480d7b1f9c47a1a8a7c0800e3ec97",
+      "accessions": 110
+    },
+    {
+      "file": "goa-6d52007258b5d689.tsv",
+      "rows": 3927,
+      "sha256": "c2e671cdf7d5162cf17fe476a59084eb11dd2a7b47afff5c10cc71e74d982adb",
+      "count_sha256": "4945275ee4e2bf763762b51edfc70366135c233f769ea377d5e385b60905e697",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ef92dc0f1793b65d.tsv",
+      "rows": 3561,
+      "sha256": "2b40e76a4038b2aecea42ace791e5c7a585be670c12e375ef8afe120ac26b950",
+      "count_sha256": "9f36e30f66449787277c6721cafff37006a33bd6bc43062669fb58d3c6d892b0",
+      "accessions": 110
+    },
+    {
+      "file": "goa-fbdc865e6fc615b6.tsv",
+      "rows": 3263,
+      "sha256": "6febf022e21b2689e6289fc58b7739b342f93b6cea0257f50eb575b24424d67b",
+      "count_sha256": "f7dbde3a6d6695d67064147ba4ca9c9bbe6692c22bab57216bcf1ed1ab754b84",
+      "accessions": 110
+    },
+    {
+      "file": "goa-7fa05ac5c38da872.tsv",
+      "rows": 3184,
+      "sha256": "6148e88c2b1dc5af8397f482e821b01036e2b4221fabf03f0261fae81eb13444",
+      "count_sha256": "1d01ae9dc01eebadcd96ed924ffa9340c5129df7249d95f8b03f8b812d0da807",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ace0670a78f8f1e6.tsv",
+      "rows": 2840,
+      "sha256": "13127c3c1fd54819a8de8488450068b1c70b6763db709af69ebc1a36d2913dbc",
+      "count_sha256": "f179bf29e8e90ac4e800fbc45524d4332b8f726f62af68d099cd5c36ebdb7ab4",
+      "accessions": 110
+    },
+    {
+      "file": "goa-3cd32083d4e4977a.tsv",
+      "rows": 5413,
+      "sha256": "50539464feb2240c294c553ca84e3828e6f084c4c94adb38d6fba99f3556feca",
+      "count_sha256": "5c738f62e6af2f520bef9c9410a67ccf1842edcebf68df88ce59c4cef2972155",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ae42b2b11c92cc1c.tsv",
+      "rows": 2838,
+      "sha256": "23f308cc66deaf31059980bc9dfabeb6ecd0cf07b1e84aab53ba4b80e262bc07",
+      "count_sha256": "862abe6fd46dd0a9e3df01247ba24679764deaaf755edeea35cfb37e12bcc10f",
+      "accessions": 110
+    },
+    {
+      "file": "goa-c73a14bdd7d92dbe.tsv",
+      "rows": 4340,
+      "sha256": "3b04b12a114ce1419fd6490c06217277edd2662bc874e903145a87fc81daceac",
+      "count_sha256": "5569e7444e45f1a16379544dd7d2d854be8f228c28e99afdab3d90ec1d151022",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d21cae01b0878be3.tsv",
+      "rows": 4290,
+      "sha256": "cc3d2f9171af758b38bcec89b5dea3f0e4e0bb792264dc117176d1880e3b8760",
+      "count_sha256": "85d0b0cd3dc50009e619bc2e44be6d0881fd3438f7a2bd76b63ec48ec4bcf691",
+      "accessions": 110
+    },
+    {
+      "file": "goa-26b5780aae3badf1.tsv",
+      "rows": 4118,
+      "sha256": "702f0327c1b46b5311e35197b046b4bcb270cd969e1dd0046e3ab47c254e2f57",
+      "count_sha256": "4f881b81e213f6e97e37803978852af34a5938210ab360edabde3e7448514e46",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4e638c8f2fc41b80.tsv",
+      "rows": 4148,
+      "sha256": "ea4dd7525b23edc4757fca0ae55f9f9b4b371f35597ece9150fb07d9443aba78",
+      "count_sha256": "1d9f36e8a5b2685e986a8240c6fbaa1d34ffea798867c50436616ef9df07d44c",
+      "accessions": 110
+    },
+    {
+      "file": "goa-89875b97e847809c.tsv",
+      "rows": 5399,
+      "sha256": "ba58ca55035abfcad3d7c2c1acd1dbb70b5835a6f020d3eb938551253c31fd59",
+      "count_sha256": "d7eee6859b8b44c5fa6e1fea8756df6f54131c3424e8c763bbc330a17f83833e",
+      "accessions": 110
+    },
+    {
+      "file": "goa-de1d31c08d5e2ce7.tsv",
+      "rows": 6421,
+      "sha256": "21c971653a2e50d10a90825e58ffe1a8298fd364fe02b95745391aa106ed3ebe",
+      "count_sha256": "df64eec6388b9a059020081ad18685be00da0042d25d984113600ecfc9d14cd7",
+      "accessions": 110
+    },
+    {
+      "file": "goa-db4bbab74de25104.tsv",
+      "rows": 4712,
+      "sha256": "84b284d6f7d016dda508c04b37e29078ce9bf6d6e0293f1bcaeff1a4a20de8ce",
+      "count_sha256": "9714639efd06c19782857a05b70f43410b87af4e5666c3ec24b5974de3b79e7b",
+      "accessions": 110
+    },
+    {
+      "file": "goa-570da590c1551af5.tsv",
+      "rows": 5438,
+      "sha256": "a77dcfa16aadd8df184f00d478aef2e96d291e148e5c4cc825c97c648b80ceaa",
+      "count_sha256": "973c76f788ae3a47e8731007551f22b848497082fa5940d5507166eb64bb6e94",
+      "accessions": 110
+    },
+    {
+      "file": "goa-f9688a912a91dca8.tsv",
+      "rows": 6380,
+      "sha256": "9278108ef2508d7de232d16014b1d725ddca72e0bba4cfcd43675e19f5f9acad",
+      "count_sha256": "65b4abe7b382ba508c5f3be1440b674d653abfcaa0d13e7403e1db598907cb91",
+      "accessions": 110
+    },
+    {
+      "file": "goa-4611396253ac2c22.tsv",
+      "rows": 5159,
+      "sha256": "2d0e3cbf52c08dfe1b7711beb412501df6de64e745336a666b99eae5d12c25c9",
+      "count_sha256": "83eac4f620f073c362f8be993055789afaad11bae237daae5a74f10a71a9d0c8",
+      "accessions": 110
+    },
+    {
+      "file": "goa-fff0b05a8fe9224b.tsv",
+      "rows": 4496,
+      "sha256": "e14ad3cd6c2dbf2127536724170797a5a4b41a823d310c621ba667e3cea4bd75",
+      "count_sha256": "89b5ed81b18923f4354ea5d59cd6c0c1ae46089b4c3fb09e4c2ba725aa1e94a5",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a9c3e8ad0baf7284.tsv",
+      "rows": 4441,
+      "sha256": "eb90f52a398ad4aadbebdcb9554e5f918b9f666f179fa04f1a1eeedc08d5988e",
+      "count_sha256": "73daa1241c1e4de52a6579563de215426437951542cf6897e2d0373bc3abef23",
+      "accessions": 110
+    },
+    {
+      "file": "goa-1850013c28f6e401.tsv",
+      "rows": 4800,
+      "sha256": "e20d9771498280d77644653f2f2580aaf0824799d4800e72409f02af67198db3",
+      "count_sha256": "6231936d1125dafea8f0bf1fd5f8d78e2404622fa11b8704c0a33fe49e27d0c2",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a0bb8b765393e75a.tsv",
+      "rows": 4822,
+      "sha256": "2f142b98ea67e8ab78412f9e8c341edb4633bdcf0200b1d419b17f5d43d6c521",
+      "count_sha256": "5ef65e1fcc7b7a47ca4ca621ae7c35aec5e1d935a9b1d5422c4a36c2ee7ee19d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ab2641cc976692be.tsv",
+      "rows": 4353,
+      "sha256": "c303ca2c9bad1acc369ca8e5f3ec6f47e8d8e2f538c6e53b7e181b979bdc199c",
+      "count_sha256": "e2e3ba8a07833ae137c2bacd7ab4f3cc75700609094d603910ef341412383f15",
+      "accessions": 110
+    },
+    {
+      "file": "goa-44d7439997334fe3.tsv",
+      "rows": 2916,
+      "sha256": "e2e01550cef8840e0f19445ffc22ddbb586e2e124531213a0b5dca6f42c048f5",
+      "count_sha256": "72cee23fb15e9d177a560c78c9a33e2552e1a7a6f880b4b112c7745f6c95c9ac",
+      "accessions": 110
+    },
+    {
+      "file": "goa-3ad55a348d76a651.tsv",
+      "rows": 4050,
+      "sha256": "676ebc4d801a78e546349e3bf63db5af7d0c5934206dbe60a53d381d1a3b8fbe",
+      "count_sha256": "3266d453dc59cf85f1ea44d94d641748b6068e9c2082a9df252b36fdf319ccfc",
+      "accessions": 110
+    },
+    {
+      "file": "goa-56cdf15cfbbe2750.tsv",
+      "rows": 4380,
+      "sha256": "e8073b51505e9b5434d59468ca9a11614bb8cea97cf1e4bc66d25b405ec058a6",
+      "count_sha256": "29a9249c545f31ca15f46f510824a8cd9c9214f814dbd469c1d0b6791d457d99",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ea1459583d31585c.tsv",
+      "rows": 4867,
+      "sha256": "c4a7e6a7730e6fcae4c1a5a1dbba1380ba429e6111f56f88e7ca55fcadce6774",
+      "count_sha256": "1e0e1a1e295e37115c2e9cffce256d2a3cccf7d93cd62d85cef1b92aa36cdcdf",
+      "accessions": 110
+    },
+    {
+      "file": "goa-7dbad74cf94ec5fa.tsv",
+      "rows": 6048,
+      "sha256": "60316542ebe147e8070fba7e716c18e2e2794f1392f4c63aed941ad44d97fa4b",
+      "count_sha256": "3a48076e10aa0ca020376c482915a631f099322d47f6937ffc64d24875780a76",
+      "accessions": 110
+    },
+    {
+      "file": "goa-b01a0e3cc633d155.tsv",
+      "rows": 5947,
+      "sha256": "de016b93eeb9e33d6a1e75daa1721487a091faaa08d7281d777a72a928899878",
+      "count_sha256": "3a2c67a5a4acafd46d7b10bae6074b568dc241adafe4e1580c202db552c57022",
+      "accessions": 110
+    },
+    {
+      "file": "goa-b28925d3113e45f7.tsv",
+      "rows": 5212,
+      "sha256": "c6a5c697de30df701da0e441a5785dd86cda29429fd09e5306f76e816c7c31db",
+      "count_sha256": "36170379909367a038d8d040c0c0dd331729faa76859f5783d58488a350fdf2d",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ee2fcf37cfd6d325.tsv",
+      "rows": 6147,
+      "sha256": "e15b6cdb305acd64f8ba8498e25ccabbbd5295c8cf32b8538bfbd863d3ede18c",
+      "count_sha256": "f9ec57e650ed9ba18b93c877cd4bb58a9b88e71f86078ac5be4bf2ce474a283a",
+      "accessions": 110
+    },
+    {
+      "file": "goa-e286da75327c6f68.tsv",
+      "rows": 5307,
+      "sha256": "eea8e8e927808fc5755f8f22f79b1336b1ddbc00e705d1373089711552027d11",
+      "count_sha256": "716894b6fcc62fa949e9accd6139192bd32bbf67596cb6ac54740fe788ea6a94",
+      "accessions": 110
+    },
+    {
+      "file": "goa-213dea0d47707ed3.tsv",
+      "rows": 5152,
+      "sha256": "742ea4fe280cbd708d37c0290e4aa522a10d5599207c2ec1a3c3b1577c88d005",
+      "count_sha256": "4ec186191e5dc896ff626ed4a9cbe87e04a47b3000dfa1b74fe44303aa839d19",
+      "accessions": 110
+    },
+    {
+      "file": "goa-a1cb3a56067d6c98.tsv",
+      "rows": 6458,
+      "sha256": "67a539e78f143f267bac421ab9826aeae9ed3198e9bc41e0418fcd60f11c8ec4",
+      "count_sha256": "05941bf38597fbd26b353efd407f40a5e43a3be3d483176eacadf9ec9ef1b4e5",
+      "accessions": 110
+    },
+    {
+      "file": "goa-ae62416d65031e16.tsv",
+      "rows": 110,
+      "sha256": "c5a234ec81c0d7d4d60d2fbe555960428c8ea3a6cc592c0df7f2ef7d1b06dd58",
+      "count_sha256": "8b660474f5ce0e16e7a6d3cbc2284cf52d884c51ebe5e37f48a9a6322d68efe4",
+      "accessions": 10
+    },
+    {
+      "file": "goa-6164d54e0631f3bc.tsv",
+      "rows": 54,
+      "sha256": "9570076ee4d25072403724eb6ecbbfa9f23caa9578f330cb8f6f5075da5a703c",
+      "count_sha256": "8ba590a6ec88f6e717f87d52c473e61172b3ffa2778b2ddddab00ab092980d65",
+      "accessions": 110
+    },
+    {
+      "file": "goa-d6d402e0ffc640c2.tsv",
+      "rows": 214,
+      "sha256": "198108feb45b04f38f0ddf0888b5db770cd7ae405368d5e674c96d2b932c5d64",
+      "count_sha256": "978a1f5f22af4247f133e605a8574112d7f5b198b83d7163765f6ce0534332e7",
+      "accessions": 105
+    }
+  ]
+}

@@ -13,6 +13,7 @@ annotation,annotation_pkey,主键,"PRIMARY KEY (snapshot_id, annotation_id)",Tru
 annotation,annotation_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
 annotation,annotation_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
 annotation,annotation_snapshot_id_go_id_fkey,外键,"FOREIGN KEY (snapshot_id, go_id) REFERENCES go_term(snapshot_id, go_id)",True,NO ACTION
+annotation,annotation_source_line_check,检查,CHECK ((source_line >= 2)),True,
 annotation_reference,annotation_reference_pkey,主键,"PRIMARY KEY (snapshot_id, annotation_id, reference_id)",True,
 annotation_reference,annotation_reference_snapshot_id_annotation_id_fkey,外键,"FOREIGN KEY (snapshot_id, annotation_id) REFERENCES annotation(snapshot_id, annotation_id)",True,NO ACTION
 app_user,app_user_pkey,主键,PRIMARY KEY (username),True,
@@ -119,6 +120,11 @@ protein_transcript_map,protein_transcript_map_pkey,主键,"PRIMARY KEY (snapshot
 protein_transcript_map,protein_transcript_map_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
 protein_transcript_map,protein_transcript_map_snapshot_id_isoform_id_fkey,外键,"FOREIGN KEY (snapshot_id, isoform_id) REFERENCES isoform(snapshot_id, isoform_id)",True,NO ACTION
 protein_transcript_map,protein_transcript_map_snapshot_id_transcript_id_fkey,外键,"FOREIGN KEY (snapshot_id, transcript_id) REFERENCES transcript(snapshot_id, transcript_id)",True,NO ACTION
+rna_release_digest,rna_release_digest_pkey,主键,"PRIMARY KEY (snapshot_id, transcript_id, file_label)",True,
+rna_release_digest,rna_release_digest_sequence_sha256_check,检查,CHECK ((sequence_sha256 ~ '^[0-9a-f]{64}$'::text)),True,
+rna_release_digest,rna_release_digest_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION
+rna_release_digest,rna_release_digest_snapshot_id_transcript_id_fkey,外键,"FOREIGN KEY (snapshot_id, transcript_id) REFERENCES transcript(snapshot_id, transcript_id)",True,NO ACTION
+rna_release_digest,rna_release_digest_transcript_version_check,检查,CHECK ((transcript_version > 0)),True,
 rna_xref,rna_xref_pkey,主键,"PRIMARY KEY (snapshot_id, accession, transcript_id, isoform_label)",True,
 rna_xref,rna_xref_snapshot_id_accession_fkey,外键,"FOREIGN KEY (snapshot_id, accession) REFERENCES protein(snapshot_id, accession)",True,NO ACTION
 rna_xref,rna_xref_snapshot_id_file_label_fkey,外键,"FOREIGN KEY (snapshot_id, file_label) REFERENCES source_file(snapshot_id, file_label)",True,NO ACTION

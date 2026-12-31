@@ -34,15 +34,15 @@ class Downloads(unittest.TestCase):
 
     def test_all_rows(self):
         d=self.data(self.gene+'go')
-        self.assertEqual((d['total'],len(d['items'])),(85,20))
+        self.assertEqual((d['total'],len(d['items'])),(969,20))
         ids=[x['annotation_id'] for x in self.csv(self.gene+'go')]
-        self.assertEqual(len(set(ids)),85)
+        self.assertEqual(len(set(ids)),969)
         self.assertEqual(ids,[r['annotation_id'] for r in self.csv('target/CHEMBL203/go')])
-        self.assertEqual(ids,[r['annotation_id'] for p in range(1,6) for r in self.data(self.gene+'go?page='+str(p))['items']])
+        self.assertEqual(ids,[r['annotation_id'] for p in range(1,(d['total']+19)//20+1) for r in self.data(self.gene+'go?page='+str(p))['items']])
 
     def test_filter(self):
         rows=self.csv('protein/P00533/go?aspect=molecular_function')
-        self.assertEqual(len(rows),18)
+        self.assertEqual(len(rows),659)
         self.assertTrue(all(x['aspect']=='molecular_function' and x['evidence'] and x['source_sha256'] for x in rows))
 
     def test_tss(self):

@@ -2,6 +2,7 @@
 import csv
 import io
 import re
+from query_rules import measurement,integer
 from decimal import Decimal, InvalidOperation
 from flask import request, abort, jsonify, Response
 
@@ -31,11 +32,9 @@ def bound(key):
 
 
 def paging(sid):
-    page, size = arg("page","1"), arg("size","20")
-    if not page.isdecimal() or not size.isdecimal() or not (1 <= int(page) <= 1000000 and 1 <= int(size) <= 100):
-        abort(400)
-    return dict(sid=sid, page=int(page), size=int(size), offset=(int(page)-1)*int(size),
-                measure=arg("measure"), cid=arg("cid",identifier=True))
+    page, size = integer("page",1,1000000),integer("size",20,100)
+    return dict(sid=sid, page=page, size=size, offset=(page-1)*size,
+                measure=measurement(arg("measure")), cid=arg("cid",identifier=True))
 
 
 def result(p, row):

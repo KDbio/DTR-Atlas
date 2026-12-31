@@ -16,6 +16,7 @@ class WebTests(unittest.TestCase):
         cls.pw=secrets.token_urlsafe(20)
         migrate(conn)
         cls.sid=sample(conn)
+        cls.conn=conn
         grant_web(conn)
         for user,role in [('alice','curator'),('bob','reader')]:
             conn.execute('INSERT INTO app_user VALUES (%s,%s)',(user,role))
@@ -36,6 +37,47 @@ class WebTests(unittest.TestCase):
 
     def login(self,user):
         self.assertEqual(self.post('/api/login',dict(username=user,password=self.pw)).status_code,200)
+
+    def test_negative_go_kept_in_source_not_in_links(self):
+        # Change a single fixture in this disposable database and restore its source relation.
+        conn=self.conn
+        sid=self.sid
+        args=(sid,'GO:1900087')
+        sql=" WHERE snapshot_id=%s AND go_id=%s AND accession='P00533'"
+        rows=conn.execute('SELECT qualifier FROM drugtarget.annotation'+sql,args).fetchall()
+        self.assertEqual(len(rows),1)
+        conn.execute("UPDATE drugtarget.annotation SET qualifier='NOT|acts_upstream_of'"+sql,args)
+        conn.commit()
+        try:
+            path=f'/api/v1/{sid}/go-context?go=GO:1900087'
+            self.assertEqual(self.http.get(path).json['proteins'],[])
+            self.assertEqual(self.http.get(path+'&protein=P00533').status_code,404)
+            raw=self.http.get(f'/api/v1/{sid}/find/go?q=GO:1900087').json['items']
+            self.assertEqual([r['qualifier'] for r in raw],['NOT|acts_upstream_of'])
+            self.assertIn(b'NOT|acts_upstream_of',self.http.get(f'/api/v1/{sid}/exports/protein/P00533/go?format=csv').data)
+        finally:
+            conn.execute("UPDATE drugtarget.annotation SET qualifier=%s"+sql,(rows[0][0],*args))
+            conn.commit()
+
+    def test_multiple_references(self):
+        import csv,io
+        sid=self.sid
+        conn=self.conn
+        conn.execute("""INSERT INTO drugtarget.annotation_reference(snapshot_id,annotation_id,reference_id)
+                     SELECT snapshot_id,annotation_id,'PMID:99999999' FROM drugtarget.annotation_reference
+                     WHERE snapshot_id=%s ORDER BY annotation_id LIMIT 1""",(sid,))
+        conn.commit()
+        try:
+            detail=self.http.get(f'/api/{sid}/targets/CHEMBL203').json['go']
+            data=self.http.get(f'/api/{sid}/exports/target/CHEMBL203/go?format=csv').data
+            exported=list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))
+            self.assertEqual(len(detail),5)
+            self.assertEqual(len(exported),5)
+            self.assertEqual(sum('|' in x['reference_id'] for x in detail),1)
+            self.assertCountEqual([x['reference_id'] for x in detail],[x['refs'] for x in exported])
+        finally:
+            conn.execute("DELETE FROM drugtarget.annotation_reference WHERE snapshot_id=%s AND reference_id='PMID:99999999'",(sid,))
+            conn.commit()
 
     def test_home_mapping_summary(self):
         stats=self.http.get(f'/api/{self.sid}/resources').json['stats']

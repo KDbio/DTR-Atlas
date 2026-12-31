@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { TargetSequences } from './Sequences'
 import { api, download } from './api'
-import { Icon, Table, type, status, sections } from './shared'
+import { Icon, Table, type, status, sections, Pager, sequenceCheck } from './shared'
 
 export default function Target({
   selected,
@@ -15,6 +15,7 @@ export default function Target({
   nav,
   directExport,
 }) {
+  const [goPage, setGoPage] = useState(1)
   const [info, setInfo] = useState(null),
     [section, select] = useState('drugs'),
     [error, setError] = useState('')
@@ -151,24 +152,30 @@ export default function Target({
                 </details>
               ))}
               {info.go.length ? (
-                <Table labels={['蛋白', 'GO 术语', '关系', '证据', '参考']}>
-                  {info.go.map((a, i) => (
+                <>
+                <p>共 {info.go.length.toLocaleString()} 条来源证据。同一术语可有不同参考文献或限定词。</p>
+                <Table labels={['注释对象', 'GO 术语', '关系', '证据与 ECO', '参考编号', '来源机构', '注释日期']}>
+                  {info.go.slice((goPage - 1) * 20, goPage * 20).map((a, i) => (
                     <tr key={i}>
                       <td>
                         <button className="link" onClick={() => inspect('protein', a.accession)}>
-                          {a.accession}
+                          {a.gene_product_id || a.accession}
                         </button>
                       </td>
                       <td>
                         {a.go_id}
-                        <small className="sub">{a.name}</small>
+                        <small className="sub">{a.name || '本快照未提供术语名称'}</small>
                       </td>
                       <td>{a.qualifier || '—'}</td>
-                      <td>{a.evidence}</td>
-                      <td>{a.reference_id || a.assigned_by || '—'}</td>
+                      <td>{a.evidence || '—'}<small className="sub">{a.eco}</small></td>
+                      <td>{a.reference_id || '未提供'}</td>
+                      <td>{a.assigned_by || '—'}<small className="sub">{a.evidence_source}</small></td>
+                      <td>{a.annotated_on || '—'}</td>
                     </tr>
                   ))}
                 </Table>
+                {info.go.length > 20 && <Pager page={goPage} go={setGoPage} more={goPage * 20 < info.go.length} />}
+                </>
               ) : (
                 <div className="empty">本快照暂无该靶点的 GO 证据</div>
               )}
@@ -192,7 +199,7 @@ function Mappings({ info, inspect, start }) {
           查看并下载 TSS
         </button>
       </div>
-      <p>按 UniProt 引用版本 → Ensembl 本地版本展示。核对结果只比较转录本和翻译产物，基因版本单列。</p>
+      <p>按 UniProt 引用版本 → Ensembl 本地版本展示。版本差异记录另用 Ensembl 115、116 的 cDNA 和翻译产物核验，基因版本单列。</p>
       {info.maps.length ? (
         <Table labels={['异构体', '转录本', '翻译产物', '核对结果', '基因版本', ...(cdna ? ['cDNA'] : [])]}>
           {info.maps.map((m, i) => (
@@ -214,7 +221,7 @@ function Mappings({ info, inspect, start }) {
                 )}
               </td>
               <td>
-                <span className={'status ' + m.mapping_status}>{status(m.mapping_status)}</span>
+                <span className={'status ' + m.mapping_status}>{sequenceCheck(m)}</span>
               </td>
               <td>
                 {m.ref_gene_version} → {m.gene_version}
@@ -351,7 +358,7 @@ function Activities({ visible, selected, path, info, sid, inspect, admin, notify
           </label>
           <button
             className="outline"
-            disabled={busy || !acts.length}
+            disabled={busy || !acts.length || describe(draft) !== applied}
             onClick={() => download(acts, 'activities', sid)}
           >
             <Icon name="download" />
@@ -360,7 +367,7 @@ function Activities({ visible, selected, path, info, sid, inspect, admin, notify
           {admin && (
             <button
               className="primary"
-              disabled={!eligible.length}
+              disabled={busy || !eligible.length || describe(draft) !== applied}
               onClick={() =>
                 open({
                   kind: 'new',
@@ -402,7 +409,7 @@ function Activities({ visible, selected, path, info, sid, inspect, admin, notify
       </form>
       <p className="rule">
         <strong>当前条件　{applied || '全部测定'}</strong>
-        {describe(draft) !== applied && <span> · 有条件待应用</span>}
+        {describe(draft) !== applied && <span> · 请先应用筛选再导出或翻页</span>}
         <br />
         先筛选该靶点的全部测定，再按实验和测定编号分页。下拉框列出有合格精确值的类型。
       </p>
@@ -474,11 +481,11 @@ function Activities({ visible, selected, path, info, sid, inspect, admin, notify
       )}
       {!busy && Boolean(offset || results.more) && (
         <div className="pager">
-          <button disabled={!offset} onClick={() => update(draft, -100)}>
+          <button disabled={!offset || describe(draft) !== applied} onClick={() => update(draft, -100)}>
             上一页
           </button>
           {offset / 100 + 1}
-          <button disabled={!results.more} onClick={() => update(draft, 100)}>
+          <button disabled={!results.more || describe(draft) !== applied} onClick={() => update(draft, 100)}>
             下一页
           </button>
         </div>

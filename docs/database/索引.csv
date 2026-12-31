@@ -10,6 +10,9 @@ activity,activity_pkey,"CREATE UNIQUE INDEX activity_pkey ON drugtarget.activity
 annotation,annotation_pkey,"CREATE UNIQUE INDEX annotation_pkey ON drugtarget.annotation USING btree (snapshot_id, annotation_id)"
 annotation,annotation_protein,"CREATE INDEX annotation_protein ON drugtarget.annotation USING btree (snapshot_id, accession)"
 annotation,annotation_term,"CREATE INDEX annotation_term ON drugtarget.annotation USING btree (snapshot_id, go_id)"
+annotation,goa_by_protein,"CREATE INDEX goa_by_protein ON drugtarget.annotation USING btree (snapshot_id, accession, annotation_id)"
+annotation,goa_by_term,"CREATE INDEX goa_by_term ON drugtarget.annotation USING btree (snapshot_id, go_id, annotation_id)"
+annotation,goa_pair,"CREATE INDEX goa_pair ON drugtarget.annotation USING btree (snapshot_id, accession, go_id) WHERE (annotation_id ~~ 'QG:%'::text)"
 annotation_reference,annotation_reference_pkey,"CREATE UNIQUE INDEX annotation_reference_pkey ON drugtarget.annotation_reference USING btree (snapshot_id, annotation_id, reference_id)"
 app_user,app_user_pkey,CREATE UNIQUE INDEX app_user_pkey ON drugtarget.app_user USING btree (username)
 assay,assay_pkey,"CREATE UNIQUE INDEX assay_pkey ON drugtarget.assay USING btree (snapshot_id, assay_id)"
@@ -55,6 +58,7 @@ protein,protein_pkey,"CREATE UNIQUE INDEX protein_pkey ON drugtarget.protein USI
 protein_symbol,protein_symbol_pkey,"CREATE UNIQUE INDEX protein_symbol_pkey ON drugtarget.protein_symbol USING btree (snapshot_id, accession)"
 protein_transcript_map,map_transcript_search,"CREATE INDEX map_transcript_search ON drugtarget.protein_transcript_map USING btree (snapshot_id, transcript_id)"
 protein_transcript_map,protein_transcript_map_pkey,"CREATE UNIQUE INDEX protein_transcript_map_pkey ON drugtarget.protein_transcript_map USING btree (snapshot_id, isoform_id, transcript_id)"
+rna_release_digest,rna_release_digest_pkey,"CREATE UNIQUE INDEX rna_release_digest_pkey ON drugtarget.rna_release_digest USING btree (snapshot_id, transcript_id, file_label)"
 rna_xref,rna_xref_pkey,"CREATE UNIQUE INDEX rna_xref_pkey ON drugtarget.rna_xref USING btree (snapshot_id, accession, transcript_id, isoform_label)"
 rna_xref,rna_xref_t,"CREATE INDEX rna_xref_t ON drugtarget.rna_xref USING btree (snapshot_id, transcript_id)"
 selection_rule,selection_rule_pkey,"CREATE UNIQUE INDEX selection_rule_pkey ON drugtarget.selection_rule USING btree (snapshot_id, owner_name, rule_name)"

@@ -3,6 +3,46 @@ import { Icon, Pager, Table } from './shared'
 import { api } from './api'
 import { Related } from './Related'
 
+function SequenceFile({ sid, accession, format, className, children }) {
+  const [busy, saving] = useState(false)
+  const [error, report] = useState('')
+  const current = React.useRef(0)
+  useEffect(() => () => { current.current++ }, [sid, accession, format])
+  async function save() {
+    if (busy) return
+    const id = ++current.current
+    saving(true)
+    report('')
+    try {
+      const url = '/api/v1/' + sid + '/sequences/' + encodeURIComponent(accession) + '?format=' + format
+      const r = await fetch(url)
+      if (!r.ok) throw Error((await r.json().catch(() => ({}))).error || '序列下载失败，请稍后重试。')
+      const blob = await r.blob()
+      const fasta = format === 'fasta'
+      const mime = fasta ? 'text/x-fasta' : 'application/octet-stream'
+      const start = fasta ? '>' + accession + ' ' : 'PK\x03\x04'
+      if (!blob.type.startsWith(mime) || await blob.slice(0, start.length).text() !== start)
+        throw Error('未收到对应的序列文件，请核对编号后重试。')
+      if (id !== current.current) return
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(blob)
+      a.download = 'DTR-' + sid + '-' + accession + (fasta ? '.fasta' : '-ESM2.npz')
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    } catch (e) {
+      if (id === current.current) report(e.message)
+    } finally {
+      if (id === current.current) saving(false)
+    }
+  }
+  return <>
+    <button type="button" className={className} disabled={busy} onClick={save}>
+      {busy ? '正在下载…' : children}
+    </button>
+    {error && <span role="alert" className="error wrap">{error}</span>}
+  </>
+}
+
 export function Sequences({ sid, start, ...actions }) {
   const [input, edit] = useState(''),
     [filters, set] = useState({ q: '', page: 1, mode: 'all' })
@@ -67,6 +107,12 @@ export function Sequences({ sid, start, ...actions }) {
           </button>
         </form>
         <div className="examples">
+          <label>
+            <input type="checkbox" checked={filters.match === 'text'} onChange={(e) => {
+              choose('')
+              set({ ...filters, q: input.trim(), page: 1, match: e.target.checked ? 'text' : 'auto' })
+            }} /> 名称模糊检索
+          </label>
           示例{' '}
           {['P00533', 'EGFR', 'P04626'].map((x) => (
             <button key={x} onClick={() => search(x)}>
@@ -114,14 +160,9 @@ export function Sequences({ sid, start, ...actions }) {
                     <td>{r.length.toLocaleString()} aa</td>
                     <td>{r.shared}</td>
                     <td>
-                      <a
-                        download
-                        href={
-                          '/api/v1/' + sid + '/sequences/' + encodeURIComponent(r.accession) + '?format=fasta'
-                        }
-                      >
+                      <SequenceFile sid={sid} accession={r.accession} format="fasta" className="link">
                         FASTA ↓
-                      </a>
+                      </SequenceFile>
                     </td>
                   </tr>
                 ))}
@@ -172,15 +213,15 @@ export function Sequence({ sid, accession }) {
           <p>{d.description}</p>
         </div>
         <div className="toolbar">
-          <a className="primary" download href={'/api/v1' + path + '?format=fasta'}>
+          <SequenceFile sid={sid} accession={d.accession} format="fasta" className="primary">
             <Icon name="download" />
             下载 FASTA
-          </a>
+          </SequenceFile>
           {d.model_key && (
-            <a className="outline" download href={'/api/v1' + path + '?format=npz'}>
+            <SequenceFile sid={sid} accession={d.accession} format="npz" className="outline">
               <Icon name="download" />
               下载 ESM-2 · NPZ
-            </a>
+            </SequenceFile>
           )}
         </div>
       </div>

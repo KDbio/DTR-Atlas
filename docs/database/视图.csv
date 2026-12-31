@@ -4,6 +4,65 @@ mv_mapping_counts,物化视图," SELECT v_mapping.snapshot_id,
     count(*) AS n
    FROM v_mapping
   GROUP BY v_mapping.snapshot_id, v_mapping.mapping_status;"
+v_annotation,普通视图," SELECT a.snapshot_id,
+    a.annotation_id,
+    a.accession,
+    a.go_id,
+    a.qualifier,
+    a.evidence,
+    a.eco,
+    a.assigned_by,
+    a.annotated_on,
+    a.file_label,
+    a.form_suffix,
+    a.with_from,
+    a.extension,
+    a.source_line,
+        CASE
+            WHEN a.annotation_id ~~ 'QG:%'::text THEN 'QuickGO'::text
+            WHEN a.annotation_id ~~ 'SP:%'::text OR a.annotation_id ~~ 'UP:%'::text THEN 'UniProt DR'::text
+            ELSE 'pilot'::text
+        END AS evidence_source,
+    a.accession || COALESCE(a.form_suffix, ''::text) AS gene_product_id
+   FROM annotation a
+  WHERE NOT (EXISTS ( SELECT 1
+           FROM annotation b
+          WHERE b.snapshot_id = a.snapshot_id AND b.accession = a.accession AND b.go_id = a.go_id AND b.annotation_id ~~ 'QG:%'::text AND (a.annotation_id ~~ 'SP:%'::text OR a.annotation_id ~~ 'UP:%'::text)));"
+v_checked_mapping,普通视图," SELECT m.snapshot_id,
+    m.transcript_id,
+    m.isoform_id,
+    m.ref_transcript_version,
+    m.ref_gene_id,
+    m.ref_gene_version,
+    m.ref_translation_id,
+    m.ref_translation_version,
+    m.file_label,
+    m.accession,
+    m.transcript_version,
+    m.translation_id,
+    m.translation_version,
+    m.gene_id,
+    m.gene_version,
+    m.mapping_status,
+    m.gene_version_differs,
+    r.sequence_check,
+    r.old_cdna_sha256,
+    r.new_cdna_sha256,
+    r.old_peptide_sha256,
+    r.new_peptide_sha256
+   FROM v_mapping m
+     LEFT JOIN LATERAL ( SELECT d.snapshot_id,
+            d.transcript_id,
+            d.ref_transcript_version,
+            d.transcript_version,
+            d.old_cdna_sha256,
+            d.new_cdna_sha256,
+            d.old_peptide_sha256,
+            d.new_peptide_sha256,
+            d.sequence_check
+           FROM v_rna_comparison d
+          WHERE d.snapshot_id = m.snapshot_id AND d.transcript_id = m.transcript_id AND m.mapping_status = 'version_mismatch'::text AND m.ref_translation_id = m.translation_id AND m.ref_translation_version = m.translation_version AND m.ref_gene_id = m.gene_id
+         OFFSET 0) r ON m.ref_transcript_version = r.ref_transcript_version AND m.transcript_version = r.transcript_version;"
 v_exact_eligible_activity,普通视图," SELECT a.snapshot_id,
     a.activity_id,
     a.compound_id,
@@ -63,6 +122,31 @@ v_rejection_counts,普通视图," SELECT import_reject.snapshot_id,
     count(*) AS rejected
    FROM import_reject
   GROUP BY import_reject.snapshot_id, (split_part(import_reject.record_key, ':'::text, 1));"
+v_rna_comparison,普通视图," SELECT r.snapshot_id,
+    r.transcript_id,
+    r.ref_transcript_version,
+    r.transcript_version,
+    r.old_cdna_sha256,
+    r.new_cdna_sha256,
+    r.old_peptide_sha256,
+    r.new_peptide_sha256,
+        CASE
+            WHEN r.old_peptide_sha256 <> r.new_peptide_sha256 THEN 'protein_changed'::text
+            WHEN r.old_cdna_sha256 = r.new_cdna_sha256 THEN 'identical'::text
+            ELSE 'rna_changed_same_protein'::text
+        END AS sequence_check
+   FROM ( SELECT rna_release_digest.snapshot_id,
+            rna_release_digest.transcript_id,
+            min(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.115.%'::text) AS ref_transcript_version,
+            min(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.116.%'::text) AS transcript_version,
+            max(rna_release_digest.sequence_sha256) FILTER (WHERE rna_release_digest.file_label ~~ '%.115.cdna.all.fa.gz'::text) AS old_cdna_sha256,
+            max(rna_release_digest.sequence_sha256) FILTER (WHERE rna_release_digest.file_label ~~ '%.116.cdna.all.fa.gz'::text) AS new_cdna_sha256,
+            max(rna_release_digest.sequence_sha256) FILTER (WHERE rna_release_digest.file_label ~~ '%.115.pep.all.fa.gz'::text) AS old_peptide_sha256,
+            max(rna_release_digest.sequence_sha256) FILTER (WHERE rna_release_digest.file_label ~~ '%.116.pep.all.fa.gz'::text) AS new_peptide_sha256
+           FROM rna_release_digest
+          GROUP BY rna_release_digest.snapshot_id, rna_release_digest.transcript_id
+         HAVING count(*) = 4 AND min(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.115.%'::text) = max(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.115.%'::text) AND min(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.116.%'::text) = max(rna_release_digest.transcript_version) FILTER (WHERE rna_release_digest.file_label ~~ '%.116.%'::text)) r
+  WHERE r.old_cdna_sha256 IS NOT NULL AND r.new_cdna_sha256 IS NOT NULL AND r.old_peptide_sha256 IS NOT NULL AND r.new_peptide_sha256 IS NOT NULL;"
 v_target,普通视图," SELECT t.snapshot_id,
     t.chembl_id,
     t.name,

@@ -229,7 +229,12 @@ td .link{text-align:left;margin:0}
 .directory>.between{margin-bottom:12px}
 .directory h2{margin:0}
 .resource{padding:17px 4px}
-.coverage{border-top:1px solid var(--line);padding:18px 4px 0}
+.directory .coverage{border-top:1px solid var(--line);padding:18px 4px 0}
+.directory .between{flex-wrap:wrap;gap:8px 12px}
+.directory .coverage .link{margin:0}
+.directory .coverage .rnaCheck{font-size:13px;line-height:1.6;color:#465d73;margin:9px 0 0;white-space:normal}
+.directory .coverage .status{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.directory .coverage .between{font-size:13px}}
 .meter{display:flex;overflow:hidden;height:8px;background:#e9eef3;border-radius:4px;margin:14px 0 8px}
 .meter i:first-child{background:#109383}
 .meter i+i{background:#df973d}
@@ -296,8 +301,7 @@ dialog:has(.values){max-height:92vh}
 
 .seqPanel{margin:16px 0;overflow-wrap:anywhere}
 .seqPanel .toolbar,.seqPanel>.between{flex-wrap:wrap;gap:12px}
-.seqPanel a{display:inline-flex;align-items:center;gap:7px;text-decoration:none}
-.seqPanel a.primary{color:white}
+.seqPanel .toolbar button{gap:7px}
 .seqPanel .toolbar svg{width:16px;height:16px}
 .seqPanel p{margin:10px 0}
 .seqScroll{border:1px solid var(--line);background:#f6f9fc;color:var(--ink);padding:14px 16px;max-height:340px;overflow:auto;border-radius:8px;margin:8px 0 18px}

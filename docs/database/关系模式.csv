@@ -26,6 +26,7 @@ activity,一次测定,"snapshot_id, activity_id",,"assay, compound, document, so
 mechanism,药物作用机制,"snapshot_id, mechanism_id",,"compound, source_file, target","compound_id, target_id, action_type, description, file_label"
 gene,基因及组装位置,"snapshot_id, gene_id",,source_file,"version, symbol, species, assembly, region, file_label"
 transcript,转录本和基因组区间,"snapshot_id, transcript_id",,"source_file, gene, translation","version, gene_id, biotype, is_canonical, start_pos, end_pos, strand, translation_id, file_label"
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,"snapshot_id, transcript_id, file_label",,"source_file, transcript","transcript_version, sequence_sha256"
 translation,翻译产物版本,"snapshot_id, translation_id",,dataset_snapshot,version
 cdna,一个转录本的核酸序列,"snapshot_id, transcript_id",,"source_file, transcript","sequence, file_label"
 protein,蛋白功能记录,"snapshot_id, accession",,source_file,"name, taxon_id, function_text, file_label"
@@ -33,7 +34,7 @@ protein_symbol,蛋白的首选基因符号,"snapshot_id, accession",,protein,sym
 isoform,蛋白异构体归属,"snapshot_id, isoform_id",,protein,accession
 protein_transcript_map,显式异构体与转录本配对,"snapshot_id, isoform_id, transcript_id",,"source_file, isoform, transcript","ref_transcript_version, ref_gene_id, ref_gene_version, ref_translation_id, ref_translation_version, file_label"
 rna_xref,原始转录本交叉引用,"snapshot_id, accession, transcript_id, isoform_label",,"protein, source_file","ref_version, ref_gene, ref_translation, file_label"
-annotation,一条蛋白GO断言,"snapshot_id, annotation_id",,"protein, source_file, go_term","accession, go_id, qualifier, evidence, eco, assigned_by, annotated_on, file_label"
+annotation,一条蛋白GO断言,"snapshot_id, annotation_id",,"protein, source_file, go_term","accession, go_id, qualifier, evidence, eco, assigned_by, annotated_on, file_label, form_suffix, with_from, extension, source_line"
 go_term,一个GO术语,"snapshot_id, go_id",,source_file,"name, aspect, is_obsolete, file_label"
 annotation_reference,一条注释的参考编号,"snapshot_id, annotation_id, reference_id",,annotation,
 tss_biosample,样本本体类型,term_id,,,term_name

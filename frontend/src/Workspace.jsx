@@ -267,8 +267,9 @@ function Resource({ r, sid, directExport, inspect, find, nav }) {
             </>
           )}
           {r.compound_id && <Molecule key={sid + r.compound_id} sid={sid} cid={r.compound_id} />}
-          <h3>关联靶点</h3>
-          {!r.links?.length && <p>暂无关联记录</p>}
+          <h3>{r.compound_id ? '作用机制记录' : '关联靶点'}</h3>
+          {r.compound_id && <button type="button" className="link" onClick={() => find('drugs',r.compound_id)}>查看全部关联靶点和测定 →</button>}
+          {!r.links?.length && <p>{r.compound_id ? '本快照未收录作用机制，可继续查看活性测定。' : '暂无关联记录'}</p>}
           {r.links?.map((l, i) => (
             <div key={i} className="result">
               <button

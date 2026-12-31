@@ -27,7 +27,7 @@ curl -fsS "$API/10/exports/gene/ENSG00000141510/tss?hits=1&format=csv" | python3
 
 |方法与路径|用途与关键参数|
 |---|---|
-|GET /{sid}/go-context|go 填 GO 编号，protein 可选，branch 为 rna 或 compounds，page 从 1 开始。每页 20 条，未指定蛋白时取首个正向蛋白。|
+|GET /{sid}/go-context|go 填 GO 编号，protein 可选，branch 为 rna 或 compounds，page 从 1 开始。每页 20 条，未指定蛋白时按登录号排序取首个关联蛋白。排除明确带 NOT 的注释。未提供限定词的记录保留，无法据此确认正向关系。|
 |GET /{sid}/related/{kind}/{oid}|从稳定编号查询十组关联。group 选单组或 core、evidence，page 从 1 起。|
 |POST /{sid}/batch|按同类编号列表导出 ZIP，可选 part 下载指定部分。|
 |GET /{sid}/molecule-features/{cid}|按快照与分子编号取 SMILES、指纹置位列表和 64 维 PCA 向量。未编码时 features 为空，未知编号返回 404。|
@@ -40,7 +40,7 @@ curl -fsS "$API/10/exports/gene/ENSG00000141510/tss?hits=1&format=csv" | python3
 |GET /snapshots|发布号、范围、快照号|
 |GET /{sid}/resources|资源数量、补充状态、拒绝统计|
 |GET /{sid}/overview|兼容旧入口，教学与目录的结果结构不同|
-|GET /{sid}/find/{kind}|targets、drugs、activity、rna、go，支持 q、type、page，每页 20 行，more 判断下一页|
+|GET /{sid}/find/{kind}|targets、drugs、genes、proteins、activity、rna、go，支持 q、type、page。每页 20 行，按 more 翻页。页码为 1 到 5,000,000|
 |GET /{sid}/targets/{tid}|靶点详情，测定列表每页 100 行，offset 从 0 起。max_nm 配合 measure 使用|
 |GET /{sid}/activities/{aid}|单条测定、文献和可用时的同实验分布|
 |GET /{sid}/compound/{cid}|化合物、作用机制|
@@ -53,6 +53,8 @@ curl -fsS "$API/10/exports/gene/ENSG00000141510/tss?hits=1&format=csv" | python3
 |GET /admin/log|管理员按 actor、action、page、size 检索，按事件倒序，默认 20 条，上限 100 条|
 |GET /{sid}/export-objects|q 为精确标识或符号，最多列出 50 个对象|
 |GET /{sid}/exports/{kind}/{oid}/{mode}|gene、protein 或 target，模式 go 或 tss。默认每页 20 行，format=csv 下载全部匹配行，单次上限 20,000 行|
+
+带版本的 Ensembl 基因、转录本和翻译产物编号按快照内版本核对。未匹配的检索返回空列表，单对象接口返回 404，批量接口记录缺失编号。靶点、蛋白、GO、序列在 match=auto 下优先按蛋白登录号或基因符号匹配，match=text 可查名称。标准单位区分大小写，KD 和 Kd 按来源拼写分别查询。页码越界时返回空页，未知或重复的筛选参数返回 400。查询及 ZIP 在一个请求内按只读一致性快照执行。
 
 GO 用 aspect 区分 biological_process、molecular_function 和 cellular_component。TSS 用 hits=1 只保留同链峰重叠。CSV 使用带 BOM 的 UTF-8。点位和峰区间的坐标制见[数据库说明](database/设计说明.md)。网页列表的本页下载与数据下载页的全部匹配下载范围不同。
 
@@ -72,4 +74,10 @@ GO 用 aspect 区分 biological_process、molecular_function 和 cellular_compon
 
 ## 关联检索与下载
 
-使用 find/genes 或 find/proteins 按关键词检索基因和蛋白。相关对象使用 compound、target、gene、protein、rna 五种 kind。related 每组每页 10 条，按组读取 more。POST batch 需同源 JSON 及 X-DTR 请求头，值为 1。参数 kind、ids、groups 必填。单编号且单分组时可加整数 part，从 1 开始，每份最多 1,000 条。响应头 X-Row-Count 给出条数，X-Missing-Ids 给出未匹配编号，分份时 X-Has-More 指示是否还有数据。[下载示例和分组含义](关联检索与批量下载.md)。
+使用 find/genes 或 find/proteins 按关键词检索基因和蛋白。相关对象使用 compound、target、gene、protein、rna 五种 kind。related 每组每页 10 条，按组读取 more。POST batch 需同源 JSON 及 X-DTR 请求头，值为 1。参数 kind、ids、groups 必填。单编号且单分组时可加整数 part，从 1 开始，每份最多 1,000 条。响应头 X-Row-Count 给出条数，X-Missing-Ids 给出未匹配编号，X-Empty-Ids 给出存在但所选分组为空的编号，分份时 X-Has-More 指示是否还有数据。[下载示例和分组含义](关联检索与批量下载.md)。
+
+## GO 证据与 RNA 比对
+
+GO 预览、CSV 和 ZIP 使用同一筛选规则。gene_product_id 保留异构体或加工产物后缀，evidence_source 区分 QuickGO 与 UniProt DR。qualifier 中的 NOT 表示否定，原始证据可下载，正向关联页面会排除该条记录。证据代码缺失时以 ECO 编号和原始参考为准。
+
+在 RNA 转录本查找 ENST00000420316.7，打开「RNA 与蛋白映射」。批量下载时选择 mappings，解压后查看 mappings.csv。ref_transcript_version 和 transcript_version 分别为 6 和 7。mapping_status 保留 version_mismatch，sequence_check 为 rna_changed_same_protein。old_cdna_sha256 和 new_cdna_sha256 不同，old_peptide_sha256 和 new_peptide_sha256 相同。未参与两版核对的记录保留空值。[核验依据与数据范围](GOA与RNA版本核对.md)。

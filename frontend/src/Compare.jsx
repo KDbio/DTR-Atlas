@@ -82,9 +82,12 @@ function Evidence({ sid, inspect, initial, mode, nav, admin, open, session, revi
     save(true)
     try {
       const res = await fetch('/api/v1' + path + '&format=csv')
-      if (!res.ok) throw Error((await res.json()).error)
+      if (!res.ok) throw Error((await res.json().catch(() => ({}))).error || '候选证据导出失败，请稍后重试。')
+      if (!res.headers.get('Content-Type')?.startsWith('text/csv') || !(Number(res.headers.get('X-Row-Count')) > 0))
+        throw Error('未收到有效的候选证据 CSV，请稍后重试。')
+      const blob = await res.blob()
       const a = document.createElement('a')
-      a.href = URL.createObjectURL(await res.blob())
+      a.href = URL.createObjectURL(blob)
       a.download = 'DTR-candidates-' + sid + '.csv'
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 5000)
@@ -189,7 +192,7 @@ function Evidence({ sid, inspect, initial, mode, nav, admin, open, session, revi
                   </button>
                 ))}
               </div>
-              <div className="coverage" aria-hidden="true">
+              <div className="comparisonBar" aria-hidden="true">
                 {[data.only_a, data.shared, data.only_b].map((x, i) => (
                   <i key={i} style={{ flex: x }} />
                 ))}

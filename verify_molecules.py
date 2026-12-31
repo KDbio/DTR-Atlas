@@ -17,7 +17,7 @@ def main():
         c.execute("SET LOCAL max_parallel_workers_per_gather=0")
         real=dict(c.execute("""SELECT conrelid::regclass::text,pg_get_constraintdef(oid) FROM pg_constraint
              WHERE connamespace='drugtarget'::regnamespace AND contype='p'"""))
-        assert real==expected and len(real)==49
+        assert real==expected and len(real)==50
         assert not c.execute("select 1 from pg_constraint where connamespace='drugtarget'::regnamespace and not convalidated").fetchone()
         assert c.execute("SHOW listen_addresses").fetchone()==('',)
         counts=dict(c.execute("""SELECT 'structures',count(*) FROM molecule_fingerprint

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Icon, resources, tone, columns, type, Pager, Table } from './shared'
+import { Icon, resources, tone, columns, type, negatedGo, Pager, Table } from './shared'
 import { api, download } from './api'
 import { roots, Related } from './Related'
 
@@ -60,7 +60,8 @@ export function Search({ search, find }) {
 export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, reload }) {
   const ready = summaryState === 'ready',
     verified = stats.mapping.verified || 0,
-    mismatch = stats.mapping.version_mismatch || 0
+    mismatch = stats.mapping.version_mismatch || 0,
+    ambiguous = stats.mapping.ambiguous || 0
   const finished = jobs.filter((j) => j.complete).length
   const complete =
     ['directory', 'compound', 'assay', 'document', 'activity', 'linked'].every((name) =>
@@ -110,13 +111,20 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
               <div className="meter" aria-hidden="true">
                 <i style={{ width: (100 * verified) / stats.xref + '%' }} />
                 <i style={{ width: (100 * mismatch) / stats.xref + '%' }} />
+                {!!ambiguous && <i style={{ width: (100 * ambiguous) / stats.xref + '%', background: '#8294aa' }} />}
               </div>
             )}
             {ready && (
               <div className="between">
                 <span className="status verified">版本一致 {verified.toLocaleString()}</span>
                 <span className="status version_mismatch">版本差异 {mismatch.toLocaleString()}</span>
+                {!!ambiguous && <span className="status">待核对 {ambiguous.toLocaleString()}</span>}
               </div>
+            )}
+            {ready && stats.rna_checked > 0 && (
+              <p className="rnaCheck">已核对 {stats.rna_checked.toLocaleString()} 条版本差异 · Ensembl 115 与 116
+                {stats.rna_same_protein === stats.rna_checked ? ' 的 RNA 序列有变化，翻译出的蛋白序列一致。' : '，详见 RNA 与蛋白映射。'}
+              </p>
             )}
           </div>
         </article>
@@ -136,7 +144,7 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
               蛋白 P00533 对应哪些转录本？<small>RNA 转录本 → 按 UniProt 编号检索</small>
             </button>
             <button onClick={() => find('go', 'GO:0007166')}>
-              哪些蛋白参与信号转导？<small>功能注释 → GO:0007166</small>
+              哪些蛋白有细胞表面受体信号通路注释？<small>功能注释 → GO:0007166</small>
             </button>
             <button onClick={() => inspect('activities', 32260)}>
               测定 32260 的原始文献在哪里？<small>查看发表值、标准值与 PubMed 来源</small>
@@ -165,7 +173,7 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
                 </p>
                 <p>
                   机制来源 <b>{stats.mechanism.toLocaleString()}</b>
-                  {' 条　蛋白 '}
+                  {' 条　有来源记录的蛋白 '}
                   <b>{stats.protein.toLocaleString()}</b> 条
                 </p>
                 <p>
@@ -173,6 +181,7 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
                   {' 项　文档 '}
                   <b>{stats.documents.toLocaleString()}</b> 篇
                 </p>
+                {stats.goa > 0 && <p>GOA 证据 <b>{stats.goa.toLocaleString()}</b> 条　仅有 UniProt 摘要 <b>{(stats.go-stats.goa).toLocaleString()}</b> 条</p>}
                 <details>
                   <summary>查看导入明细</summary>
                   {jobs.map((j) => (
@@ -198,7 +207,7 @@ export function Home({ data: { jobs, stats }, summaryState, find, nav, inspect, 
           靶点、作用机制、化合物与活性。临床阶段与上市状态需要分别核实。测定值仅在相同实验条件下比较。
         </p>
         <p>
-          UniProtKB · 蛋白功能、Ensembl 引用与 GO 证据。GO 功能属于蛋白。Ensembl ·
+          UniProtKB · 蛋白功能和 Ensembl 引用。GOA 明细保留限定词、证据和参考编号，未覆盖的配对单列 UniProt 摘要。Ensembl ·
           人、小鼠和大鼠转录本，含未关联靶点的记录。
         </p>
         <p>
@@ -228,7 +237,8 @@ export function Results({
   find,
   directExport,
 }) {
-  const [result, setResult] = useState(null)
+  const [response, setResult] = useState(null)
+  const result = response?.search === search && response.criteria === criteria ? response.value : null
   const [chosen, pick] = useState('')
   const [basket, select] = useState([])
   const [root, idKey] = roots[page] || []
@@ -249,17 +259,17 @@ export function Results({
     setResult(null)
     const params = new URLSearchParams({
       q: search.q,
+      ...(criteria.text ? { match: 'text' } : {}),
       page: num,
       type: linked ? 'linked' : phase ? 'phase' : filter,
     })
     api('/' + sid + '/find/' + page + '?' + params)
       .then((r) => {
-        if (live) setResult(r)
+        if (live) setResult({ search, criteria, value: r })
       })
       .catch((e) => {
         if (live) {
-          setResult({ items: [] })
-          notify(e.message)
+          setResult({ search, criteria, value: { error: e.message } })
         }
       })
     return () => {
@@ -281,7 +291,7 @@ export function Results({
     inspect('activities', r.activity_id)
   }
   const rows = result?.items || []
-  const active = root && (chosen || (search.q && rows.length === 1 ? rows[0][idKey] : ''))
+  const active = root && rows.length > 0 && (chosen || (num === 1 && search.q && rows.length === 1 && !result.more ? rows[0][idKey] : ''))
   const all = !!rows.length && rows.every((r) => basket.includes(r[idKey]))
   function toggle(ids, yes) {
     const next = yes ? [...new Set([...basket, ...ids])] : basket.filter((x) => !ids.includes(x))
@@ -337,12 +347,25 @@ export function Results({
                   checked={linked}
                   onChange={(e) => change({ linked: e.target.checked })}
                 />{' '}
-                仅关联靶点蛋白
+                仅显示有蛋白映射的 RNA
+              </label>
+            )}
+            {search.q && ['go','targets','proteins'].includes(page) && (
+              <label title="默认优先精确匹配蛋白编号和基因符号。勾选后也可按名称中的文字查找。">
+                <input type="checkbox" checked={!!criteria.text}
+                  onChange={(e) => change({ text: e.target.checked })} /> 名称模糊检索
               </label>
             )}
             {['go', 'rna', 'targets'].includes(page) && (
-              <button className="link" onClick={() => nav('exports', { query: search.q })}>
-                按对象下载
+              <button className="link" onClick={() =>
+                page === 'targets' && active ? directExport('target',active)
+                  : page === 'targets' && basket.length ? nav('exports',{batchKind:'target',ids:basket})
+                  : page === 'rna' ? nav('exports', { batchKind: 'rna', ids: basket.length ? basket : active ? [active] : [] })
+                  : page === 'go' && /^GO:/i.test(search.q) ? nav('study', { go: search.q.toUpperCase() })
+                  : page === 'go' && rows.length ? nav('exports', { batchKind: 'protein', ids: [...new Set(rows.map(r=>r.accession))], groups:['go'] })
+                  : page === 'targets' ? nav('exports', { batchKind: 'target', ids: [] })
+                  : nav('exports', { query: search.q })}>
+                {page === 'go' && /^GO:/i.test(search.q) ? '按 GO 选择蛋白' : page === 'go' && rows.length ? '下载本页蛋白的全部 GO' : '按对象下载'}
               </button>
             )}
             <button className="outline" disabled={!rows.length} onClick={() => download(rows, page, sid)}>
@@ -353,11 +376,17 @@ export function Results({
         </div>
         {!result ? (
           <div className="empty">正在检索…</div>
+        ) : result.error ? (
+          <div className="empty" role="alert">
+            {result.error} <button className="link" onClick={() => change({ num })}>重试</button>
+          </div>
         ) : !rows.length ? (
           <div className="empty">
             {page === 'activity' && !data.stats.activity && data.jobs.length
               ? '全量测定等待入库。可用右上方快照选择器切换到教学样例。'
-              : '当前快照没有匹配记录。'}
+              : /^ENS[A-Z]*[GPT]\d+\./i.test(search.q)
+                ? '当前快照没有匹配的编号与版本。请核对后缀，或去掉版本号查询本库版本。'
+                : '当前快照没有匹配记录。'}
             <button className="link" onClick={() => find(page)}>
               查看全部
             </button>
@@ -398,7 +427,7 @@ export function Results({
                     </td>
                   )}
                   {columns[page].map(([key], i) => (
-                    <td key={key} className={key === 'name' ? 'wrap' : ''}>
+                    <td key={key} className={['name','refs','qualifier'].includes(key) ? 'wrap' : ''}>
                       {!i ? (
                         <button className="link" onClick={() => show(r)}>
                           {r[key] || r.chembl_id || '详情'}
@@ -410,6 +439,8 @@ export function Results({
                         >
                           {r[key]}
                         </button>
+                      ) : page === 'go' && key === 'go_id' && negatedGo(r) ? (
+                        <span title="此条证据否定该关联，不用于正向检索">{r.go_id}（否定）</span>
                       ) : page === 'go' && key === 'go_id' ? (
                         <button
                           className="link"

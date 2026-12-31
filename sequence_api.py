@@ -1,5 +1,6 @@
 """Read-only sequence and ESM-2 downloads. Never return large tensors in search results."""
 import io,re,textwrap
+from query_rules import protein_ids
 from flask import Response,abort,jsonify,request,send_file
 from import_sequence import KEY
 
@@ -11,6 +12,7 @@ def register(app,rows,single):
         mode=request.args.get('mode','all')
         if len(q)>100 or not re.fullmatch('[1-9][0-9]{0,4}',page) or mode not in ('all','long','shared'):abort(400)
         if not single('SELECT 1 FROM dataset_snapshot WHERE snapshot_id=%s',(sid,)):abort(404)
+        exact=protein_ids(sid,q.upper(),rows)
         found=rows('''WITH catalog AS (
           SELECT c.accession,c.description,c.chembl_component_id,p.symbol,
             length(s.residues) AS length,count(*) OVER (PARTITION BY cs.aa_sha256) AS shared
@@ -19,9 +21,10 @@ def register(app,rows,single):
           LEFT JOIN protein_symbol p USING(snapshot_id,accession)
           WHERE c.snapshot_id=%(sid)s AND c.component_type='PROTEIN')
           SELECT * FROM catalog WHERE (%(mode)s='all' OR (%(mode)s='long' AND length>1022) OR (%(mode)s='shared' AND shared>1))
-          AND (%(q)s='' OR upper(accession)=%(q)s OR upper(symbol)=%(q)s OR strpos(upper(description),%(q)s)>0)
+          AND CASE WHEN %(acc)s::text[] IS NOT NULL THEN accession=ANY(%(acc)s::text[])
+                   ELSE (%(q)s='' OR upper(accession)=%(q)s OR upper(symbol)=%(q)s OR strpos(upper(description),%(q)s)>0) END
           ORDER BY (upper(accession)=%(q)s) DESC NULLS LAST, (upper(symbol)=%(q)s) DESC NULLS LAST,accession,chembl_component_id
-          LIMIT 21 OFFSET %(offset)s''',dict(q=q.upper(),mode=mode,sid=sid,offset=(int(page)-1)*20))
+          LIMIT 21 OFFSET %(offset)s''',dict(q=q.upper(),acc=exact,mode=mode,sid=sid,offset=(int(page)-1)*20))
         return jsonify(items=found[:20],more=len(found)>20)
 
     @app.get('/api/<int:sid>/sequences/<accession>')

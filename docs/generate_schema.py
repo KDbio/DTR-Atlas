@@ -35,6 +35,7 @@ activity 一次测定
 mechanism 药物作用机制
 gene 基因及组装位置
 transcript 转录本和基因组区间
+rna_release_digest 一个版本归档文件中指定转录本的序列摘要
 translation 翻译产物版本
 cdna 一个转录本的核酸序列
 protein 蛋白功能记录
@@ -163,6 +164,12 @@ ref_version 引用的转录本版本
 ref_gene 来源基因标识原文
 ref_translation 来源翻译产物标识原文
 annotation_id 快照内注释证据编号
+form_suffix GO 产物后缀，含连字符
+with_from GO 证据支持对象原文
+extension 注释扩展表达式
+source_line 来源文件行号（含表头）
+transcript_version 归档文件中的转录本版本
+sequence_sha256 归档序列的 SHA-256 校验值
 go_id GeneOntology术语编号
 qualifier 注释限定词，保留NOT
 evidence GO证据代码
@@ -203,17 +210,19 @@ new_value 变更后的内容"""
 labels=dict(x.split(' ',1) for x in labels.splitlines())
 groups=[('08','化合物指纹与结构向量','molecule_model fingerprint_dictionary molecule_fingerprint molecule_embedding','ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影'),('07','蛋白序列与模型','aa_sequence component_sequence esm_model esm_feature','ChEMBL 37 与本地 ESM-2 推理'),('01','来源、快照与批次','dataset_snapshot source_file batch_manifest import_batch import_reject bulk_checkpoint','本地导入器及发布清单'),
  ('02','靶点及实验依据','taxon taxon_alias target component target_component enrichment_record compound assay document activity mechanism','ChEMBL 37，补充状态由本地维护'),
- ('03','蛋白、转录本及功能注释','gene transcript translation cdna protein protein_symbol isoform protein_transcript_map rna_xref annotation go_term annotation_reference','UniProt、Ensembl 116、教学样例 QuickGO'),
+ ('03','蛋白、转录本及功能注释','gene transcript rna_release_digest translation cdna protein protein_symbol isoform protein_transcript_map rna_xref annotation go_term annotation_reference','UniProt、Ensembl 116、QuickGO 及 GO Basic'),
  ('04','起始峰与实验','tss_biosample tss_experiment tss_track tss_peak','ENCODE GRCh38 RAMPAGE V24'),
  ('05','维护、授权及证据','app_user credential web_session selection_rule candidate_set candidate_member candidate_member_evidence audit_log','本地账户及维护事务')]
 source={t:x for _,_,tables,x in groups for t in tables.split()}
 for t in ['gene','transcript','translation','cdna']:source[t]='Ensembl，版本见批次或GTF标签'
 for t in ['protein','protein_symbol','isoform','rna_xref']:source[t]='UniProt，版本见来源文件和批次'
+source['rna_release_digest']='Ensembl 115、116 cDNA 与蛋白质 FASTA'
+source['protein']=source['protein_symbol']='UniProtKB 或 QuickGO 中同编号的蛋白记录'
 def get(c,q):
     with c.cursor(row_factory=dict_row) as cur:return cur.execute(q).fetchall()
 def write(name,headers,data):
     with (OUT/name).open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.writer(f);w.writerow(headers);w.writerows(data)
+        w=csv.writer(f,lineterminator="\n");w.writerow(headers);w.writerows(data)
 def catalog(c):
     columns=get(c,"""SELECT relname AS t,attname AS k,format_type(atttypid,atttypmod) AS typ,
       attnotnull AS required,attidentity AS identity,pg_get_expr(d.adbin,d.adrelid) AS def
@@ -264,7 +273,7 @@ def main():
     assert {x['t'] for x in cols}==set(names)==set(source)
     assert not {x['k'] for x in cols}-set(labels),{x['k'] for x in cols}-set(labels)
     primary={x['t']:x['fields'] for x in cons if x['kind']=='p'}
-    assert len(primary)==49
+    assert len(primary)==50
     units=dict(residues='aa',window_aa='aa',embedding_dim='维',start_pos='bp',end_pos='bp',start0='bp',end0='bp',max_nm='nM',published_value='published_units',standard_value='standard_units',n='行',sequence='nt',pub_year='年',bed_score='0–1000')
     nulls=dict(archived_at='仍有效',qualifier='来源未给限定词',target_id='未指定作用对象',document_id='无直接文档，测定可回查实验来源',translation_id='未记录翻译产物',published_units='来源未给单位',standard_units='无标准单位',potential_duplicate='未标注，排除出合格值',old_value='新增操作无旧值',unclassified_name='通常由taxon提供显示名',data_validity_comment='无质量备注')
     rows=[]

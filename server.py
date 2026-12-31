@@ -16,6 +16,7 @@ from psycopg.errors import QueryCanceled
 from psycopg.rows import dict_row
 
 import candidates
+from query_rules import check_args,integer,measurement
 import local_db
 from build_db import migrate, sample
 
@@ -61,6 +62,7 @@ def setup():
 def grant_web(c):
     c.execute("""GRANT USAGE ON SCHEMA drugtarget TO dtr_web;
     REVOKE SELECT ON ALL TABLES IN SCHEMA drugtarget FROM dtr_web;
+    GRANT SELECT ON translation,v_annotation,v_checked_mapping,v_rna_comparison TO dtr_web;
     GRANT SELECT ON v_tss_experiment,v_tss_track,v_molecule_feature,aa_sequence,component_sequence,esm_model,esm_feature,tss_biosample,tss_experiment,tss_track,tss_peak,v_transcript_start,source_file,mv_mapping_counts,v_rejection_counts,isoform,protein_transcript_map,mechanism,protein_symbol,rna_xref,bulk_checkpoint,taxon_alias,dataset_snapshot,import_batch,v_target,target,component,target_component,
     compound,document,assay,activity,v_exact_eligible_activity,v_target_transcript_summary,
     v_target_evidence_summary,v_mapping,protein,gene,transcript,cdna,annotation,
@@ -106,7 +108,10 @@ def before():
             abort(403)
         if not isinstance(request.get_json(),dict):
             abort(400)
+    if request.endpoint:check_args()
     g.db=connect(**{**options(),'connect_timeout':4})
+    if request.method in ('GET','HEAD') or request.endpoint=='batch':
+        g.db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
     g.db.execute("SET LOCAL search_path=drugtarget,pg_catalog")
     g.db.execute("SET LOCAL statement_timeout='8s'")
     g.token=token_hash(request.cookies.get(cookie,''))
@@ -114,6 +119,11 @@ def before():
                  WHERE token_hash=%s AND expires_at>now()""",(g.token,))
     if request.path.startswith('/api/admin/') and (not g.user or g.user['role_name']!='curator'):
         abort(403)
+    sid=(request.view_args or {}).get('sid')
+    if sid is not None:
+        if not 0<sid<2**63:abort(400)
+        if not g.db.execute('SELECT 1 FROM dataset_snapshot WHERE snapshot_id=%s',(sid,)).fetchone():
+            abort(404)
 
 
 @app.after_request
@@ -147,8 +157,9 @@ def canceled_query(error):
 
 @app.errorhandler(HTTPException)
 def http_error(e):
+    if e.code==503 and request.endpoint=='batch':return jsonify(error=e.description),503
     if e.code==413 and request.path.endswith('/batch'):
-        return jsonify(error='批量请求超限。请减少编号或数据类型，单批最多 50,000 行、64 MiB，耗时较长时请分批。'),413
+        return jsonify(error='批量请求超限。请减少编号或数据类型，单批最多 50,000 行、64 MiB。单个对象可按份下载。'),413
     return jsonify(error={400:'输入有误，请检查字段',401:'用户名或密码错误',403:'需要管理员权限或请求来源不正确',
         404:'未找到记录',409:'数据已变更，请刷新后重试',429:'登录尝试过多，请稍后再试'}.get(e.code,'请求失败')),e.code
 
@@ -232,6 +243,10 @@ def overview(sid):
 
 @app.get('/api/<int:sid>/targets/<tid>')
 def detail(sid,tid):
+    tid=tid.upper()
+    if (request.args.get('only','activities')!='activities' or request.args.get('exact','0') not in ('0','1')
+        or any(len(request.args.get(k,''))>50 for k in ('units','cid'))):abort(400)
+    offset=integer('offset',0,100000000,0)
     params=(sid,tid)
     if not single("SELECT 1 FROM target WHERE snapshot_id=%s AND chembl_id=%s",params):
         abort(404)
@@ -239,7 +254,6 @@ def detail(sid,tid):
         FROM target_component tc JOIN component c USING(snapshot_id,chembl_component_id)
         LEFT JOIN protein p ON c.component_type='PROTEIN' AND (p.snapshot_id,p.accession)=(c.snapshot_id,c.accession)
         WHERE tc.snapshot_id=%s AND tc.chembl_id=%s ORDER BY c.chembl_component_id""",params)
-    offset=max(0,request.args.get('offset',0,type=int))
     acts=activity_page(rows,dict(s=sid,raw=tid,off=offset))
     if request.args.get('only')=='activities':
         return jsonify(activities=acts[:100],more=len(acts)>100)
@@ -253,15 +267,18 @@ def detail(sid,tid):
     proteins="""WITH proteins AS (SELECT DISTINCT snapshot_id,accession FROM target_component
          JOIN component USING(snapshot_id,chembl_component_id) WHERE snapshot_id=%s AND chembl_id=%s
          AND component_type='PROTEIN') """
-    maps=rows(proteins+"""SELECT m.*,length(d.sequence) AS bases FROM proteins JOIN v_mapping m
+    maps=rows(proteins+"""SELECT m.*,length(d.sequence) AS bases FROM proteins JOIN v_checked_mapping m
         USING(snapshot_id,accession) LEFT JOIN cdna d USING(snapshot_id,transcript_id)
-        ORDER BY m.accession,m.transcript_id""",params)
-    go=rows(proteins+"""SELECT a.accession,a.go_id,g.name,a.qualifier,a.evidence,a.assigned_by,r.reference_id
-        FROM proteins JOIN annotation a USING(snapshot_id,accession) JOIN go_term g USING(snapshot_id,go_id)
-        LEFT JOIN annotation_reference r USING(snapshot_id,annotation_id) ORDER BY a.annotation_id""",params)
+        WHERE m.ref_gene_id=m.gene_id ORDER BY m.accession,m.transcript_id,m.isoform_id""",params)
+    go=rows(proteins+"""SELECT a.accession,a.go_id,g.name,a.qualifier,a.evidence,a.assigned_by,a.gene_product_id,
+        a.eco,a.annotated_on::text AS annotated_on,a.evidence_source,
+        (SELECT string_agg(reference_id,'|' ORDER BY reference_id) FROM annotation_reference r
+         WHERE (r.snapshot_id,r.annotation_id)=(a.snapshot_id,a.annotation_id)) AS reference_id
+        FROM proteins JOIN v_annotation a USING(snapshot_id,accession) JOIN go_term g USING(snapshot_id,go_id)
+        ORDER BY a.accession,g.aspect,a.go_id,a.annotation_id""",params)
     related=rows(proteins+"""SELECT t.transcript_id,t.version,t.biotype,t.is_canonical,t.gene_id,t.translation_id
-        FROM transcript t JOIN (SELECT DISTINCT snapshot_id,gene_id FROM proteins JOIN v_mapping
-          USING(snapshot_id,accession) WHERE mapping_status='verified') ids USING(snapshot_id,gene_id)
+        FROM transcript t JOIN (SELECT DISTINCT snapshot_id,gene_id FROM proteins JOIN v_checked_mapping
+          USING(snapshot_id,accession) WHERE mapping_status='verified' OR sequence_check IN ('identical','rna_changed_same_protein')) ids USING(snapshot_id,gene_id)
         ORDER BY t.is_canonical DESC,t.transcript_id""",params)
     mechanisms=rows("""SELECT m.compound_id,c.name,m.action_type,m.description,array_agg(m.mechanism_id ORDER BY m.mechanism_id) AS source_ids FROM mechanism m
         JOIN compound c USING(snapshot_id,compound_id) WHERE m.snapshot_id=%s AND m.target_id=%s GROUP BY m.compound_id,c.name,m.action_type,m.description ORDER BY min(m.mechanism_id)""",params)
@@ -291,6 +308,7 @@ def create(sid):
             abort(400)
     except (InvalidOperation,KeyError):
         abort(400)
+    tid,kind=tid.upper(),measurement(kind)
     data=rows("""SELECT compound_id,array_agg(activity_id ORDER BY activity_id) AS ids
         FROM v_exact_eligible_activity WHERE snapshot_id=%s AND target_id=%s AND standard_type=%s
         AND value_nm<=%s GROUP BY compound_id ORDER BY compound_id""",(sid,tid,kind,cap))

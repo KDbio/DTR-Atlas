@@ -102,6 +102,10 @@ function Snapshot({ session, setSession, sid, snapshots, select }) {
     if (name === 'exports') setExport(start)
     if (name === 'sequences') setSeqId(start)
     if (name === 'overview') setSearch({ kind: 'targets', q: '' })
+    if (resources[name] && name !== search.kind) {
+      setSearch({ kind: name, q: '' })
+      setCriteria({ num: 1, filter: '', phase: false, linked: false })
+    }
     setPage(name)
     window.scrollTo(0, 0)
   }

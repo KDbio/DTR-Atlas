@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { api } from './api'
-import { Table, Pager } from './shared'
+import { Table, Pager, sequenceCheck } from './shared'
 
 const branches = { rna: 'RNA 与蛋白', compounds: '关联化合物' }
 const aspects = {
@@ -150,6 +150,7 @@ export default function GoStudy({ sid, inspect, find, nav, directExport, start }
               {d.term.go_id}　{d.term.name || '来源未提供名称'}{' '}
               <small>{aspects[d.term.aspect] || d.term.aspect || '未分类'}</small>
             </h2>
+            <p>此处排除明确标有 NOT 的注释。未提供限定词的记录仅用于查找关联，具体关系请核对原始证据。</p>
             {d.protein ? (
               <div className="toolbar">
                 <label>
@@ -174,7 +175,7 @@ export default function GoStudy({ sid, inspect, find, nav, directExport, start }
                 </button>
               </div>
             ) : (
-              <p>当前快照没有可用的正向蛋白注释。</p>
+              <p>该术语在当前快照中没有可展示的关联蛋白。</p>
             )}
           </>
         )}
@@ -198,7 +199,7 @@ export default function GoStudy({ sid, inspect, find, nav, directExport, start }
             <p>
               {
                 {
-                  rna: '转录本按异构体映射。GO 证据属于蛋白，版本差异单独列出。',
+                  rna: '列出该蛋白编号关联的转录本。异构体专属的 GO 注释只适用于标明的产物，不能推广到全部转录本。',
                   compounds: '按化合物与靶点分组。测定数含各类原始记录，关联测定不能单独证明作用机制。',
                 }[branch]
               }
@@ -221,11 +222,8 @@ export default function GoStudy({ sid, inspect, find, nav, directExport, start }
                   <td>{r.isoform_id}</td>
                   <td>{r.translation_id || '—'}</td>
                   <td>
-                    {
-                      { verified: '一致', version_mismatch: '版本差异', ambiguous: '待核实' }[
-                        r.mapping_status
-                      ]
-                    }
+                    {sequenceCheck(r)}
+                    {r.sequence_check && <small className="sub">转录本版本 {r.ref_transcript_version} → {r.transcript_version}</small>}
                   </td>
                 </tr>
               ))}

@@ -7,7 +7,7 @@ import local_db
 from load_data import read_bundle, enrich
 
 ROOT = local_db.ROOT
-SCRIPTS = ("001_catalog", "catalog_v2", "002_evidence", "003_annotation", "004_sets", "005_normalize", "006_bulk", "007_search", "008_home", "009_tss", "010_protein_sequence", "011_molecular_features", "012_normalize_features")
+SCRIPTS = ("001_catalog", "catalog_v2", "002_evidence", "003_annotation", "004_sets", "005_normalize", "006_bulk", "007_search", "008_home", "009_tss", "010_protein_sequence", "011_molecular_features", "012_normalize_features", "013_goa_rna")
 
 
 def migrate(conn):

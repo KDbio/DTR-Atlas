@@ -109,7 +109,7 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
       ['name', '蛋白名称'],
       ['taxon_id', '物种编号'],
       ['has_sequence', '序列'],
-      ['annotated', 'UniProt 注释'],
+      ['annotated', '蛋白来源记录'],
     ],
     rna: [
       ['transcript_id', '转录本'],
@@ -125,7 +125,13 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
       ['go_id', 'GO 编号'],
       ['name', '术语'],
       ['evidence', '证据'],
-      ['assigned_by', '来源'],
+      ['gene_product_id', '注释对象'],
+      ['qualifier', '限定词'],
+      ['eco', 'ECO'],
+      ['refs', '参考编号'],
+      ['annotated_on', '注释日期'],
+      ['assigned_by', '来源机构'],
+      ['evidence_source', '数据来源'],
     ],
     activity: [
       ['activity_id', '测定 ID'],
@@ -177,6 +183,13 @@ export const { resources, columns, subtitles, sections, tone, type, status } = {
       }[s] || s
     )
   },
+}
+export function negatedGo(row) {
+  return /(^|[|,\s])NOT($|[|,\s])/i.test(row.qualifier || '')
+}
+
+export function sequenceCheck(row) {
+  return ({ rna_changed_same_protein: 'RNA 已变，蛋白一致', protein_changed: '蛋白序列有变化', identical: '两版序列一致' })[row.sequence_check] || status(row.mapping_status)
 }
 export function Pager({ page, more, go }) {
   return (

@@ -1,5 +1,5 @@
 {
-  "keys": 49,
+  "keys": 50,
   "snapshots": {
     "1": 25,
     "10": 2897802
@@ -20,11 +20,11 @@
     "weights_sha256": "7a576839dc4b6efa93ed63c3408619edf2607f5a16e7db8150ae0c20a4e0cc6a"
   },
   "api_ms": {
-    "go-context?go=GO:1900087&protein=P00533&branch=rna": 57.4,
-    "go-context?go=GO:1900087&protein=P00533&branch=compounds": 3220.8,
-    "molecule-features/CHEMBL939": 15.2,
-    "molecule-features/CHEMBL1200943": 12.9,
-    "molecule-features/CHEMBL386025": 11.5
+    "go-context?go=GO:1900087&protein=P00533&branch=rna": 14.8,
+    "go-context?go=GO:1900087&protein=P00533&branch=compounds": 109.2,
+    "molecule-features/CHEMBL939": 8.6,
+    "molecule-features/CHEMBL1200943": 7.2,
+    "molecule-features/CHEMBL386025": 6.8
   },
   "tss_reconstruction_differences": 0
 }

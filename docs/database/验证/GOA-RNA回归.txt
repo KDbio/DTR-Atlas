@@ -1,0 +1,120 @@
+DTR Atlas · 013 · 快照 10
+WSL / PostgreSQL / React / Gunicorn + Nginx
+节选自最近一次通过的各项测试日志，包含重叠测试，不累计计数。
+
+[final]
+test_all_discordant_transcripts (test_goa.AnnotationTests) ... ok
+test_component_with_new_evidence (test_goa.AnnotationTests) ... ok
+test_coverage_and_provenance (test_goa.AnnotationTests) ... ok
+test_dr_fallback_and_distinct_assertions (test_goa.AnnotationTests) ... ok
+test_large_compound_relation (test_goa.AnnotationTests) ... ok
+test_negation_and_isoform (test_goa.AnnotationTests) ... ok
+test_versions_and_batch (test_goa.AnnotationTests) ... ok
+Ran 68 tests in 51.452s
+OK
+
+[special]
+test_all_discordant_transcripts (test_goa.AnnotationTests) ... ok
+test_component_with_new_evidence (test_goa.AnnotationTests) ... ok
+test_coverage_and_provenance (test_goa.AnnotationTests) ... ok
+test_dr_fallback_and_distinct_assertions (test_goa.AnnotationTests) ... ok
+test_large_compound_relation (test_goa.AnnotationTests) ... ok
+test_negation_and_isoform (test_goa.AnnotationTests) ... ok
+test_versions_and_batch (test_goa.AnnotationTests) ... ok
+Ran 7 tests in 4.825s
+OK
+
+[js]
+PASS GO 预览与下载使用同一对象和分类
+PASS TSS 只发送同链重叠参数，不带 GO 分类
+PASS 无结果和超限禁止下载
+
+[openapi]
+OpenAPI verified 26 operations 42 schemas
+
+[verify]
+PASS full catalog + OpenAPI, SPA refresh, TSS CSV 383 rows, 400/403/404
+PASS page 2: 2 members, CSV: 4 compounds and 4 activities
+PASS reader 403, curator create/edit, stale 409, audit 2, candidate CSV
+PASS temporary ports closed
+
+[verify_boundaries]
+320 [158, 158, 320, 320, True]
+375 [137, 137, 375, 375, True]
+390 [137, 137, 390, 390, True]
+540 [137, 137, 540, 540, True]
+680 [118, 118, 680, 680, True]
+768 [118, 118, 768, 768, True]
+820 [118, 118, 820, 820, True]
+821 [139, 139, 821, 821, True]
+900 [139, 139, 900, 900, True]
+1024 [139, 139, 1024, 1024, True]
+1100 [118, 118, 1100, 1100, True]
+1101 [118, 118, 1101, 1101, True]
+1280 [118, 118, 1280, 1280, True]
+1340 [118, 118, 1340, 1340, True]
+1440 [118, 118, 1440, 1440, True]
+1920 [118, 118, 1920, 1920, True]
+PASS mapping block on 16 widths, linked RNA filter, page CSV
+PASS isoform, extra component and version-checked RNA mapping
+PASS exact, broader search, version mismatch and direct RNA batch
+PASS simulated timeout shows split option and no download
+PASS simulated missing FASTA, successful retry and invalid NPZ rejection
+PASS nginx: 49 missing IDs of 80 characters, valid ZIP and 51-ID rejection
+PASS stale preview cleared, CSV relation preserved, comparison bar and snapshot switch
+PASS temporary port closed
+
+[verify_related]
+PASS gene → RNA page 2, protein → compounds
+PASS RNA → gene, compound → targets, cross-search selection and ZIP contents
+PASS EGFR compound pairs part 19 and last part 20, ZIP sizes and end status
+PASS mobile, no page errors, temporary web port closed
+
+[verify_react]
+PASS React filtered distribution 1, intersection 668, assay 22, page 2 and mobile
+PASS React target, IC50, evidence, RNA mappings, GO CSV 659 rows
+PASS CHEMBL939 detail JSON, 60 enabled fingerprint bits, 64 PCA values
+PASS React five searches, dialogs, snapshot switching, mobile width
+
+[verify_sequence]
+PASS token roundtrip and embedding shapes 12216 7281742
+PASS FASTA P00533 1210
+PASS NPZ P00533 (1210, 320) sequence, tokens, residue matrix, mean
+PASS NPZ Q8WZ42 (34350, 320) sequence, tokens, residue matrix, mean
+PASS display, mobile, target, merged mechanisms, errors, shutdown
+
+[check_molecules]
+Ran 34 tests in 2.407s
+OK
+Browser OK: RNA, structure JSON, pagination, mobile, port closed
+
+[parts]
+SQL targets, activity, distinct pairs, compounds: 16 60198 19743 19530
+whole structures 200 seconds 36.046
+structures verified reference 19530
+PASS structures all parts, order, final page, beyond end
+whole activity 413 seconds 1.845
+activity verified reference 60198
+PASS activity all parts, order, final page, beyond end
+whole compounds 200 seconds 3.428
+compounds verified reference 19743
+PASS compounds all parts, order, final page, beyond end
+
+[ddl]
+Independent DDL PASS 50
+
+[restore]
+tables 50 queries [4, 1, 4, 16, 12, 12, 0, 15, 2, 1]
+
+[features]
+Feature counts {'structures': 2897640, 'fingerprints': 2844663, 'embeddings': 2844663}
+Snapshot coverage [(1, 25), (10, 2897802)]
+All checks passed
+
+[final-replay]
+GOA {'annotation': {'timestamp': '2026-07-28 10:08'}} 649451 rows 649278 distinct 16968 terms
+added 0 protein records
+inserted 0 annotations 0 references
+RNA {'rna_changed_same_protein': 24467}
+visible [('QuickGO', 649278, 12106, 649278, 649278, 649278), ('UniProt DR', 1634, 762, 0, 0, 0)]
+DRY RUN rolled back 10

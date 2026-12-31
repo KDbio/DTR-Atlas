@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { api } from './api'
-import { Pager, Table, Icon, status } from './shared'
+import { Pager, Table, Icon, sequenceCheck, negatedGo } from './shared'
 
 export const roots = {
   drugs: ['compound', 'compound_id'],
@@ -58,7 +58,7 @@ const fields = {
     name: '蛋白名称',
     taxon_id: '物种编号',
     has_sequence: '序列',
-    annotated: 'UniProt 注释',
+    annotated: '蛋白来源记录',
   },
   targets: {
     target_id: '靶点编号',
@@ -81,12 +81,18 @@ const fields = {
     aspect: '分类',
     qualifier: '限定词',
     evidence: '证据',
+    gene_product_id: '注释对象',
+    eco: 'ECO',
     refs: '参考编号',
+    annotated_on: '注释日期',
+    evidence_source: '来源',
   },
   mappings: {
     transcript_id: '转录本',
     accession: '蛋白',
     isoform_id: '异构体',
+    ref_transcript_version: '引用版本',
+    transcript_version: '本地版本',
     mapping_status: '版本核对',
     gene_id: '基因',
   },
@@ -168,16 +174,26 @@ export function Batch({ sid, start }) {
         headers: { 'Content-Type': 'application/json', 'X-DTR': '1' },
         body: JSON.stringify({ kind, ids, groups, ...(chunk ? { part: Number(part) } : {}) }),
       })
-      if (!res.ok)
-        throw Error((await res.json().catch(() => ({}))).error || '下载失败，请缩小选择范围后重试。')
-      const blob = await res.blob(),
-        a = document.createElement('a')
+      if (!res.ok) {
+        const msg = (await res.json().catch(() => ({}))).error || '下载失败，请缩小选择范围后重试。'
+        const hint = [413, 502, 503, 504].includes(res.status) && !chunk
+          ? eligible ? ' 可勾选「按份下载」，每份最多 1,000 条。' : ' 保留一个编号和一种数据，即可勾选「按份下载」。'
+          : ''
+        throw Error(msg + hint)
+      }
+      if (!res.headers.get('Content-Type')?.startsWith('application/zip'))
+        throw Error('未收到 ZIP 文件，请重试。')
+      const blob = await res.blob()
+      if (await blob.slice(0, 4).text() !== 'PK\x03\x04' || !res.headers.has('X-Row-Count'))
+        throw Error('下载包格式异常，请重试。')
+      const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
       a.download =
         'DTR-' + sid + '-' + kind + '-batch' + (chunk ? '-' + groups[0] + '-part' + part : '') + '.zip'
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 3000)
       const absent = res.headers.get('X-Missing-Ids')
+      const empty = res.headers.get('X-Empty-Ids')
       const hasMore = res.headers.get('X-Has-More') === '1'
       setMore(hasMore)
       report(
@@ -186,6 +202,7 @@ export function Batch({ sid, start }) {
           res.headers.get('X-Row-Count') +
           ' 条记录。' +
           (absent ? '未匹配的编号为 ' + absent + '。' : '') +
+          (empty ? '以下编号存在，但所选分组没有记录：' + empty + '。' : '') +
           '各编号的条数见 manifest.json。',
       )
     } catch (e) {
@@ -230,7 +247,7 @@ export function Batch({ sid, start }) {
                   填入示例
                 </button>
               </div>
-              <p>输入同类稳定编号，用换行、空格或逗号分隔。重复编号自动合并。</p>
+              <p>输入同类稳定编号，用换行、空格或逗号分隔。重复编号自动合并。带版本号时须与快照一致。</p>
             </div>
             <div>
               <div className="between">
@@ -373,7 +390,7 @@ export function Related({ sid, kind, id, inspect, find, nav, directExport }) {
   }, [sid, kind, id])
   const current = state[tab]
   function more(page) {
-    set({ ...state, [tab]: null })
+    set((prev) => ({ ...prev, [tab]: null }))
     marker.current(tab, page)
   }
   function cell(row, k) {
@@ -395,6 +412,7 @@ export function Related({ sid, kind, id, inspect, find, nav, directExport }) {
           {v}
         </button>
       )
+    if (k === 'go_id' && negatedGo(row)) return <span>{v}（否定）</span>
     if (k === 'go_id')
       return (
         <button className="link" onClick={() => nav('study', { go: v, protein: row.accession })}>
@@ -413,7 +431,7 @@ export function Related({ sid, kind, id, inspect, find, nav, directExport }) {
           {v}
         </button>
       )
-    if (k === 'mapping_status') return status(v)
+    if (k === 'mapping_status') return sequenceCheck(row)
     if (typeof v === 'boolean') return v ? '是' : '否'
     return v
   }

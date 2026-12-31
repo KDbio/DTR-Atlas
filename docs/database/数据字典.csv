@@ -17,19 +17,23 @@ activity,一次测定,standard_units,text,,可空,,标准单位,—,无标准单
 activity,一次测定,potential_duplicate,boolean,,可空,,来源标注的潜在重复,—,未标注，排除出合格值,ChEMBL 37，补充状态由本地维护,snapshot_id
 activity,一次测定,data_validity_comment,text,,可空,,原始质量备注,—,无质量备注,ChEMBL 37，补充状态由本地维护,snapshot_id
 activity,一次测定,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,ChEMBL 37，补充状态由本地维护,snapshot_id
-annotation,一条蛋白GO断言,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,annotation_id,text,PK ,必需,,快照内注释证据编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,accession,text,FK,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,go_id,text,FK,必需,,GeneOntology术语编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,qualifier,text,,可空,,注释限定词，保留NOT,—,来源未给限定词,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,evidence,text,,可空,,GO证据代码,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,eco,text,,可空,,证据本体编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,assigned_by,text,,可空,,注释提交机构,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,annotated_on,date,,可空,,来源注释日期,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation,一条蛋白GO断言,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation_reference,一条注释的参考编号,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation_reference,一条注释的参考编号,annotation_id,text,PK FK,必需,,快照内注释证据编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-annotation_reference,一条注释的参考编号,reference_id,text,PK ,必需,,参考文献或外部证据标识,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
+annotation,一条蛋白GO断言,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,annotation_id,text,PK ,必需,,快照内注释证据编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,accession,text,FK,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,go_id,text,FK,必需,,GeneOntology术语编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,qualifier,text,,可空,,注释限定词，保留NOT,—,来源未给限定词,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,evidence,text,,可空,,GO证据代码,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,eco,text,,可空,,证据本体编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,assigned_by,text,,可空,,注释提交机构,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,annotated_on,date,,可空,,来源注释日期,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,form_suffix,text,,可空,,GO 产物后缀，含连字符,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,with_from,text,,可空,,GO 证据支持对象原文,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,extension,text,,可空,,注释扩展表达式,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation,一条蛋白GO断言,source_line,integer,,可空,,来源文件行号（含表头）,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation_reference,一条注释的参考编号,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation_reference,一条注释的参考编号,annotation_id,text,PK FK,必需,,快照内注释证据编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+annotation_reference,一条注释的参考编号,reference_id,text,PK ,必需,,参考文献或外部证据标识,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
 app_user,本地用户及角色,username,text,PK ,必需,,本地登录名,—,禁止 NULL,本地账户及维护事务,随业务键或父记录
 app_user,本地用户及角色,role_name,text,,必需,,reader或curator,—,禁止 NULL,本地账户及维护事务,随业务键或父记录
 assay,实验定义及语境,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,ChEMBL 37，补充状态由本地维护,snapshot_id
@@ -134,12 +138,12 @@ gene,基因及组装位置,species,text,,可空,,物种名,—,未提供或不�
 gene,基因及组装位置,assembly,text,,可空,,参考基因组组装,—,未提供或不适用，不能当作零,Ensembl，版本见批次或GTF标签,snapshot_id
 gene,基因及组装位置,region,text,,可空,,染色体或序列区域,—,未提供或不适用，不能当作零,Ensembl，版本见批次或GTF标签,snapshot_id
 gene,基因及组装位置,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,Ensembl，版本见批次或GTF标签,snapshot_id
-go_term,一个GO术语,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-go_term,一个GO术语,go_id,text,PK ,必需,,GeneOntology术语编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-go_term,一个GO术语,name,text,,可空,,对象显示名称,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-go_term,一个GO术语,aspect,text,,可空,,GO三大类别,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-go_term,一个GO术语,is_obsolete,boolean,,可空,,术语是否已废弃,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-go_term,一个GO术语,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
+go_term,一个GO术语,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+go_term,一个GO术语,go_id,text,PK ,必需,,GeneOntology术语编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+go_term,一个GO术语,name,text,,可空,,对象显示名称,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+go_term,一个GO术语,aspect,text,,可空,,GO三大类别,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+go_term,一个GO术语,is_obsolete,boolean,,可空,,术语是否已废弃,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+go_term,一个GO术语,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
 import_batch,快照与导入批次的关联,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,本地导入器及发布清单,snapshot_id
 import_batch,快照与导入批次的关联,batch_key,text,PK FK,必需,,输入批次摘要,—,禁止 NULL,本地导入器及发布清单,snapshot_id
 import_batch,快照与导入批次的关联,imported_at,timestamp with time zone,,必需,now(),事务登记时间,—,禁止 NULL,本地导入器及发布清单,snapshot_id
@@ -165,24 +169,29 @@ molecule_fingerprint,来源结构到指纹的映射,smiles_sha,bytea,PK ,必需,
 molecule_fingerprint,来源结构到指纹的映射,fp_key,bytea,FK,必需,,Morgan指纹字节的SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
 molecule_model,固定分子投影模型,model_key,bytea,PK ,必需,,投影权重 SHA-256,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
 molecule_model,固定分子投影模型,weights,bytea,,必需,,PCA均值和投影矩阵FP32小端,—,禁止 NULL,ChEMBL 37 结构、RDKit Morgan 指纹、冻结的 PCA 投影,冻结权重与指纹规范 v1
-protein,蛋白功能记录,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein,蛋白功能记录,accession,text,PK ,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein,蛋白功能记录,name,text,,可空,,对象显示名称,—,未提供或不适用，不能当作零,UniProt，版本见来源文件和批次,snapshot_id
-protein,蛋白功能记录,taxon_id,integer,,必需,,NCBI分类编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein,蛋白功能记录,function_text,text,,可空,,蛋白功能文本,—,未提供或不适用，不能当作零,UniProt，版本见来源文件和批次,snapshot_id
-protein,蛋白功能记录,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein_symbol,蛋白的首选基因符号,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein_symbol,蛋白的首选基因符号,accession,text,PK FK,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein_symbol,蛋白的首选基因符号,symbol,text,,必需,,首选基因符号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,transcript_id,text,PK FK,必需,,Ensembl转录本稳定编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,isoform_id,text,PK FK,必需,,蛋白异构体编号,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,ref_transcript_version,integer,,可空,,交叉引用的转录本版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,ref_gene_id,text,,可空,,交叉引用的基因编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,ref_gene_version,integer,,可空,,引用的基因版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,ref_translation_id,text,,可空,,引用的翻译产物编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,ref_translation_version,integer,,可空,,引用的翻译产物版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
-protein_transcript_map,显式异构体与转录本配对,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、教学样例 QuickGO,snapshot_id
+protein,蛋白功能记录,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein,蛋白功能记录,accession,text,PK ,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein,蛋白功能记录,name,text,,可空,,对象显示名称,—,未提供或不适用，不能当作零,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein,蛋白功能记录,taxon_id,integer,,必需,,NCBI分类编号,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein,蛋白功能记录,function_text,text,,可空,,蛋白功能文本,—,未提供或不适用，不能当作零,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein,蛋白功能记录,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein_symbol,蛋白的首选基因符号,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein_symbol,蛋白的首选基因符号,accession,text,PK FK,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein_symbol,蛋白的首选基因符号,symbol,text,,必需,,首选基因符号,—,禁止 NULL,UniProtKB 或 QuickGO 中同编号的蛋白记录,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,transcript_id,text,PK FK,必需,,Ensembl转录本稳定编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,isoform_id,text,PK FK,必需,,蛋白异构体编号,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,ref_transcript_version,integer,,可空,,交叉引用的转录本版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,ref_gene_id,text,,可空,,交叉引用的基因编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,ref_gene_version,integer,,可空,,引用的基因版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,ref_translation_id,text,,可空,,引用的翻译产物编号,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,ref_translation_version,integer,,可空,,引用的翻译产物版本,—,未提供或不适用，不能当作零,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+protein_transcript_map,显式异构体与转录本配对,file_label,text,FK,必需,,快照内源文件标签,—,禁止 NULL,UniProt、Ensembl 116、QuickGO 及 GO Basic,snapshot_id
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,Ensembl 115、116 cDNA 与蛋白质 FASTA,snapshot_id
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,transcript_id,text,PK FK,必需,,Ensembl转录本稳定编号,—,禁止 NULL,Ensembl 115、116 cDNA 与蛋白质 FASTA,snapshot_id
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,file_label,text,PK FK,必需,,快照内源文件标签,—,禁止 NULL,Ensembl 115、116 cDNA 与蛋白质 FASTA,snapshot_id
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,transcript_version,integer,,必需,,归档文件中的转录本版本,—,禁止 NULL,Ensembl 115、116 cDNA 与蛋白质 FASTA,snapshot_id
+rna_release_digest,一个版本归档文件中指定转录本的序列摘要,sequence_sha256,text,,必需,,归档序列的 SHA-256 校验值,—,禁止 NULL,Ensembl 115、116 cDNA 与蛋白质 FASTA,snapshot_id
 rna_xref,原始转录本交叉引用,snapshot_id,bigint,PK FK,必需,,本地快照编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
 rna_xref,原始转录本交叉引用,accession,text,PK FK,必需,,来源登录号，蛋白使用UniProt,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id
 rna_xref,原始转录本交叉引用,transcript_id,text,PK ,必需,,Ensembl转录本稳定编号,—,禁止 NULL,UniProt，版本见来源文件和批次,snapshot_id

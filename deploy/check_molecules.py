@@ -28,7 +28,7 @@ def check():
         def test_migration(self):
             with disposable() as c:
                 c.execute("SET LOCAL search_path=drugtarget,public")
-                for f in build_db.SCRIPTS[:-2]:
+                for f in build_db.SCRIPTS[:build_db.SCRIPTS.index('011_molecular_features')]:
                     c.execute((ROOT/'db'/(f+'.sql')).read_text())
                 def keys():
                     return set(c.execute("""SELECT conrelid::regclass::text,pg_get_constraintdef(oid)
@@ -38,8 +38,8 @@ def check():
                 for _ in range(2):
                     build_db.migrate(c)
                     self.assertTrue(before<=keys())
-                    self.assertEqual(len(keys()),49)
-                self.assertEqual({n for n,k in keys()-before},{'molecule_embedding','molecule_fingerprint','molecule_model','fingerprint_dictionary'})
+                    self.assertEqual(len(keys()),50)
+                self.assertEqual({n for n,k in keys()-before},{'molecule_embedding','molecule_fingerprint','molecule_model','fingerprint_dictionary','rna_release_digest'})
         def test_binary(self):
             with psycopg.connect(**db.connection_options()) as c:
                 c.execute("SET search_path=drugtarget,pg_catalog")

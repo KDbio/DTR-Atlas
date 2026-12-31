@@ -16,7 +16,7 @@ export function download(rows, label, sid) {
   const keys = Object.keys(rows[0])
   const cell = (v) => {
     let s = String(v ?? '')
-    if (/^[\s]*[=+@-]/.test(s)) s = "'" + s
+    if (typeof v === 'string' && !['=', '+', '-'].includes(s) && /^\s*[=+@-]/.test(s)) s = "'" + s
     return '"' + s.replaceAll('"', '""') + '"'
   }
   const csv = [keys, ...rows.map((r) => keys.map((k) => r[k]))]

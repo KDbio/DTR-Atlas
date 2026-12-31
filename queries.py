@@ -49,7 +49,7 @@ QUERIES = [
     # Q9 GO 断言与不同术语分别计数
     """SELECT g.aspect,a.evidence,count(*) AS assertions,count(DISTINCT a.go_id) AS terms,
               count(*) FILTER(WHERE 'NOT'=ANY(string_to_array(a.qualifier,'|'))) AS negated
-       FROM annotation a JOIN go_term g USING(snapshot_id,go_id)
+       FROM v_annotation a JOIN go_term g USING(snapshot_id,go_id)
        WHERE a.snapshot_id=%(sid)s AND a.accession=%(accession)s
        GROUP BY g.aspect,a.evidence ORDER BY g.aspect,a.evidence""",
     # Q10 同一实验、同一测定类型的分布

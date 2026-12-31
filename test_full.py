@@ -39,7 +39,7 @@ class FullCatalog(unittest.TestCase):
         data=self.read('resources')
         self.assertEqual(data['stats']['mapping'],{'verified':13645,'version_mismatch':24467})
         self.assertTrue(data['jobs'] and all(x['complete'] for x in data['jobs']))
-        for k,n in dict(targets=18552,drugs=2921148,activity=24527044,rejected=0,rna=1224005,go=233376,xref=38112).items():
+        for k,n in dict(targets=18552,drugs=2921148,activity=24527044,rejected=0,rna=1224005,go=650912,goa=649278,rna_checked=24467,rna_same_protein=24467,xref=38112).items():
             self.assertEqual(data['stats'][k],n)
         self.assertEqual(self.read('find/drugs?q=gefitinib')['items'][0]['compound_id'],'CHEMBL939')
         self.assertEqual(self.read('compound/CHEMBL939')['links'][0]['target_id'],'CHEMBL203')
